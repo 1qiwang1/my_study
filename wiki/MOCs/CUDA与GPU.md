@@ -1,0 +1,29 @@
+# CUDA 与 GPU MOC
+
+> CUDA 编程、GPU 架构、P2P 与内存同步
+
+## 概念卡
+
+- [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
+- [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]
+- [[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
+- [[wiki/concepts/通信/PCIe 拓扑与通信性能]](多卡拓扑)
+- [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
+- [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
+- [[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
+- [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]]
+- [[wiki/concepts/CUDA与GPU/SIMT 与 SIMD]]
+- [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]
+
+## 原始资料
+
+- [[raw/ai-infra/CUDA编程与GPU架构/CUDA 编程]]
+- [[raw/ai-infra/CUDA编程与GPU架构/GPGPU 编程模型与架构原理]]
+- [[raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化]](PCIe 拓扑实测)
+- [[raw/clippings/本机 Codex 工作内容摘录-2026-08-21]](H20、P2P 与计时工作)
+- [[Clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]](分块矩阵乘与 bank 冲突)
+- [[Clippings/GPU 算子优化之 Bank Conflict详解]]、[[Clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
+
+## 待深挖
+
+- volatile 与 acquire-release 的官方语义边界

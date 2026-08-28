@@ -1,0 +1,45 @@
+---
+title: LSA 与 Multimem 寻址与同步
+tags: [AI-Infra, 通信, NCCL, Device-API, CUDA]
+aliases: [LSA, Load/Store Accessible, Multimem, symmetric VA, lsaFlatBase]
+status: active
+last_reviewed: 2026-08-23
+sources:
+  - Codex 对话：2026-08-23 LSA 与 Multimem 全流程梳理
+  - 本机 NCCL 2.30.7-1 源码（~/Code/nccl）
+---
+
+# LSA 与 Multimem 寻址与同步
+
+一句话定义:LSA 是 NCCL Device API 的节点内基础——把 LSA 域内 peer GPU 的显存映射进本地扁平 VA,device 端普通 load/store 直达 peer;Multimem 是 LSA 的 NVLink 硬件多播加速(sm90+),一条指令读写所有 peer。
+
+## 核心要点
+
+- **LSA 域(team)**:连续 rank、各节点 GPU 数相等的 gcd 规则;`LSA_TEAM_SIZE` 可覆盖;每 rank 记 `lsaSelf/lsaSize/nLsaTeams`
+- **bigSize**:每 rank 对称 VA 段大小,取所有 peer 显存最大值、4GB 对齐;`stride4G = bigSize>>32`
+- **Host 建域流程**:`ncclDevrInitOnce`(算 team/bigSize)→ `ncclCommWindowRegister`/`ncclDevrWindowRegisterInGroup`(collective:注册 → intra-node allgather 交换 mem handle → `cuMemAddressReserve` 预留 `lsaSize×bigSize` 扁平 VA(`lsaFlatBase`)→ import+map 各 rank 物理段 → 填 `ncclWindow_vidmem` 入 window table)→ `ncclDevCommCreate`(`symTeamObtain` 建 multicast 组、分配资源缓冲、内联 resourceWindow)
+- **Device 寻址**:`ncclSymPtr<T> = {window, offset}` 不可直接解引用;`localPtr()` 自己、`lsaPtr(peer)` LSA 域内 peer、`peerPtr(worldRank)` 世界 rank 换算、`multimemPtr(mm)` 多播地址;拿到真实地址后就是普通 ld/st
+- **Multimem 原语**(`impl/multimem__funcs.h`):`multimem.ld_reduce.global.add.{f64,f32,v2/v4.f32,f16x2/bf16x2/fp8,s32,u32,u64}`(一条指令读所有 peer 并硬件求和)、`multimem.st.global.{b32,b64,v4.f32}`;**只支持 OpSum、无 int8/uint8、sm90 以下编译期 assert**
+- **LSA barrier 双模式**:unicast(arrive 向每个 peer 的 inbox 写 epoch+1,wait 轮询自己的槽)vs multimem(arrive 用 `multimem.red.release.sys.add.u32` 让所有副本 +1,wait 读本地副本 ≥ epoch+nRanks);CTK<12.6 强制回落 unicast(ptxas WAR)
+- **缓冲布局**:LSA barrier 资源 = `(3×nBarriers + nBarriers×nRanks)×4B`(epoch 区 + multicast inbox + unicast inbox 矩阵);资源 handle 按 128B 对齐
+- **Multimem 前置**:NVLS 支持、CTK≥12.1(cuMulticast)、barrier 多播路径 CTK≥12.6、multicast 不能绑定含 sysmem 段的内存;`reqs->lsaMultimem=true` 才会建组
+- **示例**:`docs/examples/06_device_api/01_allreduce_lsa`(LSA 直读归约 + LSA barrier)、`07_kernel_fusion/01/02/03/04`(rmsnorm 的 lsa/multimem/gin/hybrid 变体)
+
+## 图示
+
+![[Assets/LSA-Multimem-地址模型.svg]]
+
+*LSA 扁平地址空间、ncclSymPtr 四种映射与 Multimem 多播(自绘)*
+
+## 与其他概念的关系
+
+- 宿主:[[NCCL Device API]]、[[GIN 设备发起网络通信]](GIN 是跨节点对应物,window 里同时存 lsaFlatBase 与 ginWins)
+- 内核使用:[[AGxLL_R 内核数据流]](bcast 落对端 L2)、[[Symmetric Memory 与 Symmetric Kernel]]
+- 测试视角:[[nccl-tests D0-D4 Device API 路径]](D1/D2=LSA,D3/D4=Multimem)
+- 延迟证据:[[H20 与远端 GPU GMEM 延迟]]
+
+## 待深挖(知识缺口)
+
+- `peerPtr` 在跨 team/rail 边界时的换算细节与限制
+- Multimem 与 NVLS 组在 H20(无 NVSwitch 直连?)上的实际可达带宽
+- RMA/CE 路径(ce_coll.cc、rma_ce.cc)与 LSA store 的竞争关系

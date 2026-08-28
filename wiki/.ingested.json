@@ -1,0 +1,419 @@
+{
+  "codex-conversation/2026-08-21-RSxLD_AGxST-kernel-source-flow": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/NCCL-RSxLD_AGxST-Kernel-源码流程.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程.md",
+      "wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel.md"
+    ],
+    "note": "基于 219 容器内 NCCL 2.30.7-1 当前源码只读核对；未修改 raw 或远程源码"
+  },
+  "codex-conversation/2026-08-21-AGxLL_R-kernel-phase-completion-timing": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/AGxLL_R-Kernel-阶段完成时间测量方案.md",
+    "concepts": [
+      "wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量.md",
+      "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md",
+      "wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel.md"
+    ],
+    "note": "来源为本机 Codex 对话；未修改 raw 目录"
+  },
+  "raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/vLLM-Custom-AllReduce-多卡通信与拓扑优化.md",
+    "concepts": [
+      "wiki/concepts/通信/AllReduce.md",
+      "wiki/concepts/通信/Custom AllReduce (vLLM).md",
+      "wiki/concepts/通信/PCIe 拓扑与通信性能.md",
+      "wiki/concepts/通信/GPU P2P 内存访问与跨卡同步.md"
+    ]
+  },
+  "raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/NCCL-Symmetric-Kernel-拆解.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL.md",
+      "wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel.md",
+      "wiki/concepts/通信/NVLink SHARP (NVLS).md",
+      "wiki/concepts/通信/AllReduce.md",
+      "wiki/concepts/通信/Ring AllReduce.md",
+      "wiki/concepts/通信/NCCL 代价模型.md"
+    ]
+  },
+  "raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/本机-Codex-NCCL与H20工作汇总.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL Device API.md",
+      "wiki/concepts/通信/NCCL AllReduce 源码执行链.md",
+      "wiki/concepts/通信/nccl-tests D0-D4 Device API 路径.md",
+      "wiki/concepts/通信/NCCL 实验能力前置检查.md",
+      "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md",
+      "wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟.md"
+    ]
+  },
+  "raw/ai-infra/集合通信库（CCL）/集合通信库基础知识.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-集合通信库基础知识.md",
+    "concepts": [
+      "wiki/concepts/通信/集合通信原语.md",
+      "wiki/concepts/通信/NCCL 内部机制与拓扑发现.md",
+      "wiki/concepts/训练/计算访存比.md",
+      "wiki/concepts/通信/通信层次与硬件互联.md"
+    ]
+  },
+  "raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-NCCL技术文档.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL.md",
+      "wiki/concepts/通信/NCCL 算法与协议.md",
+      "wiki/concepts/通信/NCCL 内部机制与拓扑发现.md",
+      "wiki/concepts/通信/NCCL 环境变量与调试.md"
+    ]
+  },
+  "raw/ai-infra/集合通信库（CCL）/Device API.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true,
+    "note": "原文为空占位页,无内容可摄入"
+  },
+  "raw/ai-infra/Megatron 训练框架/整体流程.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Megatron整体流程.md",
+    "concepts": [
+      "wiki/concepts/训练/分布式训练进程组.md",
+      "wiki/concepts/训练/流水线并行.md"
+    ]
+  },
+  "raw/ai-infra/Megatron 训练框架/Tensor Parallel.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-TensorParallel.md",
+    "concepts": [
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/数据并行.md"
+    ]
+  },
+  "raw/ai-infra/Megatron 训练框架/Sequence Parallel.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-SequenceParallel.md",
+    "concepts": [
+      "wiki/concepts/训练/序列并行.md",
+      "wiki/concepts/训练/激活重计算.md"
+    ]
+  },
+  "raw/ai-infra/Megatron 训练框架/Data Parallel.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DataParallel.md",
+    "concepts": [
+      "wiki/concepts/训练/数据并行.md"
+    ]
+  },
+  "raw/ai-infra/Megatron 训练框架/TP-SP-DP.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-TP-SP-DP.md",
+    "concepts": [
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/流水线并行.md",
+      "wiki/concepts/训练/数据并行.md"
+    ]
+  },
+  "raw/ai-infra/推理框架/基本概念.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理基本概念.md",
+    "concepts": [
+      "wiki/concepts/推理/LLM 推理延迟指标.md",
+      "wiki/concepts/推理/Prefill 与 Decode.md"
+    ]
+  },
+  "raw/ai-infra/推理框架/DeepEP 推理框架.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP推理框架.md",
+    "concepts": [
+      "wiki/concepts/推理/MoE 通信.md"
+    ]
+  },
+  "raw/ai-infra/推理框架/KV Cache.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true,
+    "note": "原文仅含子页面列表,无正文内容"
+  },
+  "raw/ai-infra/推理框架/KV Cache/Hisparse.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true
+  },
+  "raw/ai-infra/推理框架/KV Cache/KV Cache.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true
+  },
+  "raw/ai-infra/推理框架/KV Cache/Mooncake.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true
+  },
+  "raw/ai-infra/算子/通信算子.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true
+  },
+  "raw/ai-infra/算子/计算算子.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "empty": true,
+    "note": "原文为子页面目录页"
+  },
+  "raw/ai-infra/算子/计算算子/Matrix Multiplication.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-MatrixMultiplication.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/CUDA 编程要点.md"
+    ]
+  },
+  "raw/ai-infra/算子/计算算子/Vector Addition.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-VectorAddition.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/CUDA 编程要点.md"
+    ]
+  },
+  "raw/ai-infra/大模型基础知识/Transformer 架构.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Transformer架构.md",
+    "concepts": [
+      "wiki/concepts/Transformer 模型/Transformer 架构.md"
+    ]
+  },
+  "raw/ai-infra/大模型基础知识/模型层.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-模型层.md",
+    "concepts": [
+      "wiki/concepts/Transformer 模型/模型量化与剪枝.md"
+    ]
+  },
+  "raw/ai-infra/CUDA编程与GPU架构/CUDA 编程.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-CUDA编程.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/CUDA 编程要点.md"
+    ]
+  },
+  "raw/ai-infra/CUDA编程与GPU架构/GPGPU 编程模型与架构原理.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-GPGPU编程模型与架构原理.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构.md"
+    ]
+  },
+  "raw/ai-infra/论文/Collective Communication for 100k+ GPUs.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-CollectiveCommunication100kGPUs.md",
+    "concepts": [
+      "wiki/concepts/论文/NCCLX 大规模集合通信.md"
+    ]
+  },
+  "raw/ai-infra/论文/GPU-Initiated Networking for NCCL.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-GPUInitiatedNetworking.md",
+    "concepts": [
+      "wiki/concepts/论文/GIN 设备发起网络通信.md"
+    ]
+  },
+  "raw/ai-infra/论文/DeepSeek-V3 Technical Report.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-DeepSeekV3.md",
+    "concepts": [
+      "wiki/concepts/论文/DeepSeek-V3.md",
+      "wiki/concepts/论文/MLA 多头潜在注意力.md",
+      "wiki/concepts/论文/MTP 多 token 预测.md",
+      "wiki/concepts/论文/DualPipe 流水线调度.md"
+    ]
+  },
+  "raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md": {
+    "last_ingested": "2026-08-21",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-Mooncake.md",
+    "concepts": [
+      "wiki/concepts/论文/Mooncake 解耦推理架构.md",
+      "wiki/concepts/推理/KV Cache.md"
+    ]
+  },
+  "Clippings/FlashAttention：少搬数据，比少算更重要.md": {
+    "last_ingested": "2026-08-23",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-FlashAttention.md",
+    "concepts": [
+      "wiki/concepts/推理/FlashAttention.md"
+    ]
+  },
+  "Clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md": {
+    "last_ingested": "2026-08-23",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-MoE推理瓶颈.md",
+    "concepts": [
+      "wiki/concepts/推理/MoE 通信.md"
+    ]
+  },
+  "Clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md": {
+    "last_ingested": "2026-08-23",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-NCCL-EP.md",
+    "concepts": [
+      "wiki/concepts/论文/NCCL EP.md",
+      "wiki/concepts/论文/DeepEP 通信内核.md"
+    ],
+    "note": "基于 arXiv 2603.13606v3 全文精读(HTML 版);raw 未修改"
+  },
+  "codex-conversation/2026-08-23-DeviceAPI-AGxLLR-CUDA-深读": {
+    "last_ingested": "2026-08-23",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-08-23-Codex对话-DeviceAPI与AGxLLR深读.md",
+    "concepts": [
+      "wiki/concepts/通信/AGxLL_R 内核数据流.md",
+      "wiki/concepts/通信/LSA 与 Multimem 寻址与同步.md",
+      "wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突.md",
+      "wiki/concepts/CUDA与GPU/SIMT 与 SIMD.md"
+    ],
+    "note": "来源为 2026-08-23 Codex 对话;基于本机 NCCL 2.30.7-1 源码核对;raw 未修改"
+  },
+  "Clippings/GPU 算子优化之 Bank Conflict详解.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突.md"
+    ],
+    "note": "知乎详解,内容正确,提供场景与解决方案清单"
+  },
+  "Clippings/【CUDA编程概念】一、什么是bank conflict？.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突.md"
+    ],
+    "note": "引官方文档,澄清 BankSize 配置语义与广播/多播细节"
+  },
+  "Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突.md"
+    ],
+    "note": "面试题向总结;含多处事实错误(默认 bank 32B、padding 方向、unroll/bank_width),已纠错不采信"
+  },
+  "codex-conversation/2026-08-24-合并访存Coalescing": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-08-24-Codex对话-合并访存Coalescing.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/合并访存 Coalescing.md"
+    ],
+    "note": "来源为 2026-08-24 Codex 对话;与 bank 冲突卡片交叉引用"
+  },
+  "codex-conversation/2026-08-24-AGxLLR-分阶段计时-8rank": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-08-24-AGxLL_R分阶段计时与8卡实测.md",
+    "concepts": [
+      "wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量.md",
+      "wiki/concepts/通信/AGxLL_R 内核数据流.md",
+      "wiki/concepts/通信/NCCL LL recvReduce polling 计数.md",
+      "wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory.md",
+      "wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程.md"
+    ],
+    "artifacts": [
+      "output/nccl-agxll-8rank-report/analysis/REPORT.md",
+      "output/nccl-agxll-219-build/",
+      "output/nccl-agxll-simple-fence/"
+    ],
+    "note": "2026-08-24 Codex 对话与 172.31.128.219 实测;含源码快照、编译证据、measured 记录与分析;raw 未修改"
+  },
+  "Clippings/AllReduce-LSAMultimem 性能测试及分析报告.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-AllReduce-LSA-Multimem性能测试.md",
+    "concepts": ["wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区.md"]
+  },
+  "Clippings/DeepEP 背景调研.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
+    "concepts": ["wiki/concepts/论文/DeepEP 通信内核.md", "wiki/concepts/推理/MoE 通信.md"]
+  },
+  "Clippings/DeepEP 代码架构.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
+    "concepts": ["wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"]
+  },
+  "Clippings/DeepEP RDMANVLinkGIN 通信流程.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
+    "concepts": ["wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"]
+  },
+  "Clippings/GPU KernelBufferToken layoutScheduling.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
+    "concepts": ["wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md"]
+  },
+  "Clippings/DeepEP 性能测试.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
+    "concepts": ["wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+  },
+  "Clippings/DeepEP 典型场景性能分析.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
+    "concepts": ["wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+  },
+  "Clippings/DeepEP 通信参数与性能模型.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
+    "concepts": ["wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md", "wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+  },
+  "Clippings/dispatch-combine时序图.md": {
+    "last_ingested": "2026-08-24", "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-dispatch-combine时序图-待补源.md",
+    "concepts": [], "note": "原文仅有 XWiki 导出界面文字，无时序图正文，标记待补源"
+  },
+  "codex-conversation/2026-08-25-AGxLLR-fixed-vs-dynamic-CTA-phase-analysis": {
+    "last_ingested": "2026-08-25",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-08-25-AGxLL_R固定与动态CTA分阶段对照.md",
+    "concepts": [
+      "wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性.md",
+      "wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量.md",
+      "wiki/concepts/通信/NCCL LL recvReduce polling 计数.md",
+      "wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory.md"
+    ],
+    "artifacts": [
+      "output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md",
+      "output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md"
+    ],
+    "note": "来源为2026-08-25 Codex对话及219固定1 CTA、211动态CTA实测；两主机对照仅用于机制分析；raw未修改"
+  }
+}

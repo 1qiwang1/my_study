@@ -1,0 +1,40 @@
+---
+title: Mooncake 解耦推理架构
+tags: [AI-Infra, 推理, 论文]
+aliases: [KVCache-centric, Prefill/Decode 解耦, Conductor]
+status: active
+last_reviewed: 2026-08-21
+sources:
+  - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
+---
+
+# Mooncake 解耦推理架构
+
+一句话定义:月之暗面 Kimi 的生产级推理平台,以 KVCache 为中心将 Prefill 与 Decode 集群解耦,并解决长上下文与过载调度问题。
+
+## 核心要点
+
+- 矛盾:Prefill 计算密集(吃算力,管 TTFT)、Decode 内存密集(吃带宽,管 TBT);耦合架构互相干扰
+- 三层架构:Conductor(全局调度器)+ Prefill 实例池 + Decode 实例池 + 分布式 KVCache 池(CPU/DRAM/SSD,GPUDirect RDMA 传输)
+- 请求流程:前缀复用 → 增量预填充(>1000 token 拆块流水)→ Messenger 流式传 KV → 解码连续批处理
+- **CPP(Chunked Pipeline Parallelism)**:预填充多节点按 chunk 流水,低网络开销、自适应长短上下文
+- 层间预填充:每算完一层立即异步传输该层 KV,与计算重叠
+- 缓存调度:按最短 TTFT 选节点;热点 KV 启发式迁移(复制到负载低节点)
+- 过载:基于**预测**(预填充完成时刻的解码负载)的早期拒绝,减少无效预填充,避免反相位负载波动
+- 成果:长上下文吞吐最高 +525%,真实负载多处理 75% 请求;开源首个支持 KV 复用分析的生产 Trace
+
+## 图示
+
+![[Assets/Mooncake架构.svg]]
+
+*Conductor + Prefill 池 + Decode 池 + 分布式 KVCache 池(自绘)*
+
+## 与其他概念的关系
+
+- 核心对象:[[KV Cache]]
+- 指标:[[LLM 推理延迟指标]](TTFT/TBT SLO)
+- 对比:vLLM 耦合架构(基线)
+
+## 待深挖(知识缺口)
+
+- Splitwise/DistServe 与 Mooncake 的差异细节

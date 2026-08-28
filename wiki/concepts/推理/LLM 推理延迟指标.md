@@ -1,0 +1,35 @@
+---
+title: LLM 推理延迟指标
+tags: [AI-Infra, 推理]
+aliases: [TTFT, TPOT, ITL]
+status: active
+last_reviewed: 2026-08-21
+sources:
+  - raw/ai-infra/推理框架/基本概念.md
+---
+
+# LLM 推理延迟指标
+
+一句话定义:衡量 LLM 推理延迟体验的三个核心指标——TTFT(首字延迟)、TPOT(每输出 token 平均耗时)、ITL(token 间延迟)。
+
+## 核心要点
+
+- **TTFT**:请求发出到第一个 token 返回;受排队、Prompt 长度、Prefill 计算、调度影响
+- **TPOT**:平均每个输出 token 耗时(≈1/生成速度),关注 decode 阶段
+- **ITL**:相邻两个输出 token 的时间间隔;TPOT ≈ 平均 ITL
+- 时间线:Prefill(TTFT 区间)→ Token1 → Token2 → …(ITL 序列)
+- 与 [[Mooncake 解耦推理架构]] 的 SLO 对应:TTFT/TBT 双指标
+
+## 图示
+
+![[Assets/基本概念-1.png]]
+
+*TTFT / TPOT / ITL 的定位与区别(图源:推理基本概念文档)*
+
+## 与其他概念的关系
+
+- 决定因素:[[计算访存比]](decode 带宽受限)、[[KV Cache]]
+
+## 待深挖(知识缺口)
+
+- TTFT/TPOT 的量化测量方法

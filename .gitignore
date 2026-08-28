@@ -1,9 +1,3 @@
 .DS_Store
 .obsidian/
 .claudian/
-claudian/
-.codex/
-.agents/
-Sidecar/logs/
-__pycache__/
-*.pyc
