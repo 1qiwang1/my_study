@@ -544,9 +544,9 @@
     "Sidecar/tools/docs-sync/docs-sync.toml": "0b934bd480115b0435883a304d230f3b6891c9120f59886f4dde7ae8132392fe",
     "Sidecar/tools/docs-sync/docs_sync.py": "45accf4c24183c272f8b21ecd6776d8745790b29a40a02224d351b81e2bbcb58",
     "Sidecar/tools/knowledge-router/knowledge_router.py": "ff3e842b8d13870f4cc8bca3ad35b7807a2939c43d8608d58f6c8905d0b78006",
-    "Sidecar/tools/knowledge-router/routing-rules.toml": "8784577c744e24fbf8e8e7dec98da8a7c6e1135989791f1145719a599558c718"
+    "Sidecar/tools/knowledge-router/routing-rules.toml": "0c07d0e84f4d2575588c554aa6d5416da70cbf53828999a5f6351eb247846a5a"
   },
   "public_fingerprint": "34dcc7ef0b8b283df3f1d534c7eb3751daf8d689aecc7b53199f822aec1f0795",
-  "strong_fingerprint": "39ce69378d31594798b2e522a67d314289168ff630c718341764a9419b258928",
-  "generated_at": "2026-08-29T02:03:53"
+  "strong_fingerprint": "5cf8e2bcdf9799022b3e0164d3cf7e93417eda736b3379b7afda3d2fbfed6d2b",
+  "generated_at": "2026-08-29T02:05:37"
 }

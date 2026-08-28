@@ -930,7 +930,7 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 
 > This block is generated from the live Vault. For mutable system facts, this block overrides stale examples elsewhere in this file. Do not edit inside these markers by hand.
 
-- Strong fingerprint: `39ce69378d31594798b2e522a67d314289168ff630c718341764a9419b258928`
+- Strong fingerprint: `5cf8e2bcdf9799022b3e0164d3cf7e93417eda736b3379b7afda3d2fbfed6d2b`
 - Public fingerprint: `34dcc7ef0b8b283df3f1d534c7eb3751daf8d689aecc7b53199f822aec1f0795`
 - Top-level domains: `Core, Topics, Sidecar`
 - Topics: `ai-infra, demo, self-media`
