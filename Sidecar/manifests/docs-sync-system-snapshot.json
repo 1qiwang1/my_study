@@ -1,0 +1,552 @@
+{
+  "snapshot_schema": 1,
+  "top_level": [
+    "Core",
+    "Topics",
+    "Sidecar"
+  ],
+  "topics": [
+    "ai-infra",
+    "demo",
+    "self-media"
+  ],
+  "routing": {
+    "version": 1,
+    "rules": [
+      {
+        "name": "raw-article",
+        "source_type": "article",
+        "target": "Topics/{topic}/raw/articles",
+        "type": "raw"
+      },
+      {
+        "name": "raw-paper",
+        "source_type": "paper",
+        "target": "Topics/{topic}/raw/papers",
+        "type": "raw"
+      },
+      {
+        "inbox_type": "idea",
+        "name": "raw-idea",
+        "target": "Topics/{topic}/raw/inbox/ideas",
+        "type": "raw"
+      },
+      {
+        "inbox_type": "link",
+        "name": "raw-link",
+        "target": "Topics/{topic}/raw/inbox/links",
+        "type": "raw"
+      },
+      {
+        "inbox_type": "scratch",
+        "name": "raw-scratch",
+        "target": "Topics/{topic}/raw/inbox/scratch",
+        "type": "raw"
+      },
+      {
+        "name": "raw-to-organize",
+        "status": "to-organize",
+        "target": "Topics/{topic}/raw/inbox/to-organize",
+        "type": "raw"
+      },
+      {
+        "name": "source-to-read",
+        "status": "to-read",
+        "target": "Topics/{topic}/sources/to-read",
+        "type": "source"
+      },
+      {
+        "name": "source-article",
+        "source_type": "article",
+        "target": "Topics/{topic}/sources/articles",
+        "type": "source"
+      },
+      {
+        "name": "source-community",
+        "source_type": "community",
+        "target": "Topics/{topic}/sources/community",
+        "type": "source"
+      },
+      {
+        "name": "source-github",
+        "source_type": "github",
+        "target": "Topics/{topic}/sources/github",
+        "type": "source"
+      },
+      {
+        "name": "source-official-doc",
+        "source_type": "official-doc",
+        "target": "Topics/{topic}/sources/official-docs",
+        "type": "source"
+      },
+      {
+        "name": "source-paper",
+        "source_type": "paper",
+        "target": "Topics/{topic}/sources/papers",
+        "type": "source"
+      },
+      {
+        "name": "source-product",
+        "source_type": "product",
+        "target": "Topics/{topic}/sources/product",
+        "type": "source"
+      },
+      {
+        "name": "source-report",
+        "source_type": "report",
+        "target": "Topics/{topic}/sources/reports",
+        "type": "source"
+      },
+      {
+        "name": "source-video",
+        "source_type": "video",
+        "target": "Topics/{topic}/sources/videos",
+        "type": "source"
+      },
+      {
+        "name": "knowledge-subarea-compute",
+        "sub_area": "compute",
+        "target": "Topics/{topic}/knowledge/compute",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-training",
+        "sub_area": "training",
+        "target": "Topics/{topic}/knowledge/training",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-inference",
+        "sub_area": "inference",
+        "target": "Topics/{topic}/knowledge/inference",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-mlops",
+        "sub_area": "mlops",
+        "target": "Topics/{topic}/knowledge/mlops",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-storage-network",
+        "sub_area": "storage-network",
+        "target": "Topics/{topic}/knowledge/storage-network",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-cost",
+        "sub_area": "cost",
+        "target": "Topics/{topic}/knowledge/cost",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge-subarea-foundation",
+        "sub_area": "foundation",
+        "target": "Topics/{topic}/knowledge/foundation",
+        "type": "knowledge"
+      },
+      {
+        "name": "knowledge",
+        "target": "Topics/{topic}/knowledge",
+        "type": "knowledge"
+      },
+      {
+        "name": "question-backlog",
+        "status": "backlog",
+        "target": "Topics/{topic}/questions/backlog",
+        "type": "question"
+      },
+      {
+        "name": "question-to-research",
+        "status": "to-research",
+        "target": "Topics/{topic}/questions/to-research",
+        "type": "question"
+      },
+      {
+        "name": "question-answered",
+        "status": "answered",
+        "target": "Topics/{topic}/questions/answered",
+        "type": "question"
+      },
+      {
+        "name": "question-parked",
+        "status": "parked",
+        "target": "Topics/{topic}/questions/parked",
+        "type": "question"
+      },
+      {
+        "name": "research-survey",
+        "research_type": "survey",
+        "target": "Topics/{topic}/research/surveys",
+        "type": "research"
+      },
+      {
+        "name": "research-eval",
+        "research_type": "eval",
+        "target": "Topics/{topic}/research/evals",
+        "type": "research"
+      },
+      {
+        "name": "research-experiment",
+        "research_type": "experiment",
+        "target": "Topics/{topic}/research/experiments",
+        "type": "research"
+      },
+      {
+        "name": "research-paper",
+        "research_type": "paper",
+        "target": "Topics/{topic}/research/papers",
+        "type": "research"
+      },
+      {
+        "name": "review-incident",
+        "review_type": "incident",
+        "target": "Topics/{topic}/research/reviews/incident",
+        "type": "review"
+      },
+      {
+        "name": "review-project",
+        "review_type": "project",
+        "target": "Topics/{topic}/research/reviews/project",
+        "type": "review"
+      },
+      {
+        "name": "review-monthly",
+        "review_type": "monthly",
+        "target": "Topics/{topic}/research/reviews/monthly",
+        "type": "review"
+      },
+      {
+        "artifact_type": "qa",
+        "name": "output-qa",
+        "target": "Topics/{topic}/outputs/qa",
+        "type": "output"
+      },
+      {
+        "artifact_type": "health",
+        "name": "output-health",
+        "target": "Topics/{topic}/outputs/health",
+        "type": "output"
+      },
+      {
+        "artifact_type": "report",
+        "name": "output-report",
+        "target": "Topics/{topic}/outputs/reports",
+        "type": "output"
+      },
+      {
+        "artifact_type": "visualization",
+        "name": "output-visualization",
+        "target": "Topics/{topic}/outputs/visualizations",
+        "type": "output"
+      },
+      {
+        "artifact_type": "design-doc",
+        "name": "output-design-doc",
+        "target": "Topics/{topic}/outputs/design-docs",
+        "type": "output"
+      },
+      {
+        "artifact_type": "article",
+        "name": "output-article",
+        "target": "Topics/{topic}/outputs/articles",
+        "type": "output"
+      },
+      {
+        "artifact_type": "slides",
+        "name": "output-slides",
+        "target": "Topics/{topic}/outputs/slides",
+        "type": "output"
+      },
+      {
+        "artifact_type": "weekly",
+        "name": "output-weekly",
+        "target": "Topics/{topic}/outputs/weekly",
+        "type": "output"
+      },
+      {
+        "artifact_type": "memo",
+        "name": "output-memo",
+        "target": "Topics/{topic}/outputs/memos",
+        "type": "output"
+      },
+      {
+        "artifact_type": "content",
+        "name": "output-content",
+        "target": "Topics/{topic}/outputs/content",
+        "type": "output"
+      },
+      {
+        "artifact_type": "content",
+        "name": "output-content-published-wechat",
+        "platform": "wechat",
+        "status": "final",
+        "target": "Topics/{topic}/outputs/content/published/公众号",
+        "type": "output"
+      },
+      {
+        "artifact_type": "content",
+        "name": "output-content-published-xiaohongshu",
+        "platform": "xiaohongshu",
+        "status": "final",
+        "target": "Topics/{topic}/outputs/content/published/小红书",
+        "type": "output"
+      },
+      {
+        "artifact_type": "content",
+        "name": "output-content-published-channels",
+        "platform": "channels",
+        "status": "final",
+        "target": "Topics/{topic}/outputs/content/published/视频号",
+        "type": "output"
+      },
+      {
+        "name": "content-draft",
+        "status": "draft",
+        "target": "Topics/{topic}/outputs/content",
+        "type": "content"
+      },
+      {
+        "name": "content-published-wechat",
+        "platform": "wechat",
+        "status": "published",
+        "target": "Topics/{topic}/outputs/content/published/公众号",
+        "type": "content"
+      },
+      {
+        "name": "content-published-xiaohongshu",
+        "platform": "xiaohongshu",
+        "status": "published",
+        "target": "Topics/{topic}/outputs/content/published/小红书",
+        "type": "content"
+      },
+      {
+        "name": "content-published-channels",
+        "platform": "channels",
+        "status": "published",
+        "target": "Topics/{topic}/outputs/content/published/视频号",
+        "type": "content"
+      }
+    ],
+    "asset_rules": [
+      {
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif",
+          ".svg",
+          ".avif"
+        ],
+        "name": "asset-image",
+        "target": "Topics/{topic}/raw/assets/images"
+      },
+      {
+        "extensions": [
+          ".mp3",
+          ".wav",
+          ".m4a",
+          ".aac",
+          ".flac",
+          ".ogg"
+        ],
+        "name": "asset-audio",
+        "target": "Topics/{topic}/raw/assets/audio"
+      },
+      {
+        "extensions": [
+          ".pdf"
+        ],
+        "name": "asset-pdf",
+        "target": "Topics/{topic}/raw/assets/pdf"
+      },
+      {
+        "extensions": [
+          ".mp4",
+          ".mov",
+          ".mkv",
+          ".webm",
+          ".m4v"
+        ],
+        "name": "asset-video",
+        "target": "Topics/{topic}/raw/assets/video"
+      }
+    ],
+    "asset_metadata_rules": [
+      {
+        "asset_type": "screenshot",
+        "name": "asset-screenshot",
+        "target": "Topics/{topic}/raw/assets/screenshots"
+      },
+      {
+        "asset_type": "cover",
+        "name": "asset-cover",
+        "target": "Topics/{topic}/raw/assets/covers"
+      },
+      {
+        "asset_type": "project",
+        "name": "asset-project",
+        "target": "Topics/{topic}/raw/assets/projects"
+      }
+    ],
+    "core_rules": [
+      {
+        "core_kind": "concept",
+        "name": "core-concept",
+        "target": "Core/Concepts/{core_domain}"
+      },
+      {
+        "core_kind": "entity",
+        "name": "core-entity",
+        "target": "Core/Entities"
+      },
+      {
+        "core_kind": "framework",
+        "name": "core-framework",
+        "target": "Core/Frameworks/{core_domain}"
+      },
+      {
+        "core_kind": "method",
+        "name": "core-method",
+        "target": "Core/Methods/{core_domain}"
+      },
+      {
+        "core_kind": "shared-source",
+        "name": "core-shared-source",
+        "target": "Core/Shared-Sources"
+      },
+      {
+        "core_kind": "moc",
+        "name": "core-moc",
+        "target": "Core/Indexes/MOCs"
+      }
+    ]
+  },
+  "capabilities": {
+    "auto_router": true,
+    "universal_new_object": true,
+    "docs_sync": true
+  },
+  "inventory": {
+    "templates": [
+      "Concept.md",
+      "Entity.md",
+      "Health Report.md",
+      "Output.md",
+      "QA.md",
+      "Question.md",
+      "Research.md",
+      "Source.md",
+      "Universal New Object",
+      "ai-infra",
+      "self-media",
+      "web-clipper"
+    ],
+    "policies": [
+      "docs-sync-policy.md",
+      "evidence-policy.md",
+      "naming-policy.md",
+      "release-policy.md",
+      "review-policy.md",
+      "routing-policy.md"
+    ],
+    "schemas": [
+      "common.schema.md",
+      "concept.schema.md",
+      "docs-sync.schema.md",
+      "entity.schema.md",
+      "health-report.schema.md",
+      "method-framework.schema.md",
+      "output.schema.md",
+      "qa.schema.md",
+      "question.schema.md",
+      "release.schema.md",
+      "research.schema.md",
+      "routing.schema.md",
+      "source.schema.md"
+    ],
+    "workflows": [
+      "compile-topic.md",
+      "distill-output-to-knowledge.md",
+      "docs-sync.md",
+      "generate-output.md",
+      "health-check.md",
+      "ingest-source.md",
+      "promote-to-core.md",
+      "release-builder.md",
+      "research-question.md",
+      "route-knowledge.md"
+    ]
+  },
+  "internal_hashes": {
+    "Core/System/policies/docs-sync-policy.md": "00fbe2229060d5bbc3d9b19ca8ca612fcd11473848c6d15a66dd7aa8becb3384",
+    "Core/System/policies/evidence-policy.md": "ae09d37df1e347285483f6f17a6e6f17c7734c9c16dc85e4053ed57056df657b",
+    "Core/System/policies/naming-policy.md": "66b350d36fc772c265880b320e37be6c3f5a022ca4f72da7467c6d55b20810f6",
+    "Core/System/policies/release-policy.md": "bda784195add0ec11eea17649915b15138d5e12a03544e4270a80a720ef86416",
+    "Core/System/policies/review-policy.md": "4eee176382bfaec25e6767f38c47427cf27183997cad1204f378232b29fb5f31",
+    "Core/System/policies/routing-policy.md": "68e3f6e7b0a1386fbb675537564046fdc444797ffafe486e6c714cd99100d3c7",
+    "Core/System/schemas/common.schema.md": "c330d6e41dddd34b244b2cac789ec38b103a2c82f3c0fc5b2fbd4561a8547e79",
+    "Core/System/schemas/concept.schema.md": "fdaec4f343c919818caf82e09a54e61fa18946ddfb64d6160d49b5ae838a80e8",
+    "Core/System/schemas/docs-sync.schema.md": "5dad880c602067aa9c6e9600fc8430b9dc20f5726576a8c7775ee70f4ebbc997",
+    "Core/System/schemas/entity.schema.md": "ecd5d7dc93caa8b783745c84b810e3f01bf7b67fff17404e519b54ff1e2095d3",
+    "Core/System/schemas/health-report.schema.md": "dbf26d1f3187a058e823b541db31ee759a5c00754c1676599e829d7ba8efcc18",
+    "Core/System/schemas/method-framework.schema.md": "74d85a1caafa71856d4123145da0c82bf5b3f2540284c3e115c105e36fd290b8",
+    "Core/System/schemas/output.schema.md": "49699df10d5d4d79ec8e5265344db1da5b11ee87186008d188271430d0d7478b",
+    "Core/System/schemas/qa.schema.md": "cfea27147ab0ee62e14f2dd734a356d5d770a403c97a59a3dacdc0bd0694c97f",
+    "Core/System/schemas/question.schema.md": "424e827388b592bae66b7382127e3f044dda90d4fab0b36a282eef6c38c28e6e",
+    "Core/System/schemas/release.schema.md": "4a07e29f10ba3776bdfa18205b68379dd08e4bf60cf32a7e65d85fd6b9e0c797",
+    "Core/System/schemas/research.schema.md": "799589f227dd78841119bb7cf04a44809fa0e2dd1f0848f1d20c54290c017a90",
+    "Core/System/schemas/routing.schema.md": "85e5ab865b89709c1ef41d758bf423f2f56abff3f3658b7f5d25c2d0031160eb",
+    "Core/System/schemas/source.schema.md": "078f1749d59133bc552cb2c0718f71c934ff995af0d74005bae553f876fe7cb3",
+    "Core/System/templates/Concept.md": "6aaf3788eada108b44ce993b8f93e48babbfd0b8d591bd7c4c5b2d856ef6c785",
+    "Core/System/templates/Entity.md": "35eba789b87e6485e331af1f8201ff1154651d30ad5e038ad888be9cea761851",
+    "Core/System/templates/Health Report.md": "c05a2a739d4d182c8575de2d29418c29c71b3c68e0cfb605ea6a4c8b53c1c17d",
+    "Core/System/templates/Output.md": "e25350f1d5e9bdb808d8ffb181ab780ad0e7c6cb4e0f36cdf19728d57e22dc8e",
+    "Core/System/templates/QA.md": "8b56688d49d85eb3644bcf1f1018383a61129c916435038dbbcaaac272ae7ffe",
+    "Core/System/templates/Question.md": "8a79dc1a16728cf0c2f89698dc9f7546f580b7d557290cc237555b19ac5bbd56",
+    "Core/System/templates/Research.md": "2ef4b2867ac9145473cf3dc0f361ac72fe73f7cc39a67d39140effec6525023a",
+    "Core/System/templates/Source.md": "0ab3c4d3ecf87714c0eeeb6cc4c904b14b7111c144fa5d02f7898d073ff464f2",
+    "Core/System/templates/Universal New Object/README-Universal-New-Object.md": "28069821ebba0feaac40e1c030304da1fb516693f4e2b4648df06680bd93aa95",
+    "Core/System/templates/Universal New Object/Universal New Object.md": "397f289058950d37655fca494aca82c6c4eedc22d4252d5a1e32c17893030416",
+    "Core/System/templates/Universal New Object/scripts/ai_native_new_object.js": "268ade5f5724e6caa64b16bdfe384e79ec926e09e3cebfa76e7e4d02266f13c0",
+    "Core/System/templates/ai-infra/周报模板.md": "18012fc6356b78f28908dc9337bdc16497e064fd3134aed6eeea4c2faa709206",
+    "Core/System/templates/ai-infra/实验记录模板.md": "00135da09f144380d88d74a91e1d4525e6f71a68520639ac6e322cf1a37c407e",
+    "Core/System/templates/ai-infra/技术图文文档模板.md": "17f7509421a857b09170050b0b4d33541052cc8d010b5620a68aa5d62936e38c",
+    "Core/System/templates/ai-infra/技术调研模板.md": "b05e2df3cde3c8d2f940a017a0098a27b002321e4e1494c4181e35888c1e40f1",
+    "Core/System/templates/ai-infra/故障复盘模板.md": "c6caac2e7d8e3a41cd761db156d3bf1a6f22f0906c8336b307b593c59ec9d07b",
+    "Core/System/templates/ai-infra/知识笔记模板.md": "6c64ebb4d1fea195cb3dd7e8a764acec303cf949a46924bf0085d1eff54c447a",
+    "Core/System/templates/ai-infra/论文精读模板.md": "bb2c34196e6252e253ce394ab0ef71f211fa513b6d8313d8a2d64669e63b719a",
+    "Core/System/templates/ai-infra/设计文档模板.md": "376ec615ae53fb8d0d38ce4b3fd02184bb97f419fbc245495c4053c6c04616de",
+    "Core/System/templates/ai-infra/资料笔记模板.md": "7f6267c0c63a97ba88126910cb5150080baafb0f484d1251c78a095f3ec385dd",
+    "Core/System/templates/ai-infra/选型对比模板.md": "6280026fa990d29d6df49a15aea261341487de7eedfd41f8c3a271ccad73deac",
+    "Core/System/templates/self-media/公众号模板.md": "2914dd19f08a2559eeb7f282f712efc805b94565e08cfd769230724eae0bdde8",
+    "Core/System/templates/self-media/内容母本模板.md": "d6afdcfa6ce57a98db4810a189a4f7facd56cb3b825698c34028601bdce4fd09",
+    "Core/System/templates/self-media/内容项目模板.md": "79c45046970e07467c48faadd564554b5aad7c5af32b3365bdf05f2216e90099",
+    "Core/System/templates/self-media/发布记录模板.md": "41e4cbf86523c2bbaa8ce2ae705e2cafbd760dcc078278bf24901c2fde11b28c",
+    "Core/System/templates/self-media/复盘模板.md": "8c9fb3152318b47c7e128e5128c200f10bcc03ab66faddc0382d516de2f36838",
+    "Core/System/templates/self-media/小红书模板.md": "f13b4f6cb5156a7d4aa49f0d877c7878f1320eb0186a94ab97154fa37abab61b",
+    "Core/System/templates/self-media/知识笔记模板.md": "3b117d5d635b584f6da66e294bf74185beb6ac284e2008802e2f9a775162883b",
+    "Core/System/templates/self-media/视频号模板.md": "4a5b941a7e488bc01f43187fc43615f41adc3186e6a446df24f76f93ea438141",
+    "Core/System/templates/self-media/资料笔记模板.md": "3ee90fb63a87d1d108ab6edb369228323a2415182cc655730fd63f8422267c3f",
+    "Core/System/templates/self-media/选题模板.md": "35f1bba71d934bf6767cca29616f685dc606e4a8600758f4c27e9fa4da5b04ca",
+    "Core/System/templates/web-clipper/raw-article-ai-infra.json": "7ab0ca474d3613395c1652fdc0fc4f8c1686634d9bcca91983af29fa2767ec41",
+    "Core/System/workflows/compile-topic.md": "9b1cb9d597dc38682c7b985e1177c4b5e3326d21b8b919862387fbd131351ecd",
+    "Core/System/workflows/distill-output-to-knowledge.md": "aabb687dd4da76c63596bb2ada61dd5f44ebfa43f1b0b4877a16bc9ad0096432",
+    "Core/System/workflows/docs-sync.md": "69e88ec91acf89e15591e9d06df3e35002b30c08895b96a878421b9d4653fc8a",
+    "Core/System/workflows/generate-output.md": "ae28bbe8ac123c63a090232535cc7c0121b98032c9f657194837123cafc75ced",
+    "Core/System/workflows/health-check.md": "b7c3845c23335a02c242fded1df7e62365ecc0294234902a507efc7e2a145031",
+    "Core/System/workflows/ingest-source.md": "b4b16531fd0d888b9c9ea6066693ee657efddb1971be74894df7ebff95bb2af1",
+    "Core/System/workflows/promote-to-core.md": "c10cf32f78ac171788a0ec63907a769250ead01a3ced2640336e8d8e0493e161",
+    "Core/System/workflows/release-builder.md": "484f7eb1c8b55daa7e5dbf8574f57c60a9901c5468af1089ce8364cc4ae2cd9d",
+    "Core/System/workflows/research-question.md": "647e9bd44fa9edbe1d3d7e491b40759716caf5e745e330581f92fabaa5a74fc6",
+    "Core/System/workflows/route-knowledge.md": "9853e2268da7140eee0256c8284b1d4ba87a497d81fe5eeb210e0348e614deda",
+    "Sidecar/tools/docs-sync/docs-sync.toml": "0b934bd480115b0435883a304d230f3b6891c9120f59886f4dde7ae8132392fe",
+    "Sidecar/tools/docs-sync/docs_sync.py": "45accf4c24183c272f8b21ecd6776d8745790b29a40a02224d351b81e2bbcb58",
+    "Sidecar/tools/knowledge-router/knowledge_router.py": "ff3e842b8d13870f4cc8bca3ad35b7807a2939c43d8608d58f6c8905d0b78006",
+    "Sidecar/tools/knowledge-router/routing-rules.toml": "8784577c744e24fbf8e8e7dec98da8a7c6e1135989791f1145719a599558c718"
+  },
+  "public_fingerprint": "34dcc7ef0b8b283df3f1d534c7eb3751daf8d689aecc7b53199f822aec1f0795",
+  "strong_fingerprint": "39ce69378d31594798b2e522a67d314289168ff630c718341764a9419b258928",
+  "generated_at": "2026-08-29T02:03:53"
+}

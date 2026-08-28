@@ -1,0 +1,7 @@
+size,bytes,kernel,ctas,threads_per_cta,nworks,evidence_count
+8B,8,AllReduce_AGxLL_R,1,512,1,29
+4KB,4096,AllReduce_AGxLL_R,4,512,1,29
+8KB,8192,AllReduce_AGxLL_R,4,512,1,29
+16KB,16384,AllReduce_AGxLL_R,6,512,1,29
+32KB,32768,AllReduce_AGxLL_R,7,512,1,29
+64MB,67108864,AllReduce_AGxLL_R,7,512,1,28

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+</marker>
+</defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#1a2b4a">GIN:GPU 直接发起网络通信(put/signal)</text><text x="230" y="95" text-anchor="middle" font-size="18" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#a33">传统:CPU 发起</text><rect x="70" y="120" width="320" height="150" rx="8" fill="#fbe8ef" stroke="#4a6fa5" stroke-width="1.5"/><text x="230.0" y="200.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">CPU 编排
+内核启动 → 同步 → RDMA
+(主机-设备多次往返)</text><text x="670" y="95" text-anchor="middle" font-size="18" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#2a7a3a">GIN:GPU 发起</text><rect x="510" y="120" width="320" height="150" rx="8" fill="#e3f2e3" stroke="#4a6fa5" stroke-width="1.5"/><text x="670.0" y="200.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">CUDA 内核内 gin.put()/signal()
+GPU 直写 WQE 到 NIC 门铃
+或写描述符由 CPU 代理提交</text><rect x="160" y="330" width="260" height="90" rx="8" fill="#f0fff0" stroke="#2a7a3a" stroke-width="1.5"/><text x="290.0" y="380.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">GDAKI 后端
+零 CPU,小消息往返 16.7µs</text><rect x="480" y="330" width="260" height="90" rx="8" fill="#f0fff0" stroke="#2a7a3a" stroke-width="1.5"/><text x="610.0" y="380.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">Proxy 后端
+通用网卡,约 30µs</text><text x="450" y="465" text-anchor="middle" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#666">消息率比传统 NCCL 高 106 倍;适合 MoE 动态路由与融合内核</text></svg>

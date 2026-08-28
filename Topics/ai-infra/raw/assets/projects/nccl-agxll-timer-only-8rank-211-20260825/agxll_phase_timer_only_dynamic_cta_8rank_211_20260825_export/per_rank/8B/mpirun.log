@@ -1,0 +1,840 @@
+[1787658862.196725] [h20node3:30654:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.196725] [h20node3:30654:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658862.740788] [h20node3:30652:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.740788] [h20node3:30652:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658862.984940] [h20node3:30651:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.984940] [h20node3:30651:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658862.989012] [h20node3:30655:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.989012] [h20node3:30655:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658862.990207] [h20node3:30650:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.990207] [h20node3:30650:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658862.993103] [h20node3:30656:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658862.993103] [h20node3:30656:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658863.365633] [h20node3:30657:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658863.365633] [h20node3:30657:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658866.149182] [h20node3:30653:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658866.149182] [h20node3:30653:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+# nccl-tests version 2.19.6 nccl-headers=23007 nccl-library=23007
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 8 maxBytes 8 step: 1048576(bytes) warmup iters: 5 iters: 10 agg iters: 1 validation: 1 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid  30650 on   h20node3 device  0 [0000:2a:00] NVIDIA H20
+#  Rank  1 Group  0 Pid  30651 on   h20node3 device  1 [0000:3a:00] NVIDIA H20
+#  Rank  2 Group  0 Pid  30652 on   h20node3 device  2 [0000:4c:00] NVIDIA H20
+#  Rank  3 Group  0 Pid  30653 on   h20node3 device  3 [0000:5c:00] NVIDIA H20
+#  Rank  4 Group  0 Pid  30654 on   h20node3 device  4 [0000:aa:00] NVIDIA H20
+#  Rank  5 Group  0 Pid  30655 on   h20node3 device  5 [0000:ba:00] NVIDIA H20
+#  Rank  6 Group  0 Pid  30656 on   h20node3 device  6 [0000:ca:00] NVIDIA H20
+#  Rank  7 Group  0 Pid  30657 on   h20node3 device  7 [0000:da:00] NVIDIA H20
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30650:30650 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30650:30650 [0] NCCL INFO cudaDriverVersion 13020
+h20node3:30650:30650 [0] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30650:30650 [0] NCCL INFO NCCL git version unknown unknown
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30656:30656 [6] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30656:30656 [6] NCCL INFO cudaDriverVersion 13020
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30655:30655 [5] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30652:30652 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30653:30653 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30655:30655 [5] NCCL INFO cudaDriverVersion 13020
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30651:30651 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30652:30652 [2] NCCL INFO cudaDriverVersion 13020
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30657:30657 [7] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30654:30654 [4] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30651:30651 [1] NCCL INFO cudaDriverVersion 13020
+h20node3:30653:30653 [3] NCCL INFO cudaDriverVersion 13020
+h20node3:30657:30657 [7] NCCL INFO cudaDriverVersion 13020
+h20node3:30654:30654 [4] NCCL INFO cudaDriverVersion 13020
+h20node3:30656:30656 [6] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30656:30656 [6] NCCL INFO NCCL git version unknown unknown
+h20node3:30654:30654 [4] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30654:30654 [4] NCCL INFO NCCL git version unknown unknown
+h20node3:30652:30652 [2] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30652:30652 [2] NCCL INFO NCCL git version unknown unknown
+h20node3:30657:30657 [7] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30657:30657 [7] NCCL INFO NCCL git version unknown unknown
+h20node3:30653:30653 [3] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30653:30653 [3] NCCL INFO NCCL git version unknown unknown
+h20node3:30655:30655 [5] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30655:30655 [5] NCCL INFO NCCL git version unknown unknown
+h20node3:30651:30651 [1] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30651:30651 [1] NCCL INFO NCCL git version unknown unknown
+h20node3:30650:30650 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30650:30650 [0] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30650:30650 [0] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30650:30650 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30650:30650 [0] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30650:30650 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30650:30650 [0] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30650:30650 [0] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30650:30650 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30650:30650 [0] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30650:30650 [0] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x559cde515470, ncclRma: (nil)
+h20node3:30650:30650 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30650:30650 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30650:30650 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30650:30650 [0] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30650:30650 [0] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x559cde515470, ncclGin: (nil)
+h20node3:30650:30650 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30650:30650 [0] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30650:30650 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30656:30656 [6] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30656:30656 [6] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30656:30656 [6] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30656:30656 [6] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30656:30656 [6] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30656:30656 [6] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30656:30656 [6] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30656:30656 [6] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30656:30656 [6] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30656:30656 [6] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30656:30656 [6] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x56451a728830, ncclRma: (nil)
+h20node3:30653:30653 [3] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30653:30653 [3] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30653:30653 [3] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30653:30653 [3] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30653:30653 [3] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30657:30657 [7] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30657:30657 [7] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30655:30655 [5] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30655:30655 [5] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30655:30655 [5] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30657:30657 [7] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30657:30657 [7] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30657:30657 [7] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30655:30655 [5] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30655:30655 [5] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30651:30651 [1] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30651:30651 [1] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30651:30651 [1] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30651:30651 [1] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30651:30651 [1] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30654:30654 [4] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30654:30654 [4] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30654:30654 [4] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30654:30654 [4] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30654:30654 [4] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30652:30652 [2] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30652:30652 [2] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30652:30652 [2] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30652:30652 [2] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30652:30652 [2] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30656:30656 [6] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30656:30656 [6] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30656:30656 [6] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30656:30656 [6] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30656:30656 [6] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x56451a728830, ncclGin: (nil)
+h20node3:30656:30656 [6] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30656:30656 [6] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30656:30656 [6] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30653:30653 [3] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30653:30653 [3] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30653:30653 [3] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30653:30653 [3] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30653:30653 [3] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30653:30653 [3] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x557e26236260, ncclRma: (nil)
+h20node3:30651:30651 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30651:30651 [1] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30651:30651 [1] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30651:30651 [1] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30651:30651 [1] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30651:30651 [1] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x558b20b16560, ncclRma: (nil)
+h20node3:30657:30657 [7] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30657:30657 [7] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30657:30657 [7] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30657:30657 [7] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30657:30657 [7] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30657:30657 [7] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x564ce543dac0, ncclRma: (nil)
+h20node3:30654:30654 [4] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30654:30654 [4] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30654:30654 [4] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30654:30654 [4] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30654:30654 [4] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30654:30654 [4] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55bf49236560, ncclRma: (nil)
+h20node3:30653:30653 [3] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30653:30653 [3] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30653:30653 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30653:30653 [3] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30653:30653 [3] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x557e26236260, ncclGin: (nil)
+h20node3:30653:30653 [3] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30653:30653 [3] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30653:30653 [3] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30655:30655 [5] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30655:30655 [5] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30655:30655 [5] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30655:30655 [5] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30655:30655 [5] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30655:30655 [5] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5562998d7f10, ncclRma: (nil)
+h20node3:30651:30651 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30651:30651 [1] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30651:30651 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30651:30651 [1] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30651:30651 [1] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x558b20b16560, ncclGin: (nil)
+h20node3:30651:30651 [1] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30651:30651 [1] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30651:30651 [1] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30652:30652 [2] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30652:30652 [2] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30652:30652 [2] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30652:30652 [2] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30652:30652 [2] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30652:30652 [2] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55b2ac9a2460, ncclRma: (nil)
+h20node3:30657:30657 [7] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30657:30657 [7] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30657:30657 [7] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30657:30657 [7] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30657:30657 [7] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x564ce543dac0, ncclGin: (nil)
+h20node3:30657:30657 [7] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30657:30657 [7] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30657:30657 [7] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30655:30655 [5] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30655:30655 [5] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30655:30655 [5] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30655:30655 [5] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30655:30655 [5] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5562998d7f10, ncclGin: (nil)
+h20node3:30655:30655 [5] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30655:30655 [5] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30655:30655 [5] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30654:30654 [4] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30654:30654 [4] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30654:30654 [4] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30654:30654 [4] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30654:30654 [4] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55bf49236560, ncclGin: (nil)
+h20node3:30654:30654 [4] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30654:30654 [4] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30654:30654 [4] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30652:30652 [2] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30652:30652 [2] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30652:30652 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30652:30652 [2] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30652:30652 [2] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55b2ac9a2460, ncclGin: (nil)
+h20node3:30652:30652 [2] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30652:30652 [2] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30652:30652 [2] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30650:30650 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x559cd6163e70 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 2a000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30656:30656 [6] NCCL INFO [Rank 6] ncclCommInitRankConfig comm 0x564512377340 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId ca000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30653:30653 [3] NCCL INFO [Rank 3] ncclCommInitRankConfig comm 0x557e1de84c10 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 5c000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30651:30651 [1] NCCL INFO [Rank 1] ncclCommInitRankConfig comm 0x558b18764e80 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 3a000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30657:30657 [7] NCCL INFO [Rank 7] ncclCommInitRankConfig comm 0x564cdd08c640 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30650:30650 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30657:30657 [7] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30654:30654 [4] NCCL INFO [Rank 4] ncclCommInitRankConfig comm 0x55bf40e84eb0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId aa000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30655:30655 [5] NCCL INFO [Rank 5] ncclCommInitRankConfig comm 0x556291526980 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ba000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30654:30654 [4] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30655:30655 [5] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30656:30656 [6] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30652:30652 [2] NCCL INFO [Rank 2] ncclCommInitRankConfig comm 0x55b2a45f0bc0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 4c000 commId 0xa6b733dd8e447bc3 - Init START
+h20node3:30651:30651 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30652:30652 [2] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30653:30653 [3] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30656:30656 [6] NCCL INFO MNNVL busId 0xca000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30657:30657 [7] NCCL INFO MNNVL busId 0xda000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30655:30655 [5] NCCL INFO MNNVL busId 0xba000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30651:30651 [1] NCCL INFO MNNVL busId 0x3a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30650:30650 [0] NCCL INFO MNNVL busId 0x2a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30652:30652 [2] NCCL INFO MNNVL busId 0x4c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30654:30654 [4] NCCL INFO MNNVL busId 0xaa000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30653:30653 [3] NCCL INFO MNNVL busId 0x5c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30655:30655 [5] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 5 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30652:30652 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30653:30653 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30654:30654 [4] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 4 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30650:30650 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30657:30657 [7] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30656:30656 [6] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 6 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30651:30651 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30655:30655 [5] NCCL INFO Rank 5: 3 Net devices
+h20node3:30655:30655 [5] NCCL INFO Rank 5: 0 CollNet devices
+h20node3:30652:30652 [2] NCCL INFO Rank 2: 3 Net devices
+h20node3:30652:30652 [2] NCCL INFO Rank 2: 0 CollNet devices
+h20node3:30653:30653 [3] NCCL INFO Rank 3: 3 Net devices
+h20node3:30653:30653 [3] NCCL INFO Rank 3: 0 CollNet devices
+h20node3:30650:30650 [0] NCCL INFO Rank 0: 3 Net devices
+h20node3:30650:30650 [0] NCCL INFO Rank 0: 0 CollNet devices
+h20node3:30651:30651 [1] NCCL INFO Rank 1: 3 Net devices
+h20node3:30651:30651 [1] NCCL INFO Rank 1: 0 CollNet devices
+h20node3:30656:30656 [6] NCCL INFO Rank 6: 3 Net devices
+h20node3:30656:30656 [6] NCCL INFO Rank 6: 0 CollNet devices
+h20node3:30654:30654 [4] NCCL INFO Rank 4: 3 Net devices
+h20node3:30654:30654 [4] NCCL INFO Rank 4: 0 CollNet devices
+h20node3:30657:30657 [7] NCCL INFO Rank 7: 3 Net devices
+h20node3:30657:30657 [7] NCCL INFO Rank 7: 0 CollNet devices
+h20node3:30653:30653 [3] NCCL INFO comm 0x557e1de84c10 rank 3 nRanks 8 nNodes 1 localRanks 8 localRank 3 MNNVL 0
+h20node3:30652:30652 [2] NCCL INFO comm 0x55b2a45f0bc0 rank 2 nRanks 8 nNodes 1 localRanks 8 localRank 2 MNNVL 0
+h20node3:30655:30655 [5] NCCL INFO comm 0x556291526980 rank 5 nRanks 8 nNodes 1 localRanks 8 localRank 5 MNNVL 0
+h20node3:30655:30655 [5] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 6/-1/-1->5->4 [2] 6/-1/-1->5->4 [3] 6/-1/-1->5->4 [4] 6/-1/-1->5->4 [5] 6/-1/-1->5->4 [6] 6/-1/-1->5->4 [7] 6/-1/-1->5->4 [8] 6/-1/-1->5->4 [9] 6/-1/-1->5->4 [10] 6/-1/-1->5->4 [11] 6/-1/-1->5->4 [12] 6/-1/-1->5->4 [13] 6/-1/-1->5->4 [14] 6/-1/-1->5->4 [15] 6/-1/-1->5->4 [16] 6/-1/-1->5->4 [17] 6/-1/-1->5->4 [18] 6/-1/-1->5->4 [19] 6/-1/-1->5->4 [20] 6/-1/-1->5->4 [21] 6/-1/-1->5->4 [22] 6/-1/-1->5->4 [23] 6/-1/-1->5->4
+h20node3:30654:30654 [4] NCCL INFO comm 0x55bf40e84eb0 rank 4 nRanks 8 nNodes 1 localRanks 8 localRank 4 MNNVL 0
+h20node3:30651:30651 [1] NCCL INFO comm 0x558b18764e80 rank 1 nRanks 8 nNodes 1 localRanks 8 localRank 1 MNNVL 0
+h20node3:30651:30651 [1] NCCL INFO Trees [0] 3/-1/-1->1->2 [1] 3/-1/-1->1->2 [2] 3/-1/-1->1->2 [3] 3/-1/-1->1->2 [4] 3/-1/-1->1->2 [5] 3/-1/-1->1->2 [6] 3/-1/-1->1->2 [7] 3/-1/-1->1->2 [8] 3/-1/-1->1->2 [9] 3/-1/-1->1->2 [10] 3/-1/-1->1->2 [11] 3/-1/-1->1->2 [12] 3/-1/-1->1->2 [13] 3/-1/-1->1->2 [14] 3/-1/-1->1->2 [15] 3/-1/-1->1->2 [16] 3/-1/-1->1->2 [17] 3/-1/-1->1->2 [18] 3/-1/-1->1->2 [19] 3/-1/-1->1->2 [20] 3/-1/-1->1->2 [21] 3/-1/-1->1->2 [22] 3/-1/-1->1->2 [23] 3/-1/-1->1->2
+h20node3:30656:30656 [6] NCCL INFO comm 0x564512377340 rank 6 nRanks 8 nNodes 1 localRanks 8 localRank 6 MNNVL 0
+h20node3:30656:30656 [6] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] 7/-1/-1->6->5 [2] 7/-1/-1->6->5 [3] 7/-1/-1->6->5 [4] 7/-1/-1->6->5 [5] 7/-1/-1->6->5 [6] 7/-1/-1->6->5 [7] 7/-1/-1->6->5 [8] 7/-1/-1->6->5 [9] 7/-1/-1->6->5 [10] 7/-1/-1->6->5 [11] 7/-1/-1->6->5 [12] 7/-1/-1->6->5 [13] 7/-1/-1->6->5 [14] 7/-1/-1->6->5 [15] 7/-1/-1->6->5 [16] 7/-1/-1->6->5 [17] 7/-1/-1->6->5 [18] 7/-1/-1->6->5 [19] 7/-1/-1->6->5 [20] 7/-1/-1->6->5 [21] 7/-1/-1->6->5 [22] 7/-1/-1->6->5 [23] 7/-1/-1->6->5
+h20node3:30650:30650 [0] NCCL INFO Local Net device counts across ranks: min 3 max 3
+h20node3:30650:30650 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+h20node3:30650:30650 [0] NCCL INFO comm 0x559cd6163e70 rank 0 nRanks 8 nNodes 1 localRanks 8 localRank 0 MNNVL 0
+h20node3:30650:30650 [0] NCCL INFO Channel 00/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 01/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 02/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 03/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 04/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 05/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 06/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 07/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 08/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 09/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 10/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 11/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 12/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 13/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 14/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 15/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 16/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 17/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 18/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 19/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 20/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 21/24 : 0 2 1 3 4 5 6 7
+h20node3:30653:30653 [3] NCCL INFO Trees [0] 4/-1/-1->3->1 [1] 4/-1/-1->3->1 [2] 4/-1/-1->3->1 [3] 4/-1/-1->3->1 [4] 4/-1/-1->3->1 [5] 4/-1/-1->3->1 [6] 4/-1/-1->3->1 [7] 4/-1/-1->3->1 [8] 4/-1/-1->3->1 [9] 4/-1/-1->3->1 [10] 4/-1/-1->3->1 [11] 4/-1/-1->3->1 [12] 4/-1/-1->3->1 [13] 4/-1/-1->3->1 [14] 4/-1/-1->3->1 [15] 4/-1/-1->3->1 [16] 4/-1/-1->3->1 [17] 4/-1/-1->3->1 [18] 4/-1/-1->3->1 [19] 4/-1/-1->3->1 [20] 4/-1/-1->3->1 [21] 4/-1/-1->3->1 [22] 4/-1/-1->3->1 [23] 4/-1/-1->3->1
+h20node3:30652:30652 [2] NCCL INFO Trees [0] 1/-1/-1->2->0 [1] 1/-1/-1->2->0 [2] 1/-1/-1->2->0 [3] 1/-1/-1->2->0 [4] 1/-1/-1->2->0 [5] 1/-1/-1->2->0 [6] 1/-1/-1->2->0 [7] 1/-1/-1->2->0 [8] 1/-1/-1->2->0 [9] 1/-1/-1->2->0 [10] 1/-1/-1->2->0 [11] 1/-1/-1->2->0 [12] 1/-1/-1->2->0 [13] 1/-1/-1->2->0 [14] 1/-1/-1->2->0 [15] 1/-1/-1->2->0 [16] 1/-1/-1->2->0 [17] 1/-1/-1->2->0 [18] 1/-1/-1->2->0 [19] 1/-1/-1->2->0 [20] 1/-1/-1->2->0 [21] 1/-1/-1->2->0 [22] 1/-1/-1->2->0 [23] 1/-1/-1->2->0
+h20node3:30657:30657 [7] NCCL INFO comm 0x564cdd08c640 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+h20node3:30657:30657 [7] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6 [2] -1/-1/-1->7->6 [3] -1/-1/-1->7->6 [4] -1/-1/-1->7->6 [5] -1/-1/-1->7->6 [6] -1/-1/-1->7->6 [7] -1/-1/-1->7->6 [8] -1/-1/-1->7->6 [9] -1/-1/-1->7->6 [10] -1/-1/-1->7->6 [11] -1/-1/-1->7->6 [12] -1/-1/-1->7->6 [13] -1/-1/-1->7->6 [14] -1/-1/-1->7->6 [15] -1/-1/-1->7->6 [16] -1/-1/-1->7->6 [17] -1/-1/-1->7->6 [18] -1/-1/-1->7->6 [19] -1/-1/-1->7->6 [20] -1/-1/-1->7->6 [21] -1/-1/-1->7->6 [22] -1/-1/-1->7->6 [23] -1/-1/-1->7->6
+h20node3:30654:30654 [4] NCCL INFO Trees [0] 5/-1/-1->4->3 [1] 5/-1/-1->4->3 [2] 5/-1/-1->4->3 [3] 5/-1/-1->4->3 [4] 5/-1/-1->4->3 [5] 5/-1/-1->4->3 [6] 5/-1/-1->4->3 [7] 5/-1/-1->4->3 [8] 5/-1/-1->4->3 [9] 5/-1/-1->4->3 [10] 5/-1/-1->4->3 [11] 5/-1/-1->4->3 [12] 5/-1/-1->4->3 [13] 5/-1/-1->4->3 [14] 5/-1/-1->4->3 [15] 5/-1/-1->4->3 [16] 5/-1/-1->4->3 [17] 5/-1/-1->4->3 [18] 5/-1/-1->4->3 [19] 5/-1/-1->4->3 [20] 5/-1/-1->4->3 [21] 5/-1/-1->4->3 [22] 5/-1/-1->4->3 [23] 5/-1/-1->4->3
+h20node3:30650:30650 [0] NCCL INFO Channel 22/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Channel 23/24 : 0 2 1 3 4 5 6 7
+h20node3:30650:30650 [0] NCCL INFO Trees [0] 2/-1/-1->0->-1 [1] 2/-1/-1->0->-1 [2] 2/-1/-1->0->-1 [3] 2/-1/-1->0->-1 [4] 2/-1/-1->0->-1 [5] 2/-1/-1->0->-1 [6] 2/-1/-1->0->-1 [7] 2/-1/-1->0->-1 [8] 2/-1/-1->0->-1 [9] 2/-1/-1->0->-1 [10] 2/-1/-1->0->-1 [11] 2/-1/-1->0->-1 [12] 2/-1/-1->0->-1 [13] 2/-1/-1->0->-1 [14] 2/-1/-1->0->-1 [15] 2/-1/-1->0->-1 [16] 2/-1/-1->0->-1 [17] 2/-1/-1->0->-1 [18] 2/-1/-1->0->-1 [19] 2/-1/-1->0->-1 [20] 2/-1/-1->0->-1 [21] 2/-1/-1->0->-1 [22] 2/-1/-1->0->-1 [23] 2/-1/-1->0->-1
+h20node3:30650:30650 [0] NCCL INFO P2P Chunksize set to 524288
+h20node3:30651:30651 [1] NCCL INFO P2P Chunksize set to 524288
+h20node3:30653:30653 [3] NCCL INFO P2P Chunksize set to 524288
+h20node3:30652:30652 [2] NCCL INFO P2P Chunksize set to 524288
+h20node3:30655:30655 [5] NCCL INFO P2P Chunksize set to 524288
+h20node3:30656:30656 [6] NCCL INFO P2P Chunksize set to 524288
+h20node3:30654:30654 [4] NCCL INFO P2P Chunksize set to 524288
+h20node3:30657:30657 [7] NCCL INFO P2P Chunksize set to 524288
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30652:30652 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30652:30652 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30652:30771 [0] NCCL INFO [Proxy Service] Device 2 CPU core 131
+h20node3:30652:30772 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 103
+h20node3:30652:30771 [2] NCCL INFO proxy listening socket at 172.31.18.85<40475>
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30650:30650 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30650:30650 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30650:30773 [0] NCCL INFO [Proxy Service] Device 0 CPU core 123
+h20node3:30650:30773 [0] NCCL INFO proxy listening socket at 172.31.18.85<36225>
+h20node3:30650:30774 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 0
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30656:30656 [6] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30653:30653 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30656:30656 [6] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30653:30653 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30656:30775 [0] NCCL INFO [Proxy Service] Device 6 CPU core 54
+h20node3:30653:30776 [0] NCCL INFO [Proxy Service] Device 3 CPU core 11
+h20node3:30656:30777 [0] NCCL INFO [Proxy Service UDS] Device 6 CPU core 55
+h20node3:30656:30775 [6] NCCL INFO proxy listening socket at 172.31.18.85<41987>
+h20node3:30653:30778 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 46
+h20node3:30653:30776 [3] NCCL INFO proxy listening socket at 172.31.18.85<40973>
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30654:30654 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30654:30654 [4] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30654:30779 [0] NCCL INFO [Proxy Service] Device 4 CPU core 57
+h20node3:30654:30780 [0] NCCL INFO [Proxy Service UDS] Device 4 CPU core 164
+h20node3:30654:30779 [4] NCCL INFO proxy listening socket at 172.31.18.85<48769>
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30651:30651 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30651:30651 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30651:30781 [0] NCCL INFO [Proxy Service] Device 1 CPU core 17
+h20node3:30651:30782 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 114
+h20node3:30651:30781 [1] NCCL INFO proxy listening socket at 172.31.18.85<46883>
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30657:30657 [7] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30657:30657 [7] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30657:30783 [0] NCCL INFO [Proxy Service] Device 7 CPU core 73
+h20node3:30657:30784 [0] NCCL INFO [Proxy Service UDS] Device 7 CPU core 171
+h20node3:30657:30783 [7] NCCL INFO proxy listening socket at 172.31.18.85<56167>
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30655:30655 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30655:30655 [5] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30655:30785 [0] NCCL INFO [Proxy Service] Device 5 CPU core 76
+h20node3:30655:30786 [0] NCCL INFO [Proxy Service UDS] Device 5 CPU core 77
+h20node3:30655:30785 [5] NCCL INFO proxy listening socket at 172.31.18.85<50897>
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30653:30653 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30653:30653 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30653:30653 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30653:30653 [3] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30654:30654 [4] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30656:30656 [6] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30654:30654 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30654:30654 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30654:30654 [4] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30656:30656 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30651:30651 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30656:30656 [6] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30656:30656 [6] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30651:30651 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30651:30651 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30651:30651 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30657:30657 [7] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30657:30657 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30657:30657 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30657:30657 [7] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30650:30650 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30650:30650 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30650:30650 [0] NCCL INFO   Algorithm   |                            Tree                  |                            Ring                  |                   CollNetDirect                  |
+h20node3:30650:30650 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30650:30650 [0] NCCL INFO  Max NThreads |            512 |            640 |            512 |            512 |            640 |            512 |              0 |              0 |            640 |
+h20node3:30650:30650 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     7.2/ 141.0 |    15.9/ 331.2 |    11.8/ 360.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     7.2/ 141.0 |    15.9/ 331.2 |    11.8/ 360.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    10.8/ 161.1 |    27.3/ 378.5 |    32.2/ 411.4 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    10.8/ 161.1 |    27.3/ 378.5 |    32.2/ 411.4 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllReduce |    15.2/  43.6 |    31.5/ 128.8 |    64.4/ 165.6 |    15.0/  80.6 |    40.6/ 189.3 |    56.0/ 205.7 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+h20node3:30650:30650 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30650:30650 [0] NCCL INFO  Max NThreads |              0 |              0 |            640 |              0 |              0 |            640 |              0 |              0 |            640 |
+h20node3:30650:30650 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |    69.2/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO   Algorithm   |                             PAT                  |
+h20node3:30650:30650 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30650:30650 [0] NCCL INFO  Max NThreads |              0 |              0 |              0 |
+h20node3:30650:30650 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30650:30650 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30650:30650 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30650:30650 [0] NCCL INFO CC Off, workFifoBytes 1048576
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30655:30655 [5] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30655:30655 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30655:30655 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30655:30655 [5] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30652:30652 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30652:30652 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30652:30652 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30652:30652 [2] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30651:30651 [1] NCCL INFO ncclCommInitRankConfig comm 0x558b18764e80 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 3a000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30655:30655 [5] NCCL INFO ncclCommInitRankConfig comm 0x556291526980 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ba000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30655:30655 [5] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 2.42 (kernels 0.47, alloc 1.44, bootstrap 0.02, allgathers 0.06, topo 0.17, graphs 0.03, connections 0.15, rest 0.08)
+h20node3:30657:30657 [7] NCCL INFO ncclCommInitRankConfig comm 0x564cdd08c640 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30653:30653 [3] NCCL INFO ncclCommInitRankConfig comm 0x557e1de84c10 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 5c000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30653:30653 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 2.42 (kernels 0.47, alloc 1.29, bootstrap 0.17, allgathers 0.06, topo 0.17, graphs 0.03, connections 0.14, rest 0.09)
+h20node3:30651:30651 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 2.42 (kernels 0.48, alloc 1.28, bootstrap 0.17, allgathers 0.04, topo 0.19, graphs 0.03, connections 0.14, rest 0.09)
+h20node3:30652:30652 [2] NCCL INFO ncclCommInitRankConfig comm 0x55b2a45f0bc0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 4c000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30652:30652 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 2.42 (kernels 0.51, alloc 1.41, bootstrap 0.00, allgathers 0.06, topo 0.17, graphs 0.03, connections 0.16, rest 0.07)
+h20node3:30656:30656 [6] NCCL INFO ncclCommInitRankConfig comm 0x564512377340 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId ca000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30656:30656 [6] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 2.45 (kernels 0.45, alloc 1.10, bootstrap 0.41, allgathers 0.03, topo 0.17, graphs 0.06, connections 0.15, rest 0.08)
+h20node3:30657:30657 [7] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 2.42 (kernels 0.47, alloc 1.36, bootstrap 0.10, allgathers 0.00, topo 0.17, graphs 0.09, connections 0.15, rest 0.08)
+h20node3:30650:30650 [0] NCCL INFO ncclCommInitRankConfig comm 0x559cd6163e70 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 2a000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30650:30650 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 2.46 (kernels 0.32, alloc 0.40, bootstrap 1.25, allgathers 0.06, topo 0.17, graphs 0.03, connections 0.16, rest 0.07)
+h20node3:30654:30654 [4] NCCL INFO ncclCommInitRankConfig comm 0x55bf40e84eb0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId aa000 commId 0xa6b733dd8e447bc3 - Init COMPLETE
+h20node3:30654:30654 [4] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 2.42 (kernels 0.48, alloc 1.42, bootstrap 0.03, allgathers 0.00, topo 0.17, graphs 0.09, connections 0.15, rest 0.08)
+h20node3:30650:30650 [0] NCCL INFO Symmetric VA size=96GB
+h20node3:30653:30653 [3] NCCL INFO Symmetric VA size=96GB
+h20node3:30657:30657 [7] NCCL INFO Symmetric VA size=96GB
+h20node3:30655:30655 [5] NCCL INFO Symmetric VA size=96GB
+h20node3:30654:30654 [4] NCCL INFO Symmetric VA size=96GB
+h20node3:30652:30652 [2] NCCL INFO Symmetric VA size=96GB
+h20node3:30656:30656 [6] NCCL INFO Symmetric VA size=96GB
+h20node3:30651:30651 [1] NCCL INFO Symmetric VA size=96GB
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong 
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)         
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881212619520,9504672,1184,0,352,0,9502880,0,0,0,96,34749,34749,1,3,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881222182624,129216,800,32,256,0,127872,0,32,0,64,434,434,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881222366240,18656,832,32,320,0,17248,0,0,0,96,61,61,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881222439072,2464,992,0,288,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881222495808,2304,832,0,288,0,928,0,32,0,64,2,2,1,0,0
+           8             2     float     sum      -1AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876872237408,7602688,1088,32,288,0,7601024,32,0,0,96,28576,28576,1,2,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876879899104,116384,736,32,320,0,115040,0,32,0,64,400,400,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876880069312,25952,832,0,288,0,24576,32,0,0,64,92,92,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876880148992,2944,608,0,448,0,1632,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876880205664,2656,672,32,416,0,1280,32,0,0,96,4,4,1,0,0
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880102226688,7449664,1248,0,544,0,7447616,0,32,0,64,27317,27317,1,2,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880109734656,145920,768,32,288,0,144576,32,0,0,64,490,490,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880109934816,1952,672,32,416,0,576,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880109990976,2624,608,32,416,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880110047904,2240,768,0,288,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876687883520,2400,1184,0,384,0,576,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876688003008,168896,800,32,256,0,167584,0,0,0,96,564,564,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876688224800,26112,832,0,288,0,24768,0,0,0,96,88,88,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876688304736,2656,768,32,288,0,1312,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876688361312,2560,800,32,256,0,1216,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877769363712,7838752,1216,32,416,0,7836832,32,0,0,96,28598,28598,1,2,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877777262208,121696,832,0,256,0,120384,0,0,0,96,406,406,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877777438528,18880,736,32,320,0,17568,0,32,0,64,62,62,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877777511648,2240,608,32,416,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877777568096,2080,800,32,416,0,608,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877024939808,7102816,1120,32,448,0,7100960,32,0,0,64,25945,25945,1,2,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877032101472,111520,768,0,320,0,110208,0,0,0,96,374,374,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877032266880,31136,544,64,448,0,29824,32,0,0,64,106,106,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877032352000,2144,864,32,416,0,576,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879138021600,554368,1056,0,448,0,552608,0,32,0,64,2084,2084,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879138634912,116256,800,32,256,0,114912,0,32,0,64,397,397,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879138805024,31712,832,0,256,0,30368,0,0,0,64,114,114,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879138890592,2720,832,0,256,0,1376,32,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877032408000,2912,768,0,320,0,1600,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879138946912,3136,640,0,448,0,1792,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878215665376,7110176,1248,0,416,0,7108288,0,0,0,96,25986,25986,1,2,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878222833248,135296,800,0,288,0,133952,0,32,0,64,453,453,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878223022624,7808,800,32,352,0,6400,0,32,0,96,22,22,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878223084640,2304,832,0,288,0,928,32,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878223141248,2304,800,32,288,0,928,0,32,0,64,2,2,1,0,0
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876896963680,2727296,832,32,256,0,2725920,0,0,0,96,9497,9497,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881236841504,5139200,800,32,256,0,5137888,0,0,0,64,17427,17427,1,1,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242079904,10464,672,32,384,0,9120,0,0,0,64,31,31,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242143808,2304,832,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242200704,1888,768,32,256,0,608,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242257280,2176,512,64,416,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242314240,1920,800,0,288,0,576,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242370720,2272,800,0,288,0,928,32,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242427584,1920,768,32,288,0,576,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880127274976,2257824,832,32,256,0,2256448,0,32,0,64,7661,7661,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129633920,8256,864,0,256,0,6880,0,0,0,64,22,22,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129695264,2944,768,0,320,0,1600,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129752384,2272,800,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129809248,2208,512,64,448,0,928,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129865664,2592,544,32,448,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129922496,2496,544,32,448,0,1248,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880129979168,2592,576,32,416,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880130035776,2624,768,0,288,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242623840,1984,864,32,256,0,576,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242731168,4608,704,0,448,0,3200,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242789440,1888,800,0,288,0,576,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242845536,2624,768,32,256,0,1312,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242902592,2240,768,32,256,0,960,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878242959200,2656,800,32,256,0,1312,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243016192,2272,800,0,288,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243072608,2656,800,0,288,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243129600,1920,768,0,320,0,576,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243185792,2624,800,0,256,0,1312,32,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243242560,2304,832,0,288,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879156999712,1432640,800,0,288,0,1431296,0,32,0,64,4992,4992,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158534688,7168,832,32,256,0,5792,32,0,0,96,21,21,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158594720,3168,832,32,416,0,1664,0,32,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158651520,3168,800,32,256,0,1824,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158708896,2368,800,0,256,0,1088,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158765088,3136,800,0,256,0,1824,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158822144,2624,576,0,448,0,1344,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158878304,3328,544,32,448,0,2080,0,0,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158935104,2976,800,0,288,0,1664,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879158991936,2816,576,32,416,0,1536,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877050543488,1349856,864,0,256,0,1348480,0,32,0,64,4583,4583,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877051994720,8160,832,32,288,0,6784,0,0,0,96,22,22,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052055904,2976,768,0,288,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052112960,2624,768,32,288,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052170208,1856,576,32,416,0,576,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052226240,3008,768,32,256,0,1696,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052283424,2304,768,0,320,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052339680,2624,800,0,256,0,1312,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052396224,3008,800,0,288,0,1664,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052453248,2656,832,0,256,0,1344,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877052509824,2624,800,0,288,0,1312,0,32,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876705691488,2154912,1024,32,256,0,2153344,0,32,0,64,7299,7299,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876707951552,4320,800,32,288,0,2944,0,32,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708008736,3392,832,0,288,0,2016,32,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708066208,2272,768,32,256,0,960,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708122880,2560,544,32,448,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708179584,2592,544,64,416,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708236096,2592,544,64,448,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708292672,2624,800,0,256,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708349184,3008,800,0,288,0,1664,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708406144,2624,800,0,288,0,1312,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708462656,2688,832,0,288,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876899798368,1824,800,0,288,0,480,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876899852896,3584,832,0,288,0,2208,0,32,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876899910144,2848,800,0,256,0,1568,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876899966944,2976,800,0,288,0,1664,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900023840,2784,512,32,448,0,1536,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900080224,3168,512,32,448,0,1920,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900136928,3072,512,64,448,0,1824,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900193504,2976,800,0,288,0,1664,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900250240,2880,768,32,288,0,1536,32,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900306816,2944,576,0,448,0,1664,0,32,0,64,5,5,1,0,0
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877795247264,1805760,800,0,288,0,1804416,0,32,0,64,6096,6096,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797157760,4608,864,0,288,0,3200,0,32,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797215616,2720,960,0,288,0,1216,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797272736,2272,800,0,288,0,928,0,32,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797329536,2176,512,64,416,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797386304,2272,800,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797443168,2240,576,32,448,0,928,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797499616,2240,576,32,448,0,928,0,32,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797556224,2528,512,32,448,0,1312,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797613088,1920,768,32,288,0,576,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877797669472,2272,800,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242484064,2272,768,0,320,0,928,32,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242540704,2304,832,0,288,0,928,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881242597472,1888,608,32,416,0,576,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880130092608,2272,736,32,320,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880130148960,2688,832,0,288,0,1312,0,32,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879159048512,3008,832,0,288,0,1632,32,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,0,1,1,1787658879159553504,31968,800,0,288,0,30624,0,0,0,64,114,114,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,0,1,1,1787658876900785728,58144,768,32,256,0,56864,0,0,0,96,213,213,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,0,1,1,1787658880130633472,52288,800,32,288,0,50912,0,32,0,96,184,184,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,0,1,1,1787658881243005088,128736,608,32,416,0,127424,32,0,0,64,463,463,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,0,1,1,1787658876708978976,20576,800,0,288,0,19232,32,0,0,64,69,69,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,0,1,1,1787658877053000288,46240,768,32,320,0,44864,0,32,0,96,162,162,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787658878243698016,81056,672,0,416,0,79744,0,0,0,96,289,289,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,0,1,1,1787658877798203808,1920,832,0,288,0,576,0,32,0,64,1,1,1,0,0
+    59.49    0.00    0.00       0h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876901913632,8512,800,0,352,0,7104,32,0,0,64,24,24,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902010880,1760,544,96,384,0,480,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902065216,3264,800,32,256,0,1920,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902122048,2848,768,0,288,0,1536,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244190400,21504,832,0,256,0,20160,0,0,0,64,66,66,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244292224,10528,576,0,448,0,9248,0,0,0,96,31,31,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244356096,1888,800,0,288,0,576,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244412352,2240,768,32,256,0,928,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244468768,2208,736,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244525312,2304,832,32,256,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244581984,2272,800,32,256,0,928,0,32,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244638656,2208,576,32,416,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244696064,2272,800,0,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244753184,2272,800,0,288,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880131746432,17344,864,0,256,0,15968,0,32,0,64,52,52,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880131846496,8096,800,32,256,0,6752,32,0,0,96,22,22,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880131907552,2624,800,32,256,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880131964128,2656,832,32,224,0,1312,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132020768,2272,800,0,288,0,928,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132076992,2624,768,32,256,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160648288,15360,672,32,448,0,13952,0,32,0,96,48,48,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160745664,8640,576,0,448,0,7360,0,32,0,96,27,27,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160806912,3264,832,0,256,0,1952,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160863648,2752,512,32,416,0,1568,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160919808,2912,576,0,448,0,1632,32,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879160976192,3136,768,0,320,0,1824,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161032992,3264,768,32,256,0,1952,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161090016,2592,800,0,256,0,1280,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161146624,3232,800,0,256,0,1952,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878244849248,7936,800,32,256,0,6592,32,0,0,96,21,21,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878244941568,6560,800,0,288,0,5216,0,32,0,96,17,17,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245001120,2624,800,0,256,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245057824,2240,800,0,256,0,928,32,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245114112,2272,800,32,256,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245170400,2560,576,32,384,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245227104,2592,608,0,448,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245283968,2240,640,32,384,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245341440,2240,768,0,288,0,928,0,32,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245398720,1888,736,0,320,0,576,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245455488,2560,576,0,416,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710075360,1920,832,0,256,0,608,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710162496,5952,608,32,416,0,4672,0,0,0,96,15,15,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710221184,2976,800,0,256,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710277984,2272,832,0,256,0,928,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710334144,2624,800,0,256,0,1312,0,32,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710390624,2624,800,32,224,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710447136,3008,832,0,256,0,1664,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710504160,2240,608,32,416,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710561312,2624,800,32,256,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710618560,2592,768,32,256,0,1280,32,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054120000,4640,736,0,352,0,3296,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054211968,3328,608,32,416,0,2016,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054268128,2976,800,0,256,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054324896,2624,800,0,256,0,1312,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054381408,2208,576,32,416,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054437344,2816,544,32,448,0,1568,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054494112,2976,800,0,256,0,1664,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054551200,2240,608,32,416,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054608416,2624,832,0,256,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054665728,2624,800,32,224,0,1344,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877054722912,2624,640,0,416,0,1312,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799275328,8640,640,0,384,0,7360,0,32,0,64,23,23,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799369216,5600,608,32,416,0,4320,0,0,0,96,14,14,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799427968,2624,800,32,256,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799484640,2272,800,0,256,0,960,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799541024,2240,768,32,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799597568,2272,800,32,256,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799654400,1888,800,0,256,0,576,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799710624,2272,768,0,288,0,960,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799768128,2272,800,0,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799825504,2272,768,32,288,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877799882720,2272,800,0,256,0,960,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902178240,2880,544,32,416,0,1664,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902234752,3040,512,32,416,0,1824,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902291392,3200,512,64,448,0,1952,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902348352,2752,512,32,416,0,1568,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902405344,3264,800,0,256,0,1952,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902462976,2784,576,0,448,0,1536,0,32,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902519776,3136,512,32,448,0,1920,0,0,0,64,6,6,1,0,0
+h20node3:30650:30650 [0] NCCL INFO AllReduce [Symmetric]: 8 Bytes -> Kernel AllReduce_AGxLL_R nchannels 1 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881244810240,2272,640,32,384,0,960,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132133792,2656,800,32,256,0,1312,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132190688,2272,800,32,224,0,960,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132247968,2208,576,32,416,0,928,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132305056,2592,576,32,448,0,1280,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132362528,2176,576,0,384,0,960,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161203904,3360,800,0,256,0,2080,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161261408,2976,800,0,288,0,1632,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876710675520,2976,736,32,288,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,0,8,1,1,1,1787658879161593856,40576,832,0,352,0,39168,0,0,0,96,146,146,1,0,0
+AGXLL_PHASE_SUM,3,0,0,8,1,1,1,1787658880132697664,37024,832,0,256,0,35680,0,0,0,96,128,128,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787658878245734400,93632,832,0,256,0,92288,0,0,0,96,334,334,1,0,0
+AGXLL_PHASE_SUM,0,0,0,8,1,1,1,1787658876902867520,25312,832,0,352,0,23872,0,0,0,96,89,89,1,0,0
+AGXLL_PHASE_SUM,4,0,0,8,1,1,1,1787658877055088192,7296,736,0,352,0,5952,0,0,0,64,20,20,1,0,0
+AGXLL_PHASE_SUM,2,0,0,8,1,1,1,1787658876711042496,5824,832,0,256,0,4512,0,0,0,96,15,15,1,0,0
+AGXLL_PHASE_SUM,5,0,0,8,1,1,1,1787658881245047616,135168,800,32,224,0,133888,0,0,0,96,488,488,1,0,0
+AGXLL_PHASE_SUM,6,0,0,8,1,1,1,1787658877800252768,1920,768,0,320,0,576,0,0,0,96,1,1,1,0,0
+    59.44    0.00    0.00       0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 0.000235416 
+#
+# Collective test concluded: all_reduce_perf
+#
+

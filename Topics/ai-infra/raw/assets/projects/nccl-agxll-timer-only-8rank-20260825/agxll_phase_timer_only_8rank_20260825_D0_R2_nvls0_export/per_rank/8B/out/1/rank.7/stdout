@@ -1,0 +1,73 @@
+[1787639489.746798] [h20node11:14742:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787639489.746798] [h20node11:14742:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node11:14742:14742 [7] NCCL INFO cudaDriverVersion 13000
+h20node11:14742:14742 [7] NCCL INFO NCCL version 2.30.7+cuda12.9
+h20node11:14742:14742 [7] NCCL INFO NCCL git version unknown unknown
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+h20node11:14742:14742 [7] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.31<0>
+h20node11:14742:14742 [7] NCCL INFO Initialized NET plugin IB
+h20node11:14742:14742 [7] NCCL INFO Assigned NET plugin IB to comm
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node11:14742:14742 [7] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+h20node11:14742:14742 [7] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node11:14742:14742 [7] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+h20node11:14742:14742 [7] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node11:14742:14742 [7] NCCL INFO Using network IB
+h20node11:14742:14742 [7] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node11:14742:14742 [7] NCCL INFO [Rank 7] ncclCommInitRankConfig comm 0x56424ee97d40 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0x9756653f5ae0325c - Init START
+h20node11:14742:14742 [7] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node11:14742:14742 [7] NCCL INFO MNNVL busId 0xda000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node11:14742:14742 [7] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node11:14742:14742 [7] NCCL INFO Rank 7: 3 Net devices
+h20node11:14742:14742 [7] NCCL INFO Rank 7: 0 CollNet devices
+h20node11:14742:14742 [7] NCCL INFO comm 0x56424ee97d40 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+h20node11:14742:14742 [7] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6 [2] -1/-1/-1->7->6 [3] -1/-1/-1->7->6 [4] -1/-1/-1->7->6 [5] -1/-1/-1->7->6 [6] -1/-1/-1->7->6 [7] -1/-1/-1->7->6 [8] -1/-1/-1->7->6 [9] -1/-1/-1->7->6 [10] -1/-1/-1->7->6 [11] -1/-1/-1->7->6 [12] -1/-1/-1->7->6 [13] -1/-1/-1->7->6 [14] -1/-1/-1->7->6 [15] -1/-1/-1->7->6 [16] -1/-1/-1->7->6 [17] -1/-1/-1->7->6 [18] -1/-1/-1->7->6 [19] -1/-1/-1->7->6 [20] -1/-1/-1->7->6 [21] -1/-1/-1->7->6 [22] -1/-1/-1->7->6 [23] -1/-1/-1->7->6
+h20node11:14742:14742 [7] NCCL INFO P2P Chunksize set to 524288
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node11:14742:14742 [7] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node11:14742:14830 [0] NCCL INFO [Proxy Service] Device 7 CPU core 158
+h20node11:14742:14831 [0] NCCL INFO [Proxy Service UDS] Device 7 CPU core 161
+h20node11:14742:14830 [7] NCCL INFO proxy listening socket at 172.31.18.31<44259>
+h20node11:14742:14742 [7] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node11:14742:14742 [7] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node11:14742:14742 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node11:14742:14742 [7] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node11:14742:14742 [7] NCCL INFO ncclCommInitRankConfig comm 0x56424ee97d40 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0x9756653f5ae0325c - Init COMPLETE
+h20node11:14742:14742 [7] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 2.06 (kernels 0.47, alloc 1.10, bootstrap 0.00, allgathers 0.04, topo 0.17, graphs 0.05, connections 0.16, rest 0.06)
+h20node11:14742:14742 [7] NCCL INFO Symmetric VA size=96GB
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482438830656,1107648,1280,0,384,0,1105760,32,0,0,64,4275,4275,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482439990624,111712,736,32,224,0,110528,0,0,0,96,394,394,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482440149568,12064,768,32,256,0,10784,32,0,0,64,39,39,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482440208928,2176,736,0,320,0,896,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482440258368,2112,704,32,256,0,896,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482453909280,4990240,768,0,256,0,4988992,32,0,0,64,17808,17808,1,1,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459024576,30432,832,0,288,0,29088,32,0,0,64,110,110,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459101472,2144,736,32,224,0,928,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459151104,2176,768,0,256,0,896,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459201344,2080,512,0,448,0,896,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459250944,2144,672,32,320,0,896,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459300640,2496,704,32,288,0,1248,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459350528,2496,704,0,320,0,1248,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459400512,2112,736,0,256,0,896,32,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459450112,2496,768,0,256,0,1248,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482459500128,2432,704,32,288,0,1184,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,0,1,1,1787639482460244768,1824,800,0,256,0,544,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461190816,1792,768,0,256,0,544,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461272576,4736,768,0,256,0,3488,0,0,0,96,12,12,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461323552,2464,768,0,256,0,1248,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461373344,2080,736,0,256,0,896,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461422976,2112,736,0,256,0,896,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461472512,2464,704,0,288,0,1248,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461522560,2080,704,0,288,0,896,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461572192,2080,576,0,384,0,896,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461622432,2464,704,32,256,0,1248,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461672736,2400,512,32,384,0,1248,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482461723168,2432,512,64,384,0,1248,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,0,8,1,1,1,1787639482462095104,1824,800,0,256,0,544,0,0,0,64,1,1,1,0,0

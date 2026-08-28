@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="960" height="560" fill="#f8fafc"/>
+  <text x="480" y="36" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">LSA 与 Multimem 地址模型（NCCL Device API）</text>
+
+  <!-- LSA flat space -->
+  <text x="40" y="82" font-size="15" font-weight="bold" fill="#1e3a8a">LSA 扁平地址空间（lsaFlatBase，每个 LSA 域 rank 一段 bigSize，4GB 对齐）</text>
+  <rect x="40" y="96" width="170" height="70" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="125" y="122" text-anchor="middle" font-size="12" fill="#1e40af">rank0 段</text>
+  <text x="125" y="140" text-anchor="middle" font-size="11" fill="#1e40af">bigSize（stride4G×4GB）</text>
+  <text x="125" y="156" text-anchor="middle" font-size="11" fill="#1e40af">含我+peer 的物理页映射</text>
+  <rect x="218" y="96" width="170" height="70" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="303" y="122" text-anchor="middle" font-size="12" fill="#1e40af">rank1 段</text>
+  <text x="303" y="140" text-anchor="middle" font-size="11" fill="#1e40af">…</text>
+  <rect x="396" y="96" width="170" height="70" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="481" y="122" text-anchor="middle" font-size="12" fill="#1e40af">rank2 段</text>
+  <text x="481" y="140" text-anchor="middle" font-size="11" fill="#1e40af">…</text>
+  <text x="620" y="140" font-size="12" fill="#475569">…（nLsaTeams=1 时即全部 rank）</text>
+
+  <!-- symPtr mapping -->
+  <rect x="40" y="200" width="880" height="130" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="70" y="228" font-size="14" font-weight="bold" fill="#4c1d95">ncclSymPtr&lt;T&gt; = { window, offset }（对称指针，解引用时才映射）</text>
+  <rect x="70" y="244" width="200" height="70" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="170" y="266" text-anchor="middle" font-size="12" fill="#4c1d95">localPtr()</text>
+  <text x="170" y="284" text-anchor="middle" font-size="11" fill="#5b21b6">lsaFlatBase + lsaRank·stride4G·4GB + offset</text>
+  <text x="170" y="300" text-anchor="middle" font-size="11" fill="#5b21b6">读自己</text>
+  <rect x="286" y="244" width="200" height="70" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="386" y="266" text-anchor="middle" font-size="12" fill="#4c1d95">lsaPtr(peer)</text>
+  <text x="386" y="284" text-anchor="middle" font-size="11" fill="#5b21b6">lsaFlatBase + peer·stride4G·4GB + offset</text>
+  <text x="386" y="300" text-anchor="middle" font-size="11" fill="#5b21b6">普通 ld/st 直达 peer</text>
+  <rect x="502" y="244" width="200" height="70" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="602" y="266" text-anchor="middle" font-size="12" fill="#4c1d95">peerPtr(worldRank)</text>
+  <text x="602" y="284" text-anchor="middle" font-size="11" fill="#5b21b6">lsaRank + (peer − worldRank) 换算</text>
+  <text x="602" y="300" text-anchor="middle" font-size="11" fill="#5b21b6">按世界 rank 寻址</text>
+  <rect x="718" y="244" width="180" height="70" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="808" y="266" text-anchor="middle" font-size="12" fill="#4c1d95">multimemPtr(mm)</text>
+  <text x="808" y="284" text-anchor="middle" font-size="11" fill="#5b21b6">mm.mcBasePtr + mcOffset4K·4096 + offset</text>
+  <text x="808" y="300" text-anchor="middle" font-size="11" fill="#5b21b6">多播地址（见下）</text>
+
+  <!-- multimem -->
+  <rect x="40" y="350" width="880" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="70" y="378" font-size="14" font-weight="bold" fill="#14532d">Multimem：NVLink 硬件组播（sm90+，需要 NVLS 组 cuMulticast*）</text>
+  <rect x="70" y="394" width="400" height="90" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="270" y="416" text-anchor="middle" font-size="12" fill="#14532d">multimem.ld_reduce.global.add.{f32,v2/v4.f32,</text>
+  <text x="270" y="434" text-anchor="middle" font-size="12" fill="#14532d">f16x2/bf16x2/fp8, s32,u32,u64}</text>
+  <text x="270" y="454" text-anchor="middle" font-size="11" fill="#166534">一条指令从所有 peer 读并硬件求和（仅 OpSum）</text>
+  <text x="270" y="472" text-anchor="middle" font-size="11" fill="#166534">multimem.st.global.{b32,b64,v4.f32} 一次写所有 peer</text>
+  <rect x="500" y="394" width="400" height="90" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="700" y="416" text-anchor="middle" font-size="12" fill="#14532d">LSA barrier 的 multimem 变体：</text>
+  <text x="700" y="434" text-anchor="middle" font-size="12" fill="#14532d">arrive 用 multimem.red.release.sys.add.u32</text>
+  <text x="700" y="454" text-anchor="middle" font-size="11" fill="#166534">让所有 rank 的本地副本同时 +1</text>
+  <text x="700" y="472" text-anchor="middle" font-size="11" fill="#166534">wait 轮询本地副本 ≥ epoch + nRanks（CTK≥12.6）</text>
+</svg>

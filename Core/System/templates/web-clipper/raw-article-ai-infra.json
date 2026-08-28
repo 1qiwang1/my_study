@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "AI-native KS · AI Infra · Raw Article · Auto Router",
+  "behavior": "create",
+  "noteContentFormat": "# {{title}}\n\n{{content}}\n",
+  "properties": [
+    {
+      "name": "type",
+      "value": "raw",
+      "type": "text"
+    },
+    {
+      "name": "topic",
+      "value": "ai-infra",
+      "type": "text"
+    },
+    {
+      "name": "source_type",
+      "value": "article",
+      "type": "text"
+    },
+    {
+      "name": "owner",
+      "value": "topic:ai-infra",
+      "type": "text"
+    },
+    {
+      "name": "source_title",
+      "value": "{{title}}",
+      "type": "text"
+    },
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "authors",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "date"
+    },
+    {
+      "name": "clipped_at",
+      "value": "{{date}}",
+      "type": "text"
+    },
+    {
+      "name": "compile_status",
+      "value": "pending",
+      "type": "text"
+    },
+    {
+      "name": "routing_confidence",
+      "value": "1.0",
+      "type": "number"
+    },
+    {
+      "name": "routing_reason",
+      "value": "Web Clipper 外部文章",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} - {{title|slice:0,120|safe_name}}",
+  "path": "Topics/ai-infra/raw/articles"
+}

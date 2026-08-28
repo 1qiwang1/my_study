@@ -1,0 +1,120 @@
+knowledge_system:
+  name: AI-native Knowledge System V2
+  version: "2.0"
+  mode: ai-first-long-term-research
+  language: zh-CN
+
+topics:
+  ai_infra:
+    id: ai-infra
+    path: /Topics/ai-infra
+    status: active
+  self_media:
+    id: self-media
+    path: /Topics/self-media
+    status: archived
+
+canonical:
+  synthesized_knowledge: markdown
+  evidence: raw_or_promoted_source
+  sidecar_rebuildable: true
+
+entrypoints:
+  agent: /AGENTS.md
+  human: /README.md
+  start_note: /Start Here.md
+
+roots:
+  core: /Core
+  topics: /Topics
+  sidecar: /Sidecar
+
+ownership:
+  contextual_knowledge: topic
+  reusable_knowledge: core
+  evidence: raw
+  machine_state: sidecar
+
+note_types:
+  - source
+  - concept
+  - entity
+  - method
+  - framework
+  - knowledge
+  - question
+  - research
+  - output
+  - review
+  - content
+
+output_artifact_types:
+  - qa
+  - health_report
+  - memo
+  - report
+  - visualization
+  - content
+  - design-doc
+  - article
+  - slides
+  - weekly
+
+workflows:
+  ingest_source: /Core/System/workflows/ingest-source.md
+  compile_topic: /Core/System/workflows/compile-topic.md
+  research_question: /Core/System/workflows/research-question.md
+  generate_output: /Core/System/workflows/generate-output.md
+  distill_output_to_knowledge: /Core/System/workflows/distill-output-to-knowledge.md
+  promote_to_core: /Core/System/workflows/promote-to-core.md
+  health_check: /Core/System/workflows/health-check.md
+
+policies:
+  evidence: /Core/System/policies/evidence-policy.md
+  review: /Core/System/policies/review-policy.md
+  naming: /Core/System/policies/naming-policy.md
+
+review_required:
+  - delete_canonical_knowledge
+  - major_rewrite
+  - reverse_established_conclusion
+  - merge_or_split_major_core_page
+  - high_impact_core_promotion
+  - change_system_schema_or_policy
+
+promotion:
+  eligible_types:
+    - concept
+    - entity
+    - method
+    - framework
+    - reusable_source
+    - durable_fact
+  dimensions:
+    - reuse
+    - stability
+    - confidence
+    - generality
+  ownership_transfer: true
+  duplicate_canonical_pages_allowed: false
+
+compile:
+  default_mode: incremental
+  raw_is_immutable_by_default: true
+  state: /Sidecar/manifests/ai-infra.compile-state.yaml
+  compile_chain:
+    - raw
+    - sources
+    - knowledge
+    - indexes
+  sidecar_state_optional: true
+
+output_writeback:
+  output_is_canonical_knowledge: false
+  durable_findings_must_be_distilled: true
+  qa_default_location: outputs/qa
+  health_default_location: outputs/health
+
+classification:
+  script: /Sidecar/tools/knowledge-router/knowledge_router.py
+  manifest: /Sidecar/manifests/classification.json

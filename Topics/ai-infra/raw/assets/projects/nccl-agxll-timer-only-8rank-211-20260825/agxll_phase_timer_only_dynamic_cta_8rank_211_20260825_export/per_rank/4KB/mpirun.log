@@ -1,0 +1,1536 @@
+[1787658889.962283] [h20node3:30799:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.962283] [h20node3:30799:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658889.965140] [h20node3:30803:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.965140] [h20node3:30803:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658889.965823] [h20node3:30806:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.965823] [h20node3:30806:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658889.996790] [h20node3:30801:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.996790] [h20node3:30801:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658889.997049] [h20node3:30800:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.997049] [h20node3:30800:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658889.998455] [h20node3:30805:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658889.998455] [h20node3:30805:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658890.004771] [h20node3:30802:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658890.004771] [h20node3:30802:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1787658890.005016] [h20node3:30804:0]          parser.c:2355 UCX  WARN  unused environment variable: UCX_HOME
+[1787658890.005016] [h20node3:30804:0]          parser.c:2355 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+# nccl-tests version 2.19.6 nccl-headers=23007 nccl-library=23007
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 4096 maxBytes 4096 step: 1048576(bytes) warmup iters: 5 iters: 10 agg iters: 1 validation: 1 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid  30799 on   h20node3 device  0 [0000:2a:00] NVIDIA H20
+#  Rank  1 Group  0 Pid  30800 on   h20node3 device  1 [0000:3a:00] NVIDIA H20
+#  Rank  2 Group  0 Pid  30801 on   h20node3 device  2 [0000:4c:00] NVIDIA H20
+#  Rank  3 Group  0 Pid  30802 on   h20node3 device  3 [0000:5c:00] NVIDIA H20
+#  Rank  4 Group  0 Pid  30803 on   h20node3 device  4 [0000:aa:00] NVIDIA H20
+#  Rank  5 Group  0 Pid  30804 on   h20node3 device  5 [0000:ba:00] NVIDIA H20
+#  Rank  6 Group  0 Pid  30805 on   h20node3 device  6 [0000:ca:00] NVIDIA H20
+#  Rank  7 Group  0 Pid  30806 on   h20node3 device  7 [0000:da:00] NVIDIA H20
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30799:30799 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30799:30799 [0] NCCL INFO cudaDriverVersion 13020
+h20node3:30799:30799 [0] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30799:30799 [0] NCCL INFO NCCL git version unknown unknown
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30801:30801 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30804:30804 [5] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30801:30801 [2] NCCL INFO cudaDriverVersion 13020
+h20node3:30804:30804 [5] NCCL INFO cudaDriverVersion 13020
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30800:30800 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30805:30805 [6] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30802:30802 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30806:30806 [7] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30800:30800 [1] NCCL INFO cudaDriverVersion 13020
+h20node3:30802:30802 [3] NCCL INFO cudaDriverVersion 13020
+h20node3:30805:30805 [6] NCCL INFO cudaDriverVersion 13020
+h20node3:30806:30806 [7] NCCL INFO cudaDriverVersion 13020
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+h20node3:30803:30803 [4] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+h20node3:30803:30803 [4] NCCL INFO cudaDriverVersion 13020
+h20node3:30801:30801 [2] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30801:30801 [2] NCCL INFO NCCL git version unknown unknown
+h20node3:30802:30802 [3] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30802:30802 [3] NCCL INFO NCCL git version unknown unknown
+h20node3:30806:30806 [7] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30806:30806 [7] NCCL INFO NCCL git version unknown unknown
+h20node3:30804:30804 [5] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30804:30804 [5] NCCL INFO NCCL git version unknown unknown
+h20node3:30800:30800 [1] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30800:30800 [1] NCCL INFO NCCL git version unknown unknown
+h20node3:30805:30805 [6] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30805:30805 [6] NCCL INFO NCCL git version unknown unknown
+h20node3:30803:30803 [4] NCCL INFO NCCL version 2.30.7+cuda13.2
+h20node3:30803:30803 [4] NCCL INFO NCCL git version unknown unknown
+h20node3:30799:30799 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30799:30799 [0] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30799:30799 [0] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30799:30799 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30799:30799 [0] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30805:30805 [6] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30805:30805 [6] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30805:30805 [6] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30805:30805 [6] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30805:30805 [6] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30803:30803 [4] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30803:30803 [4] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30803:30803 [4] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30803:30803 [4] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30803:30803 [4] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30801:30801 [2] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30801:30801 [2] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30801:30801 [2] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30801:30801 [2] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30801:30801 [2] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30806:30806 [7] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30806:30806 [7] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30806:30806 [7] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30806:30806 [7] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30806:30806 [7] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30804:30804 [5] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30804:30804 [5] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30804:30804 [5] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30804:30804 [5] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30804:30804 [5] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30802:30802 [3] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30802:30802 [3] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30802:30802 [3] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30802:30802 [3] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30802:30802 [3] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30800:30800 [1] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v11 (v11)
+h20node3:30800:30800 [1] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v11)
+h20node3:30800:30800 [1] NCCL INFO Successfully loaded external network plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30800:30800 [1] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+h20node3:30800:30800 [1] NCCL INFO P2P plugin v11 IBext_v11
+h20node3:30799:30799 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30799:30799 [0] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30799:30799 [0] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30799:30799 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30799:30799 [0] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30799:30799 [0] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5608830c2a40, ncclRma: (nil)
+h20node3:30804:30804 [5] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30804:30804 [5] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30804:30804 [5] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30804:30804 [5] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30804:30804 [5] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30804:30804 [5] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55af83f54fc0, ncclRma: (nil)
+h20node3:30801:30801 [2] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30801:30801 [2] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30801:30801 [2] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30801:30801 [2] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30801:30801 [2] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30801:30801 [2] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55a492054df0, ncclRma: (nil)
+h20node3:30803:30803 [4] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30803:30803 [4] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30803:30803 [4] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30803:30803 [4] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30803:30803 [4] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30803:30803 [4] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5638c9813c50, ncclRma: (nil)
+h20node3:30805:30805 [6] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30805:30805 [6] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30805:30805 [6] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30805:30805 [6] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30805:30805 [6] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30805:30805 [6] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x563e961b4ae0, ncclRma: (nil)
+h20node3:30801:30801 [2] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30801:30801 [2] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30801:30801 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30801:30801 [2] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30801:30801 [2] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55a492054df0, ncclGin: (nil)
+h20node3:30801:30801 [2] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30801:30801 [2] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30801:30801 [2] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30804:30804 [5] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30804:30804 [5] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30804:30804 [5] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30804:30804 [5] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30804:30804 [5] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55af83f54fc0, ncclGin: (nil)
+h20node3:30804:30804 [5] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30804:30804 [5] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30804:30804 [5] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30799:30799 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30799:30799 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30799:30799 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30799:30799 [0] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30799:30799 [0] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5608830c2a40, ncclGin: (nil)
+h20node3:30799:30799 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30799:30799 [0] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30799:30799 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30806:30806 [7] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30806:30806 [7] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30806:30806 [7] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30806:30806 [7] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30806:30806 [7] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30806:30806 [7] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55d8055b27e0, ncclRma: (nil)
+h20node3:30803:30803 [4] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30803:30803 [4] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30803:30803 [4] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30803:30803 [4] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30803:30803 [4] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x5638c9813c50, ncclGin: (nil)
+h20node3:30803:30803 [4] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30803:30803 [4] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30803:30803 [4] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30800:30800 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30800:30800 [1] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30800:30800 [1] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30800:30800 [1] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30800:30800 [1] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30800:30800 [1] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x560157151780, ncclRma: (nil)
+h20node3:30802:30802 [3] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30802:30802 [3] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v11
+h20node3:30802:30802 [3] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v11 to comm
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+h20node3:30802:30802 [3] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+h20node3:30802:30802 [3] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclRma: (nil)
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclRmaPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclRmaPlugin_v13
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30802:30802 [3] NCCL INFO RMA/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55851afc6520, ncclRma: (nil)
+h20node3:30805:30805 [6] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30805:30805 [6] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30805:30805 [6] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30805:30805 [6] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30805:30805 [6] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x563e961b4ae0, ncclGin: (nil)
+h20node3:30805:30805 [6] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30805:30805 [6] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30805:30805 [6] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30806:30806 [7] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30806:30806 [7] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30806:30806 [7] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30806:30806 [7] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30806:30806 [7] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55d8055b27e0, ncclGin: (nil)
+h20node3:30806:30806 [7] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30806:30806 [7] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30806:30806 [7] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30802:30802 [3] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30802:30802 [3] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30802:30802 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30802:30802 [3] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30802:30802 [3] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x55851afc6520, ncclGin: (nil)
+h20node3:30800:30800 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [RO]; OOB eth0:172.31.18.85<0>
+h20node3:30802:30802 [3] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30802:30802 [3] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30800:30800 [1] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+h20node3:30802:30802 [3] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+h20node3:30800:30800 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+h20node3:30800:30800 [1] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: (nil), ncclGin: (nil)
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclGinPlugin_v13) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclGinPlugin_v13
+h20node3:30800:30800 [1] NCCL INFO GIN/Plugin: Failed to load external plugin /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so, dlHandle: 0x560157151780, ncclGin: (nil)
+h20node3:30800:30800 [1] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+h20node3:30800:30800 [1] NCCL INFO Using network NCCL RDMA Plugin v11
+h20node3:30800:30800 [1] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+h20node3:30801:30801 [2] NCCL INFO [Rank 2] ncclCommInitRankConfig comm 0x55a489ca36c0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 4c000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30803:30803 [4] NCCL INFO [Rank 4] ncclCommInitRankConfig comm 0x5638c14627c0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId aa000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30799:30799 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x56087ad113a0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 2a000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30805:30805 [6] NCCL INFO [Rank 6] ncclCommInitRankConfig comm 0x563e8de03510 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId ca000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30804:30804 [5] NCCL INFO [Rank 5] ncclCommInitRankConfig comm 0x55af7bba3a30 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ba000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30804:30804 [5] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30806:30806 [7] NCCL INFO [Rank 7] ncclCommInitRankConfig comm 0x55d7fd2010a0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30805:30805 [6] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30806:30806 [7] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30800:30800 [1] NCCL INFO [Rank 1] ncclCommInitRankConfig comm 0x56014ed9fff0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 3a000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30802:30802 [3] NCCL INFO [Rank 3] ncclCommInitRankConfig comm 0x558512c14e30 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 5c000 commId 0xd86b8489588a8f4c - Init START
+h20node3:30802:30802 [3] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30801:30801 [2] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30803:30803 [4] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30800:30800 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30799:30799 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+h20node3:30805:30805 [6] NCCL INFO MNNVL busId 0xca000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30803:30803 [4] NCCL INFO MNNVL busId 0xaa000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30804:30804 [5] NCCL INFO MNNVL busId 0xba000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30802:30802 [3] NCCL INFO MNNVL busId 0x5c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30800:30800 [1] NCCL INFO MNNVL busId 0x3a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30801:30801 [2] NCCL INFO MNNVL busId 0x4c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30799:30799 [0] NCCL INFO MNNVL busId 0x2a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30806:30806 [7] NCCL INFO MNNVL busId 0xda000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+h20node3:30805:30805 [6] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 6 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30804:30804 [5] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 5 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30799:30799 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30806:30806 [7] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30802:30802 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30800:30800 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30803:30803 [4] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 4 is 48-95,144-191. (GPU affinity = 48-95,144-191 ; CPU affinity = 0-191).
+h20node3:30801:30801 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-47,96-143. (GPU affinity = 0-47,96-143 ; CPU affinity = 0-191).
+h20node3:30804:30804 [5] NCCL INFO Rank 5: 3 Net devices
+h20node3:30804:30804 [5] NCCL INFO Rank 5: 0 CollNet devices
+h20node3:30799:30799 [0] NCCL INFO Rank 0: 3 Net devices
+h20node3:30799:30799 [0] NCCL INFO Rank 0: 0 CollNet devices
+h20node3:30802:30802 [3] NCCL INFO Rank 3: 3 Net devices
+h20node3:30802:30802 [3] NCCL INFO Rank 3: 0 CollNet devices
+h20node3:30801:30801 [2] NCCL INFO Rank 2: 3 Net devices
+h20node3:30801:30801 [2] NCCL INFO Rank 2: 0 CollNet devices
+h20node3:30800:30800 [1] NCCL INFO Rank 1: 3 Net devices
+h20node3:30800:30800 [1] NCCL INFO Rank 1: 0 CollNet devices
+h20node3:30805:30805 [6] NCCL INFO Rank 6: 3 Net devices
+h20node3:30805:30805 [6] NCCL INFO Rank 6: 0 CollNet devices
+h20node3:30803:30803 [4] NCCL INFO Rank 4: 3 Net devices
+h20node3:30803:30803 [4] NCCL INFO Rank 4: 0 CollNet devices
+h20node3:30806:30806 [7] NCCL INFO Rank 7: 3 Net devices
+h20node3:30806:30806 [7] NCCL INFO Rank 7: 0 CollNet devices
+h20node3:30804:30804 [5] NCCL INFO comm 0x55af7bba3a30 rank 5 nRanks 8 nNodes 1 localRanks 8 localRank 5 MNNVL 0
+h20node3:30803:30803 [4] NCCL INFO comm 0x5638c14627c0 rank 4 nRanks 8 nNodes 1 localRanks 8 localRank 4 MNNVL 0
+h20node3:30801:30801 [2] NCCL INFO comm 0x55a489ca36c0 rank 2 nRanks 8 nNodes 1 localRanks 8 localRank 2 MNNVL 0
+h20node3:30801:30801 [2] NCCL INFO Trees [0] 1/-1/-1->2->0 [1] 1/-1/-1->2->0 [2] 1/-1/-1->2->0 [3] 1/-1/-1->2->0 [4] 1/-1/-1->2->0 [5] 1/-1/-1->2->0 [6] 1/-1/-1->2->0 [7] 1/-1/-1->2->0 [8] 1/-1/-1->2->0 [9] 1/-1/-1->2->0 [10] 1/-1/-1->2->0 [11] 1/-1/-1->2->0 [12] 1/-1/-1->2->0 [13] 1/-1/-1->2->0 [14] 1/-1/-1->2->0 [15] 1/-1/-1->2->0 [16] 1/-1/-1->2->0 [17] 1/-1/-1->2->0 [18] 1/-1/-1->2->0 [19] 1/-1/-1->2->0 [20] 1/-1/-1->2->0 [21] 1/-1/-1->2->0 [22] 1/-1/-1->2->0 [23] 1/-1/-1->2->0
+h20node3:30801:30801 [2] NCCL INFO P2P Chunksize set to 524288
+h20node3:30802:30802 [3] NCCL INFO comm 0x558512c14e30 rank 3 nRanks 8 nNodes 1 localRanks 8 localRank 3 MNNVL 0
+h20node3:30802:30802 [3] NCCL INFO Trees [0] 4/-1/-1->3->1 [1] 4/-1/-1->3->1 [2] 4/-1/-1->3->1 [3] 4/-1/-1->3->1 [4] 4/-1/-1->3->1 [5] 4/-1/-1->3->1 [6] 4/-1/-1->3->1 [7] 4/-1/-1->3->1 [8] 4/-1/-1->3->1 [9] 4/-1/-1->3->1 [10] 4/-1/-1->3->1 [11] 4/-1/-1->3->1 [12] 4/-1/-1->3->1 [13] 4/-1/-1->3->1 [14] 4/-1/-1->3->1 [15] 4/-1/-1->3->1 [16] 4/-1/-1->3->1 [17] 4/-1/-1->3->1 [18] 4/-1/-1->3->1 [19] 4/-1/-1->3->1 [20] 4/-1/-1->3->1 [21] 4/-1/-1->3->1 [22] 4/-1/-1->3->1 [23] 4/-1/-1->3->1
+h20node3:30802:30802 [3] NCCL INFO P2P Chunksize set to 524288
+h20node3:30799:30799 [0] NCCL INFO Local Net device counts across ranks: min 3 max 3
+h20node3:30799:30799 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+h20node3:30799:30799 [0] NCCL INFO comm 0x56087ad113a0 rank 0 nRanks 8 nNodes 1 localRanks 8 localRank 0 MNNVL 0
+h20node3:30799:30799 [0] NCCL INFO Channel 00/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 01/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 02/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 03/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 04/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 05/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 06/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 07/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 08/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 09/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 10/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 11/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 12/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 13/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 14/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 15/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 16/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 17/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 18/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 19/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 20/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 21/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Channel 22/24 : 0 2 1 3 4 5 6 7
+h20node3:30800:30800 [1] NCCL INFO comm 0x56014ed9fff0 rank 1 nRanks 8 nNodes 1 localRanks 8 localRank 1 MNNVL 0
+h20node3:30800:30800 [1] NCCL INFO Trees [0] 3/-1/-1->1->2 [1] 3/-1/-1->1->2 [2] 3/-1/-1->1->2 [3] 3/-1/-1->1->2 [4] 3/-1/-1->1->2 [5] 3/-1/-1->1->2 [6] 3/-1/-1->1->2 [7] 3/-1/-1->1->2 [8] 3/-1/-1->1->2 [9] 3/-1/-1->1->2 [10] 3/-1/-1->1->2 [11] 3/-1/-1->1->2 [12] 3/-1/-1->1->2 [13] 3/-1/-1->1->2 [14] 3/-1/-1->1->2 [15] 3/-1/-1->1->2 [16] 3/-1/-1->1->2 [17] 3/-1/-1->1->2 [18] 3/-1/-1->1->2 [19] 3/-1/-1->1->2 [20] 3/-1/-1->1->2 [21] 3/-1/-1->1->2 [22] 3/-1/-1->1->2 [23] 3/-1/-1->1->2
+h20node3:30800:30800 [1] NCCL INFO P2P Chunksize set to 524288
+h20node3:30805:30805 [6] NCCL INFO comm 0x563e8de03510 rank 6 nRanks 8 nNodes 1 localRanks 8 localRank 6 MNNVL 0
+h20node3:30805:30805 [6] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] 7/-1/-1->6->5 [2] 7/-1/-1->6->5 [3] 7/-1/-1->6->5 [4] 7/-1/-1->6->5 [5] 7/-1/-1->6->5 [6] 7/-1/-1->6->5 [7] 7/-1/-1->6->5 [8] 7/-1/-1->6->5 [9] 7/-1/-1->6->5 [10] 7/-1/-1->6->5 [11] 7/-1/-1->6->5 [12] 7/-1/-1->6->5 [13] 7/-1/-1->6->5 [14] 7/-1/-1->6->5 [15] 7/-1/-1->6->5 [16] 7/-1/-1->6->5 [17] 7/-1/-1->6->5 [18] 7/-1/-1->6->5 [19] 7/-1/-1->6->5 [20] 7/-1/-1->6->5 [21] 7/-1/-1->6->5 [22] 7/-1/-1->6->5 [23] 7/-1/-1->6->5
+h20node3:30805:30805 [6] NCCL INFO P2P Chunksize set to 524288
+h20node3:30806:30806 [7] NCCL INFO comm 0x55d7fd2010a0 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+h20node3:30806:30806 [7] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6 [2] -1/-1/-1->7->6 [3] -1/-1/-1->7->6 [4] -1/-1/-1->7->6 [5] -1/-1/-1->7->6 [6] -1/-1/-1->7->6 [7] -1/-1/-1->7->6 [8] -1/-1/-1->7->6 [9] -1/-1/-1->7->6 [10] -1/-1/-1->7->6 [11] -1/-1/-1->7->6 [12] -1/-1/-1->7->6 [13] -1/-1/-1->7->6 [14] -1/-1/-1->7->6 [15] -1/-1/-1->7->6 [16] -1/-1/-1->7->6 [17] -1/-1/-1->7->6 [18] -1/-1/-1->7->6 [19] -1/-1/-1->7->6 [20] -1/-1/-1->7->6 [21] -1/-1/-1->7->6 [22] -1/-1/-1->7->6 [23] -1/-1/-1->7->6
+h20node3:30806:30806 [7] NCCL INFO P2P Chunksize set to 524288
+h20node3:30804:30804 [5] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 6/-1/-1->5->4 [2] 6/-1/-1->5->4 [3] 6/-1/-1->5->4 [4] 6/-1/-1->5->4 [5] 6/-1/-1->5->4 [6] 6/-1/-1->5->4 [7] 6/-1/-1->5->4 [8] 6/-1/-1->5->4 [9] 6/-1/-1->5->4 [10] 6/-1/-1->5->4 [11] 6/-1/-1->5->4 [12] 6/-1/-1->5->4 [13] 6/-1/-1->5->4 [14] 6/-1/-1->5->4 [15] 6/-1/-1->5->4 [16] 6/-1/-1->5->4 [17] 6/-1/-1->5->4 [18] 6/-1/-1->5->4 [19] 6/-1/-1->5->4 [20] 6/-1/-1->5->4 [21] 6/-1/-1->5->4 [22] 6/-1/-1->5->4 [23] 6/-1/-1->5->4
+h20node3:30804:30804 [5] NCCL INFO P2P Chunksize set to 524288
+h20node3:30803:30803 [4] NCCL INFO Trees [0] 5/-1/-1->4->3 [1] 5/-1/-1->4->3 [2] 5/-1/-1->4->3 [3] 5/-1/-1->4->3 [4] 5/-1/-1->4->3 [5] 5/-1/-1->4->3 [6] 5/-1/-1->4->3 [7] 5/-1/-1->4->3 [8] 5/-1/-1->4->3 [9] 5/-1/-1->4->3 [10] 5/-1/-1->4->3 [11] 5/-1/-1->4->3 [12] 5/-1/-1->4->3 [13] 5/-1/-1->4->3 [14] 5/-1/-1->4->3 [15] 5/-1/-1->4->3 [16] 5/-1/-1->4->3 [17] 5/-1/-1->4->3 [18] 5/-1/-1->4->3 [19] 5/-1/-1->4->3 [20] 5/-1/-1->4->3 [21] 5/-1/-1->4->3 [22] 5/-1/-1->4->3 [23] 5/-1/-1->4->3
+h20node3:30803:30803 [4] NCCL INFO P2P Chunksize set to 524288
+h20node3:30799:30799 [0] NCCL INFO Channel 23/24 : 0 2 1 3 4 5 6 7
+h20node3:30799:30799 [0] NCCL INFO Trees [0] 2/-1/-1->0->-1 [1] 2/-1/-1->0->-1 [2] 2/-1/-1->0->-1 [3] 2/-1/-1->0->-1 [4] 2/-1/-1->0->-1 [5] 2/-1/-1->0->-1 [6] 2/-1/-1->0->-1 [7] 2/-1/-1->0->-1 [8] 2/-1/-1->0->-1 [9] 2/-1/-1->0->-1 [10] 2/-1/-1->0->-1 [11] 2/-1/-1->0->-1 [12] 2/-1/-1->0->-1 [13] 2/-1/-1->0->-1 [14] 2/-1/-1->0->-1 [15] 2/-1/-1->0->-1 [16] 2/-1/-1->0->-1 [17] 2/-1/-1->0->-1 [18] 2/-1/-1->0->-1 [19] 2/-1/-1->0->-1 [20] 2/-1/-1->0->-1 [21] 2/-1/-1->0->-1 [22] 2/-1/-1->0->-1 [23] 2/-1/-1->0->-1
+h20node3:30799:30799 [0] NCCL INFO P2P Chunksize set to 524288
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30803:30803 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30803:30803 [4] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30806:30806 [7] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30803:30920 [0] NCCL INFO [Proxy Service] Device 4 CPU core 85
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30806:30806 [7] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30803:30921 [0] NCCL INFO [Proxy Service UDS] Device 4 CPU core 183
+h20node3:30803:30920 [4] NCCL INFO proxy listening socket at 172.31.18.85<40217>
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30799:30799 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30806:30922 [0] NCCL INFO [Proxy Service] Device 7 CPU core 51
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30799:30799 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30806:30923 [0] NCCL INFO [Proxy Service UDS] Device 7 CPU core 53
+h20node3:30806:30922 [7] NCCL INFO proxy listening socket at 172.31.18.85<48233>
+h20node3:30799:30924 [0] NCCL INFO [Proxy Service] Device 0 CPU core 119
+h20node3:30799:30925 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 24
+h20node3:30799:30924 [0] NCCL INFO proxy listening socket at 172.31.18.85<51409>
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30802:30802 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30802:30802 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30805:30805 [6] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30805:30805 [6] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30802:30926 [0] NCCL INFO [Proxy Service] Device 3 CPU core 19
+h20node3:30802:30927 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 32
+h20node3:30802:30926 [3] NCCL INFO proxy listening socket at 172.31.18.85<54789>
+h20node3:30805:30928 [0] NCCL INFO [Proxy Service] Device 6 CPU core 152
+h20node3:30805:30929 [0] NCCL INFO [Proxy Service UDS] Device 6 CPU core 60
+h20node3:30805:30928 [6] NCCL INFO proxy listening socket at 172.31.18.85<49283>
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30804:30804 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30804:30804 [5] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30804:30930 [0] NCCL INFO [Proxy Service] Device 5 CPU core 158
+h20node3:30804:30931 [0] NCCL INFO [Proxy Service UDS] Device 5 CPU core 69
+h20node3:30804:30930 [5] NCCL INFO proxy listening socket at 172.31.18.85<58991>
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30801:30801 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30801:30801 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30801:30932 [0] NCCL INFO [Proxy Service] Device 2 CPU core 26
+h20node3:30801:30933 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 137
+h20node3:30801:30932 [2] NCCL INFO proxy listening socket at 172.31.18.85<46151>
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+h20node3:30800:30800 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v6) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v6
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v5
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v4
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v3
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v2
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclProfiler_v1) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclProfiler_v1
+h20node3:30800:30800 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+h20node3:30800:30934 [0] NCCL INFO [Proxy Service] Device 1 CPU core 43
+h20node3:30800:30935 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 143
+h20node3:30800:30934 [1] NCCL INFO proxy listening socket at 172.31.18.85<39667>
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30803:30803 [4] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30803:30803 [4] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30803:30803 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30803:30803 [4] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30806:30806 [7] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30805:30805 [6] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30806:30806 [7] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30806:30806 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30805:30805 [6] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30806:30806 [7] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30805:30805 [6] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30805:30805 [6] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30801:30801 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30801:30801 [2] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30801:30801 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30801:30801 [2] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30802:30802 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30802:30802 [3] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30802:30802 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30802:30802 [3] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30804:30804 [5] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30804:30804 [5] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30804:30804 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30804:30804 [5] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30799:30799 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30799:30799 [0] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30799:30799 [0] NCCL INFO   Algorithm   |                            Tree                  |                            Ring                  |                   CollNetDirect                  |
+h20node3:30799:30799 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30799:30799 [0] NCCL INFO  Max NThreads |            512 |            640 |            512 |            512 |            640 |            512 |              0 |              0 |            640 |
+h20node3:30799:30799 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     7.2/ 141.0 |    15.9/ 331.2 |    11.8/ 360.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     7.2/ 141.0 |    15.9/ 331.2 |    11.8/ 360.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    10.8/ 161.1 |    27.3/ 378.5 |    32.2/ 411.4 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    10.8/ 161.1 |    27.3/ 378.5 |    32.2/ 411.4 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllReduce |    15.2/  43.6 |    31.5/ 128.8 |    64.4/ 165.6 |    15.0/  80.6 |    40.6/ 189.3 |    56.0/ 205.7 |     5.6/   0.0 |     5.6/   0.0 |    44.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+h20node3:30799:30799 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30799:30799 [0] NCCL INFO  Max NThreads |              0 |              0 |            640 |              0 |              0 |            640 |              0 |              0 |            640 |
+h20node3:30799:30799 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |    69.2/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO   Algorithm   |                             PAT                  |
+h20node3:30799:30799 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+h20node3:30799:30799 [0] NCCL INFO  Max NThreads |              0 |              0 |              0 |
+h20node3:30799:30799 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+h20node3:30799:30799 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30799:30799 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+h20node3:30800:30800 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v5) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v5
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v4) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v4
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v3) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v3
+h20node3:30799:30799 [0] NCCL INFO CC Off, workFifoBytes 1048576
+h20node3:30800:30800 [1] NCCL INFO ncclOsDlsym(ncclTunerPlugin_v2) failed: /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so: undefined symbol: ncclTunerPlugin_v2
+h20node3:30800:30800 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+h20node3:30800:30800 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+h20node3:30799:30799 [0] NCCL INFO ncclCommInitRankConfig comm 0x56087ad113a0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 2a000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30801:30801 [2] NCCL INFO ncclCommInitRankConfig comm 0x55a489ca36c0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 4c000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30801:30801 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 2.48 (kernels 0.50, alloc 1.32, bootstrap 0.19, allgathers 0.02, topo 0.19, graphs 0.04, connections 0.14, rest 0.08)
+h20node3:30803:30803 [4] NCCL INFO ncclCommInitRankConfig comm 0x5638c14627c0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId aa000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30803:30803 [4] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 2.48 (kernels 0.50, alloc 1.44, bootstrap 0.07, allgathers 0.00, topo 0.19, graphs 0.06, connections 0.14, rest 0.08)
+h20node3:30799:30799 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 2.52 (kernels 0.49, alloc 1.53, bootstrap 0.04, allgathers 0.05, topo 0.17, graphs 0.03, connections 0.15, rest 0.07)
+h20node3:30805:30805 [6] NCCL INFO ncclCommInitRankConfig comm 0x563e8de03510 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId ca000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30805:30805 [6] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 2.48 (kernels 0.49, alloc 1.49, bootstrap 0.03, allgathers 0.01, topo 0.16, graphs 0.08, connections 0.14, rest 0.08)
+h20node3:30804:30804 [5] NCCL INFO ncclCommInitRankConfig comm 0x55af7bba3a30 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ba000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30804:30804 [5] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 2.48 (kernels 0.51, alloc 1.48, bootstrap 0.02, allgathers 0.05, topo 0.17, graphs 0.03, connections 0.14, rest 0.08)
+h20node3:30800:30800 [1] NCCL INFO ncclCommInitRankConfig comm 0x56014ed9fff0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 3a000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30800:30800 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 2.48 (kernels 0.53, alloc 1.47, bootstrap 0.01, allgathers 0.02, topo 0.19, graphs 0.05, connections 0.14, rest 0.08)
+h20node3:30802:30802 [3] NCCL INFO ncclCommInitRankConfig comm 0x558512c14e30 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 5c000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30802:30802 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 2.48 (kernels 0.51, alloc 1.49, bootstrap 0.01, allgathers 0.05, topo 0.18, graphs 0.03, connections 0.14, rest 0.08)
+h20node3:30806:30806 [7] NCCL INFO ncclCommInitRankConfig comm 0x55d7fd2010a0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId da000 commId 0xd86b8489588a8f4c - Init COMPLETE
+h20node3:30806:30806 [7] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 2.48 (kernels 0.50, alloc 1.49, bootstrap 0.01, allgathers 0.00, topo 0.18, graphs 0.08, connections 0.14, rest 0.07)
+h20node3:30806:30806 [7] NCCL INFO Symmetric VA size=96GB
+h20node3:30802:30802 [3] NCCL INFO Symmetric VA size=96GB
+h20node3:30801:30801 [2] NCCL INFO Symmetric VA size=96GB
+h20node3:30803:30803 [4] NCCL INFO Symmetric VA size=96GB
+h20node3:30805:30805 [6] NCCL INFO Symmetric VA size=96GB
+h20node3:30799:30799 [0] NCCL INFO Symmetric VA size=96GB
+h20node3:30804:30804 [5] NCCL INFO Symmetric VA size=96GB
+h20node3:30800:30800 [1] NCCL INFO Symmetric VA size=96GB
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong 
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)         
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895699766720,85536,1312,32,416,0,83072,0,0,0,544,286,286,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895699766720,85536,1312,0,448,0,83296,0,0,0,320,286,286,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895699766752,85536,1280,0,448,0,83296,0,32,0,320,287,287,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895699766720,85568,1312,0,448,0,83584,0,0,0,64,287,287,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895699913952,8384,832,0,352,0,6944,32,0,0,96,22,22,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895699913952,8384,832,0,320,0,6912,0,0,0,160,21,21,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895699913984,8352,640,32,416,0,6944,0,0,0,160,22,22,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895699913984,8352,768,0,352,0,7040,0,0,0,64,22,22,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895699982400,3776,800,0,352,0,2400,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895699982400,3776,800,0,352,0,2112,0,0,0,320,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895699982400,3776,800,0,352,0,2400,0,32,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895699982400,3776,768,0,384,0,2144,0,0,0,320,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895700046432,2848,832,0,288,0,1472,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895700046432,2848,832,0,320,0,1408,0,32,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895700046432,2848,832,0,320,0,1376,32,0,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895700046432,2848,832,0,320,0,1472,0,32,0,32,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895700109920,3616,800,0,320,0,2240,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895700109920,3616,800,0,320,0,2272,0,32,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895700109920,3616,800,0,320,0,2208,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895700109920,3616,800,0,320,0,1952,32,0,0,352,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896043214528,692416,1120,0,608,0,690080,0,32,0,448,2384,2384,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896043214560,692384,1088,32,576,0,690144,0,0,0,384,2384,2384,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896043214560,692416,1088,0,608,0,690496,0,0,0,64,2384,2384,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896043214528,692416,1120,0,608,0,690112,32,0,0,416,2384,2384,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896043970464,5824,864,0,320,0,4416,0,0,0,96,13,13,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896043970464,5824,832,32,320,0,4448,0,0,0,64,13,13,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896043970496,5792,832,0,320,0,4384,0,0,0,128,13,13,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896043970496,5792,832,0,320,0,4320,0,0,0,192,13,13,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896044036320,4224,800,0,352,0,2848,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896044036320,4192,800,0,352,0,2816,32,0,0,64,7,7,1,0,0
+        4096          1024     float     sum      -1AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895891071520,626720,1344,0,320,0,624416,0,32,0,480,2177,2177,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895891071520,626720,1344,0,320,0,624512,0,0,0,416,2177,2177,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895891071520,626720,1344,0,320,0,624832,32,0,0,64,2178,2178,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895891071520,626720,1344,0,320,0,624768,0,32,0,128,2179,2179,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895891762688,6368,800,0,352,0,4992,0,32,0,32,14,14,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896044036320,4192,800,0,352,0,2656,0,0,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896044036320,4192,800,0,352,0,2816,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896044100576,3136,832,0,320,0,1728,32,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896044100608,3104,736,32,352,0,1792,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896044100576,3136,800,0,352,0,1664,32,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896044100608,3104,736,0,384,0,1728,0,0,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896044163904,4000,736,32,320,0,2528,0,0,0,192,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895891762688,6368,800,0,352,0,4672,32,0,0,384,14,14,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895891762688,6368,800,0,352,0,4704,32,0,0,320,14,14,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895891762688,6368,800,0,352,0,4608,0,0,0,448,14,14,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895891829952,3296,768,32,320,0,1760,0,0,0,256,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895891829952,3296,768,0,352,0,1408,0,0,0,640,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895891829952,3296,800,0,320,0,1472,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895891829952,3296,768,32,320,0,1440,32,0,0,576,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896044163872,4032,800,32,320,0,2656,0,32,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896044163872,4032,736,0,416,0,2624,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896044163872,4032,768,0,384,0,2560,0,32,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895891893120,2752,864,32,288,0,1088,0,32,0,288,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895891893120,2752,864,32,288,0,1088,0,32,0,288,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895891893120,2752,864,32,288,0,1344,0,0,0,32,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895891893120,2752,864,32,288,0,1056,32,0,0,320,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895891957536,2080,800,32,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895891957504,2144,832,0,320,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895891957504,2112,832,0,320,0,704,32,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895891957536,2080,736,32,352,0,736,0,0,0,96,1,1,1,0,0
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900232903072,1160512,1280,0,416,0,1158464,32,0,0,192,4003,4003,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900232903040,1160576,1312,0,448,0,1158592,0,0,0,64,4004,4004,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900232903072,1160512,1280,0,448,0,1158400,0,0,0,256,4003,4003,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900232903072,1160512,1280,0,448,0,1158496,0,0,0,160,4003,4003,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900234127328,5856,800,0,352,0,4288,32,0,0,256,13,13,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900234127328,5856,832,0,320,0,4288,32,0,0,256,13,13,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900234127328,5856,672,0,480,0,4480,32,0,0,64,14,14,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900234127360,5824,800,0,320,0,4320,32,0,0,224,13,13,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900234193312,4224,832,0,288,0,2560,32,0,0,384,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900234193312,4224,832,0,320,0,2880,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900234193312,4224,832,0,288,0,2720,0,32,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900234193312,4224,832,0,288,0,2688,32,0,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897231928800,2727808,1056,32,448,0,2725792,0,0,0,352,9415,9415,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897231928800,2727808,1088,0,480,0,2726016,32,0,0,64,9414,9414,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897231928800,2727840,1088,0,448,0,2725856,0,0,0,256,9415,9415,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897231928800,2727808,1056,32,448,0,2725824,0,0,0,320,9415,9415,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900234257632,2880,832,0,352,0,1440,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900234257632,2848,800,32,320,0,1408,0,32,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900234257632,2848,800,32,320,0,1472,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900234257632,2880,800,32,320,0,1440,0,0,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900234320320,4320,800,0,320,0,2976,32,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897234720416,6848,800,32,320,0,5376,0,32,0,160,17,17,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897234720416,6848,800,32,320,0,5504,0,0,0,64,17,17,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897234720416,6880,800,32,320,0,5344,0,32,0,192,16,16,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900234320320,4320,768,32,320,0,2848,32,0,0,192,8,8,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900234320320,4320,768,32,288,0,3008,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900234320320,4320,672,32,352,0,2880,32,0,0,224,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897234720416,6848,800,32,320,0,5344,0,32,0,192,16,16,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897234787744,3808,768,32,320,0,2304,0,32,0,224,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897234787744,3808,768,32,288,0,2496,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897234787744,3808,672,0,384,0,2432,32,0,0,160,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897234787744,3808,800,0,288,0,2240,32,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897234851936,2464,768,0,320,0,1088,32,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897234851936,2464,768,0,352,0,1120,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897234851936,2432,704,32,352,0,1088,0,32,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897234851936,2432,768,0,352,0,1088,0,32,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897234913824,4960,768,32,320,0,3584,0,0,0,128,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897234913792,5024,800,32,320,0,3616,32,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897234913792,4992,800,32,320,0,3584,0,0,0,128,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897234913792,4992,800,0,352,0,3552,0,0,0,160,10,10,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896789072224,3968,1120,32,640,0,1952,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896789072224,3968,1152,0,640,0,1920,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898149081696,1399936,1120,0,320,0,1398016,0,32,0,320,4858,4858,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898149081696,1399936,1120,0,384,0,1397920,0,0,0,352,4857,4857,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898149081696,1399936,1120,0,320,0,1397888,0,0,0,480,4857,4857,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898149081696,1399936,1120,0,320,0,1398304,0,0,0,64,4859,4859,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896789072224,3968,1152,0,640,0,1952,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896789072224,3968,1152,0,896,0,1696,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896789139264,7168,832,0,320,0,5792,0,32,0,64,18,18,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896789139264,7168,832,0,320,0,5504,32,0,0,320,17,17,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896789139264,7168,832,0,320,0,5728,0,0,0,128,18,18,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898150546464,5792,768,32,320,0,4416,32,0,0,64,13,13,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898150546464,5760,704,0,416,0,4256,0,32,0,224,13,13,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898150546464,5760,768,32,320,0,4064,0,0,0,416,12,12,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898150546464,5792,768,32,320,0,4288,0,0,0,192,13,13,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896789139264,7168,832,0,288,0,5536,32,0,0,320,17,17,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896789205088,5472,832,0,320,0,3872,0,0,0,288,11,11,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896789205088,5472,832,0,320,0,3872,0,0,0,288,11,11,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896789205088,5472,800,32,320,0,3840,32,0,0,320,11,11,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896789205088,5504,800,32,320,0,4128,0,0,0,64,12,12,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896789270336,3136,832,0,288,0,1760,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896789270336,3136,832,0,320,0,1728,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896789270304,3168,864,0,288,0,1792,0,32,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896789270336,3136,800,32,288,0,1760,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898150613472,2112,800,32,288,0,704,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898150613440,2144,832,0,320,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898150613440,2144,832,32,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898150613472,2112,800,32,320,0,736,0,32,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898150675840,3040,800,0,320,0,1472,0,0,0,288,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898150675840,3040,832,0,288,0,1696,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898150675840,3040,800,0,320,0,1472,0,0,0,288,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898150675840,3040,832,0,288,0,1664,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898150738144,5120,832,0,320,0,3456,32,0,0,352,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898150738144,5120,768,32,352,0,3424,0,0,0,416,9,9,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896789333344,4416,832,0,352,0,2944,0,0,0,128,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896789333376,4384,768,0,352,0,3008,0,32,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896789333376,4384,800,0,320,0,2976,0,32,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896789333376,4384,800,0,320,0,3040,32,0,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898150738144,5120,768,0,384,0,3744,32,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898150738144,5120,768,32,352,0,3488,0,0,0,320,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899121590144,5504,1248,0,480,0,3136,0,0,0,512,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899121590144,5504,1248,0,480,0,3168,0,0,0,448,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899121590144,5504,1248,0,480,0,3552,32,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899121590144,5504,1248,32,448,0,3232,0,32,0,416,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899121663072,2112,800,32,320,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899121663072,2112,800,32,320,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899121663072,2112,800,32,320,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899121663072,2112,800,0,352,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899121724288,4960,768,32,320,0,3616,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899121724288,4960,832,0,352,0,3552,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899121724288,4960,832,0,320,0,3584,0,32,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899121724288,4960,704,0,384,0,3648,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899121789568,3040,768,0,384,0,1408,0,0,0,352,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899121789568,3040,768,32,352,0,1376,32,0,0,352,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899121789568,3040,768,32,352,0,1440,0,32,0,288,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899121789568,3040,768,0,384,0,1664,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899121852096,4736,832,0,320,0,3264,0,0,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899121852096,4736,832,0,320,0,3296,0,32,0,128,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899121852096,4736,832,0,320,0,3392,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899121852064,4768,864,0,320,0,3040,0,0,0,384,8,8,1,0,0
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895712915232,3012640,672,32,448,0,3011008,0,32,0,320,10397,10397,1,1,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895712915232,3012640,736,32,384,0,3011296,0,0,0,64,10393,10393,1,1,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895712915232,3012640,800,0,416,0,3010944,0,32,0,320,10404,10404,1,1,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896804722976,429088,704,32,416,0,427648,0,32,0,96,1476,1476,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896804722976,429088,704,0,448,0,427328,0,0,0,448,1476,1476,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896804722976,429088,704,32,416,0,427712,32,0,0,32,1476,1476,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895906246112,1528096,832,0,320,0,1526656,0,32,0,128,5219,5219,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895906246112,1528096,832,0,320,0,1526688,32,0,0,96,5220,5220,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895906246112,1528096,832,0,320,0,1526720,32,0,0,64,5220,5220,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895906246112,1528096,832,0,320,0,1526656,0,0,0,128,5220,5220,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895907879872,10496,832,0,320,0,8960,0,0,0,256,30,30,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166275168,282400,736,0,416,0,280992,0,32,0,96,962,962,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166275168,282400,736,32,384,0,280960,0,0,0,160,962,962,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166275168,282432,800,32,352,0,280992,32,0,0,64,962,962,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166275168,282400,800,32,320,0,280960,32,0,0,128,962,962,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166660096,13568,832,0,320,0,12000,32,0,0,224,40,40,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166660128,13536,800,0,320,0,11968,0,0,0,256,39,39,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166660096,13568,832,0,320,0,12192,0,0,0,32,40,40,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166660128,13536,736,0,384,0,12096,32,0,0,128,40,40,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896058432704,1549376,832,0,320,0,1547616,0,0,0,448,5343,5343,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896058432704,1549376,832,0,320,0,1547584,0,32,0,480,5343,5343,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896058432704,1549376,832,0,320,0,1547584,32,0,0,64,5342,5342,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896058432704,1549408,832,0,320,0,1547584,32,0,0,64,5342,5342,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060079840,18688,768,0,352,0,17184,0,32,0,224,57,57,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060079808,18720,800,0,320,0,17280,0,32,0,160,58,58,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060079808,18720,672,32,384,0,17408,0,32,0,64,59,59,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060079808,18720,800,0,320,0,17376,32,0,0,64,58,58,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060156608,4832,768,0,352,0,2976,0,32,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060156608,4832,768,0,352,0,3104,0,0,0,448,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897250100000,632896,832,0,320,0,631520,32,0,0,32,2180,2180,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897250100000,632896,832,0,352,0,631232,0,0,0,320,2179,2179,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897250100000,632896,672,32,416,0,631456,0,0,0,160,2180,2180,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897250100000,632896,672,32,448,0,631488,0,0,0,64,2180,2180,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897250846784,2080,640,0,416,0,768,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897250846784,2080,640,0,448,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897250846752,2112,800,0,384,0,704,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897250846752,2112,800,0,384,0,672,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897250907712,4544,832,0,320,0,2976,0,32,0,224,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897250907712,4512,832,0,320,0,2944,0,0,0,288,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897250907712,4544,832,0,320,0,3168,0,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897250907712,4512,832,0,320,0,2688,32,0,0,512,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899137668576,2112,832,0,320,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899137668576,2112,800,32,320,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899137668576,2112,672,32,448,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899137668608,2080,768,32,320,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899137773888,13568,768,0,384,0,12032,0,0,0,224,39,39,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899137773888,13568,768,32,352,0,12192,0,32,0,64,40,40,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899137773888,13568,768,0,384,0,12000,0,0,0,288,39,39,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899137773888,13568,832,0,320,0,12096,0,32,0,160,39,39,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899137846080,3872,800,32,320,0,2400,0,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899137846112,3840,768,32,320,0,2336,0,32,0,192,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900249395008,743680,672,32,448,0,742240,32,0,0,128,2562,2562,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900249395008,743680,672,32,448,0,742240,32,0,0,128,2562,2562,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900249394976,743712,768,0,416,0,742272,32,0,0,96,2562,2562,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900249394976,743712,832,0,352,0,742304,32,0,0,64,2562,2562,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250242432,12768,832,0,320,0,11392,0,0,0,64,38,38,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250242432,12800,832,0,320,0,11424,0,0,0,64,38,38,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250242432,12768,800,32,320,0,11392,0,0,0,96,38,38,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250242432,12768,832,0,320,0,11328,0,0,0,160,37,37,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250314432,3680,800,0,352,0,2016,0,0,0,352,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250314432,3680,800,0,352,0,2304,0,32,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250314432,3680,800,32,320,0,2016,0,0,0,352,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250314432,3680,832,0,320,0,1952,32,0,0,384,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895712915200,3012672,704,32,448,0,3011040,0,32,0,288,10401,10401,1,1,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716025248,19104,800,32,320,0,17632,0,0,0,192,58,58,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716025280,19072,800,0,320,0,17216,32,0,0,576,57,57,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716025248,19104,832,0,320,0,17248,0,0,0,64,57,57,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716025248,19104,800,32,320,0,17408,32,0,0,384,58,58,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716102592,4096,832,0,320,0,2624,32,0,0,160,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716102560,4128,832,32,288,0,2720,0,0,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716102560,4128,832,32,288,0,2368,0,0,0,448,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716102592,4096,832,0,288,0,2752,32,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716166336,5504,768,0,320,0,3712,0,0,0,512,10,10,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716166336,5504,736,0,352,0,4192,0,0,0,64,11,11,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716166336,5504,736,0,352,0,3584,0,0,0,640,10,10,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716166336,5504,768,0,320,0,3712,0,0,0,544,10,10,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716232864,3456,736,0,384,0,1984,32,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716232832,3488,800,32,352,0,2080,0,32,0,32,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716232832,3488,800,32,352,0,2048,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896804723008,429056,768,32,352,0,427264,0,0,0,480,1475,1475,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805254784,13600,800,0,352,0,12224,32,0,0,64,40,40,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805254784,13600,800,32,320,0,12192,0,0,0,128,40,40,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805254784,13600,768,32,352,0,12224,0,0,0,64,40,40,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805254784,13600,800,0,352,0,12192,0,0,0,128,40,40,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805327072,4192,736,0,384,0,2624,0,32,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805327040,4224,800,0,352,0,2656,32,0,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805327072,4192,768,0,352,0,2848,32,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805327072,4192,736,32,352,0,2368,0,0,0,544,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805393216,2144,768,0,384,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805393216,2112,800,0,352,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805393216,2112,800,0,384,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805393216,2112,736,0,416,0,704,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805456256,4640,800,0,320,0,3264,32,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805456288,4576,768,32,352,0,2912,0,0,0,384,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805456288,4576,736,0,352,0,3200,0,32,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805456256,4608,768,0,384,0,3072,0,32,0,224,9,9,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805522048,3392,800,32,320,0,2016,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805522048,3392,768,32,352,0,1888,0,0,0,224,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805522048,3392,800,0,352,0,2016,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805522048,3424,800,32,320,0,2048,0,0,0,32,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805585472,4064,800,0,320,0,2656,0,0,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805585440,4096,800,32,320,0,2656,0,0,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805585472,4064,800,0,320,0,2688,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805585472,4064,800,0,352,0,2688,0,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895907879872,10496,832,0,320,0,8800,0,0,0,352,29,29,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895907879872,10496,832,0,320,0,9024,0,0,0,160,30,30,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895907879872,10496,832,0,320,0,9120,0,32,0,32,30,30,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895907950688,2112,832,0,320,0,736,0,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895907950688,2112,832,0,288,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895907950688,2112,832,0,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895907950688,2112,832,0,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908012800,4992,832,0,320,0,3520,0,32,0,160,10,10,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908012800,4992,832,0,320,0,3616,0,32,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908012800,4992,832,0,320,0,3488,0,0,0,192,10,10,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908012800,4992,832,0,320,0,3616,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908080384,2080,768,0,320,0,736,0,32,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908080384,2080,768,0,352,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908080384,2080,768,0,320,0,736,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908080384,2080,768,0,320,0,768,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908142720,4640,832,0,320,0,3232,0,32,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908142720,4640,832,0,352,0,3104,0,0,0,160,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166732512,3744,832,0,320,0,2368,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166732512,3744,832,0,320,0,2272,0,32,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166732512,3744,832,0,320,0,2368,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166732512,3744,832,0,320,0,2304,0,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166796800,4128,768,0,320,0,2720,0,32,0,128,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166796800,4128,768,32,320,0,2784,0,0,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166796800,4128,736,0,352,0,2784,32,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166796800,4128,672,0,384,0,2752,0,0,0,160,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166860960,5312,800,32,320,0,3968,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166860960,5312,832,0,320,0,3456,0,0,0,544,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166860960,5312,832,0,320,0,3456,0,0,0,544,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166860960,5312,832,0,320,0,3552,0,0,0,480,10,10,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166925984,4704,800,32,288,0,3232,0,0,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166925984,4704,800,0,320,0,3328,0,32,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166925984,4704,736,0,384,0,3232,0,32,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166925984,4704,800,32,320,0,3328,32,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898166990528,4672,832,0,320,0,3264,0,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898166990560,4640,800,0,288,0,3232,0,0,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898166990560,4640,768,0,320,0,3328,32,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898166990528,4672,704,32,352,0,3264,0,32,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898167055136,3712,768,0,352,0,2272,0,32,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898167055136,3712,800,32,288,0,2112,0,32,0,320,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898167055136,3712,800,32,288,0,2368,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898167055136,3712,768,32,320,0,2112,32,0,0,320,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898167119488,2848,832,0,320,0,1472,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060156608,4832,768,0,352,0,3072,0,0,0,512,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060156608,4832,768,0,352,0,2912,0,0,0,672,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060220864,4992,800,32,288,0,3616,32,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060220896,4960,768,0,320,0,3648,0,32,0,32,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060220896,4960,640,0,416,0,3616,0,32,0,96,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060220864,4992,768,0,352,0,3552,32,0,0,128,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060285600,5280,832,0,320,0,3872,32,0,0,64,11,11,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060285600,5280,832,0,320,0,3552,0,0,0,384,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060285600,5280,832,0,320,0,3840,0,32,0,96,11,11,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060285600,5280,800,32,320,0,3904,0,32,0,32,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060350560,5248,832,0,320,0,3392,0,32,0,512,9,9,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060350592,5216,800,0,320,0,3392,0,0,0,544,9,9,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060350560,5248,832,0,320,0,3616,0,0,0,320,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060350560,5248,768,0,384,0,3392,0,0,0,32,9,9,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060416192,3360,768,32,320,0,1920,32,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060416192,3360,768,0,384,0,1984,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060416192,3328,800,0,288,0,2016,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060416192,3328,768,0,352,0,1920,32,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897250972800,4000,832,0,320,0,2112,32,0,0,32,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897250972800,4000,832,0,320,0,2304,0,0,0,352,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897250972800,4000,832,0,320,0,2624,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897250972800,4000,832,0,320,0,2240,0,32,0,416,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251037728,4288,832,0,320,0,2432,0,0,0,544,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251037728,4288,832,0,320,0,2304,0,0,0,704,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251037728,4288,832,0,320,0,2432,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251037728,4288,832,0,320,0,2560,0,0,0,416,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251103776,2080,704,32,384,0,704,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251103776,2112,768,0,352,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251103776,2112,672,32,448,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251103776,2080,768,0,384,0,704,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251165984,4320,768,32,352,0,2912,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251165984,4320,832,0,320,0,2912,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251165984,4320,800,0,352,0,2912,32,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251165984,4320,800,0,352,0,2944,0,32,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251230240,4480,800,32,288,0,2688,0,0,0,480,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251230208,4512,832,32,288,0,3136,0,32,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251230240,4480,800,32,320,0,3072,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251230240,4480,800,0,320,0,2976,0,0,0,224,8,8,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899137846080,3872,832,0,320,0,2400,0,32,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899137846080,3872,800,32,320,0,2496,0,0,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899137909856,5248,768,0,352,0,3424,0,0,0,32,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899137909856,5248,800,0,288,0,3680,0,0,0,288,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899137909856,5248,800,0,320,0,3584,0,0,0,384,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899137909856,5248,672,0,384,0,3520,0,0,0,512,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899137975296,4384,768,0,320,0,2784,32,0,0,352,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899137975296,4416,768,0,320,0,3104,0,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899137975296,4384,800,0,288,0,3072,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899137975296,4384,672,0,384,0,3072,0,0,0,128,8,8,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138040544,3904,832,0,352,0,2464,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138040544,3904,832,0,352,0,2496,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138040544,3904,832,0,352,0,2304,0,0,0,224,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138040576,3872,800,0,352,0,2368,0,32,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138106272,2080,768,0,352,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138106272,2080,768,0,352,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138106272,2112,768,32,320,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138106272,2080,768,0,352,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138169312,3168,832,0,320,0,1792,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138169312,3168,800,32,320,0,1728,0,32,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138169312,3168,800,0,352,0,1728,32,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250378752,4320,832,0,320,0,2432,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250378752,4320,832,0,320,0,2944,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250378752,4288,832,0,320,0,2592,0,32,0,384,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250378752,4320,832,0,320,0,2432,0,0,0,576,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250443904,3776,800,0,320,0,2016,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250443872,3808,832,0,352,0,2304,32,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250443904,3776,800,0,352,0,2240,32,0,0,224,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250443904,3776,800,0,352,0,2240,0,0,0,256,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250508256,4256,864,0,288,0,2592,32,0,0,320,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250508256,4256,864,0,320,0,2688,0,0,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250508256,4256,864,0,288,0,2752,0,0,0,192,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250508256,4256,864,0,288,0,2880,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250572608,3776,832,0,320,0,2400,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250572640,3712,768,0,352,0,2272,0,0,0,192,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250572608,3744,800,0,352,0,2272,32,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250572608,3776,800,32,320,0,2368,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250636832,3744,768,0,320,0,2304,32,0,0,192,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250636832,3744,768,0,320,0,2464,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250636832,3744,768,32,288,0,2112,0,0,0,384,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250636832,3744,672,0,384,0,2208,32,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250700736,3488,832,32,320,0,1792,0,32,0,352,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716232864,3456,768,0,352,0,1984,0,0,0,192,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716298080,3232,832,0,320,0,1440,0,0,0,512,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716298112,3200,800,0,320,0,1664,0,32,0,256,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716298080,3232,832,0,320,0,1856,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716298080,3232,832,0,320,0,1440,0,0,0,512,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716361216,4288,768,32,352,0,2688,0,32,0,288,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716361216,4288,768,32,352,0,2720,0,32,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716361216,4288,800,0,352,0,2752,0,32,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716361216,4288,768,32,352,0,2912,0,32,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716426176,2816,768,0,352,0,1504,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716426176,2816,800,0,320,0,1472,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716426176,2816,736,32,352,0,1408,0,0,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716426176,2816,736,32,352,0,1376,0,0,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716489824,2816,800,0,320,0,1440,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716489792,2880,832,0,320,0,1472,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716489792,2880,832,0,320,0,1504,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716489792,2848,800,32,320,0,1440,0,0,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716553216,4480,800,0,320,0,2944,0,0,0,256,8,8,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716553216,4480,800,32,320,0,2816,32,0,0,320,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716553216,4480,800,0,320,0,2688,0,0,0,512,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716553216,4480,800,0,320,0,2624,32,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895716617440,3968,832,0,320,0,2336,0,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895716617472,3936,736,32,352,0,2112,0,0,0,576,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895716617472,3936,800,0,320,0,2112,0,0,0,544,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895716617472,3936,736,0,384,0,2592,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805650528,2976,704,32,352,0,1376,32,0,0,352,3,3,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805650496,3008,768,0,352,0,1632,0,32,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805650496,3040,768,0,352,0,1696,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805650528,2976,736,0,352,0,1600,0,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805713696,3488,832,0,352,0,2080,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805713728,3456,800,0,352,0,2016,0,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805713728,3456,800,0,352,0,2048,0,32,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805713696,3488,832,0,352,0,2112,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805779200,2080,800,0,320,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805779200,2080,800,0,320,0,704,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805779200,2080,800,0,320,0,736,0,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805779200,2080,640,0,448,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896805842176,3328,768,0,352,0,1984,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896805842144,3360,800,0,352,0,1696,0,0,0,384,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896805842144,3360,800,0,352,0,1760,0,0,0,288,4,4,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896805842144,3360,800,0,352,0,1760,0,0,0,320,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908142720,4640,832,32,288,0,3136,0,0,0,192,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908142752,4608,800,0,320,0,3264,0,0,0,32,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908207648,4544,768,32,320,0,2752,32,0,0,512,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908207648,4544,768,32,320,0,3232,0,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908207648,4544,704,32,384,0,2784,0,32,0,480,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908207648,4544,736,0,384,0,2944,0,32,0,320,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908273184,2080,768,0,352,0,704,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908273184,2080,768,32,352,0,704,32,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908273184,2080,800,0,320,0,704,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908273184,2080,768,0,352,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908335264,3808,832,0,320,0,2400,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908335264,3776,800,0,352,0,2368,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908335264,3808,832,0,320,0,2432,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908335264,3808,800,32,320,0,2368,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908399040,4608,736,0,352,0,3296,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908399040,4576,704,32,352,0,3264,0,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908399040,4576,704,32,352,0,3200,32,0,0,128,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908399040,4576,736,0,384,0,3040,0,0,0,288,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895908465024,2432,832,0,288,0,1088,32,0,0,32,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895908464992,2464,864,0,288,0,1024,0,0,0,128,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895908465024,2432,832,0,288,0,992,0,0,0,160,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895908464992,2464,864,0,288,0,1056,0,32,0,64,2,2,1,0,0
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898167119488,2816,832,0,320,0,1440,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898167119488,2816,832,0,320,0,1408,0,32,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898167119488,2816,832,0,320,0,1344,0,32,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898167182336,4672,800,0,320,0,3200,32,0,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898167182368,4672,768,0,352,0,3328,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898167182336,4672,736,0,384,0,3328,0,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898167182336,4672,704,32,384,0,3200,0,32,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898167246720,4032,800,32,288,0,2432,32,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898167246720,4032,768,32,320,0,2624,0,32,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898167246720,4032,800,32,288,0,2464,32,0,0,256,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898167246720,4064,800,32,288,0,2720,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060479840,3904,800,0,352,0,2144,32,0,0,448,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060479840,3904,768,0,384,0,2208,0,0,0,416,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060479840,3904,800,0,352,0,2560,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060479808,3936,768,32,384,0,2176,0,0,0,448,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060543232,3840,832,0,320,0,2432,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060543264,3808,736,0,384,0,2432,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060543264,3808,800,0,320,0,2400,32,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060543232,3840,832,0,320,0,2464,0,32,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060607712,4032,800,32,288,0,2624,0,32,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060607712,4032,800,32,320,0,2624,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060607712,4032,800,32,320,0,2656,0,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060607712,4032,736,0,384,0,2624,0,0,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896060671328,4480,800,0,352,0,2624,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896060671328,4480,800,0,320,0,2720,0,32,0,480,7,7,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896060671328,4480,768,32,352,0,2848,32,0,0,320,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896060671328,4480,768,0,384,0,2688,0,0,0,512,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251295456,2144,832,32,320,0,704,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251295488,2112,832,0,320,0,736,0,32,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251295488,2112,832,0,320,0,704,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251295456,2144,832,32,320,0,736,0,32,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251357088,5696,800,0,352,0,3840,0,0,0,544,11,11,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251357088,5696,800,0,352,0,4320,0,0,0,64,12,12,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251357088,5696,800,32,320,0,3872,0,0,0,512,11,11,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251357088,5696,832,0,320,0,3808,0,0,0,576,11,11,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897251423200,3168,800,32,352,0,1696,0,32,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897251423200,3168,800,0,384,0,1728,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897251423200,3168,864,0,320,0,1760,0,32,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897251423232,3136,832,0,320,0,1664,0,32,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138169312,3168,800,32,320,0,1760,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138232480,3936,768,32,320,0,2112,0,32,0,544,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138232448,3968,800,0,352,0,2144,32,0,0,512,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138232448,3968,800,0,352,0,2624,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138232448,3968,800,32,320,0,2176,0,0,0,512,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138297024,3648,800,0,352,0,2240,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138297056,3648,768,0,352,0,2272,0,32,0,32,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138297024,3648,800,0,352,0,2176,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138297024,3648,736,32,384,0,2208,32,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899138361216,3200,768,32,320,0,1856,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899138361216,3200,768,0,352,0,1856,0,32,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899138361216,3200,800,0,352,0,1760,32,0,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899138361216,3200,768,0,352,0,1824,0,0,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250700768,3456,800,32,320,0,1760,0,0,0,384,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250700768,3488,768,0,384,0,1728,0,0,0,448,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250700768,3488,800,0,352,0,2112,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250764320,4640,768,32,288,0,3104,0,32,0,256,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250764288,4672,832,0,320,0,2848,0,32,0,480,8,8,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250764288,4672,800,32,320,0,2880,0,32,0,448,8,8,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250764320,4640,672,0,384,0,2848,0,0,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900250829728,2432,768,0,352,0,1120,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900250829696,2464,800,32,320,0,1088,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900250829696,2496,800,32,320,0,1120,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900250829696,2464,800,0,352,0,1056,0,0,0,128,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,0,1,1,1787658895717467552,124288,832,0,320,0,122912,0,32,0,32,428,428,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,0,1,1,1787658895717467520,124320,864,0,288,0,122848,0,32,0,128,427,427,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,0,1,1,1787658895717467552,124288,832,0,320,0,122752,0,32,0,192,427,427,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,0,1,1,1787658896806550496,265632,800,32,320,0,263968,32,0,0,352,918,918,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,0,1,1,1787658896806550496,265632,768,0,384,0,263744,32,0,0,64,917,917,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,0,1,1,1787658896806550528,265600,768,0,352,0,263904,0,0,0,416,917,917,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,0,1,1,1787658895717467552,124288,832,0,320,0,122848,0,0,0,96,428,428,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,0,1,1,1787658896806550528,265600,736,0,384,0,263936,0,0,0,416,918,918,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,0,1,1,1787658895909320992,117184,800,0,320,0,115840,0,0,0,32,403,403,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,0,1,1,1787658895909320992,117152,768,32,320,0,115552,0,0,0,320,402,402,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,0,1,1,1787658895909320992,117152,800,0,320,0,115616,0,0,0,256,403,403,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,0,1,1,1787658895909320992,117152,672,0,384,0,115680,0,0,0,288,403,403,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,0,1,1,1787658900251800448,2080,736,0,384,0,704,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,0,1,1,1787658900251800416,2112,800,0,352,0,704,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,0,1,1,1787658900251800416,2112,800,0,352,0,704,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,0,1,1,1787658900251800416,2112,800,0,352,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,0,1,1,1787658896061506400,140160,832,32,320,0,138304,32,0,0,512,476,476,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,0,1,1,1787658896061506400,140160,832,32,320,0,138304,0,32,0,512,476,476,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,0,1,1,1787658896061506432,140128,800,32,320,0,138464,0,0,0,352,476,476,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,0,1,1,1787658896061506432,140128,800,32,320,0,138752,0,32,0,64,476,476,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,0,1,1,1787658897252245792,151072,768,0,352,0,149728,0,0,0,64,518,518,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,0,1,1,1787658897252245792,151040,800,0,320,0,149504,32,0,0,256,518,518,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,0,1,1,1787658897252245792,151072,768,0,352,0,149664,0,0,0,128,518,518,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,0,1,1,1787658897252245792,151072,800,0,320,0,149504,0,0,0,256,517,517,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,0,1,1,1787658899139330304,4992,768,32,352,0,3360,0,0,0,352,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,0,1,1,1787658899139330272,5056,832,0,352,0,3424,0,0,0,288,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,0,1,1,1787658899139330272,5056,800,32,352,0,3648,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,0,1,1,1787658899139330272,5056,832,0,352,0,3424,32,0,0,256,10,10,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,0,1,1,1787658898168013888,207584,800,32,320,0,205984,0,0,0,288,714,714,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,0,1,1,1787658898168013888,207584,768,0,384,0,205920,32,0,0,320,713,713,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,0,1,1,1787658898168013888,207584,768,0,384,0,206208,0,32,0,32,713,713,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,0,1,1,1787658898168013888,207584,800,32,320,0,205952,0,0,0,320,713,713,1,0,0
+    67.58    0.06    0.11       0h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910508992,13120,864,32,288,0,11648,0,0,0,160,38,38,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910508992,13120,864,32,288,0,11744,0,0,0,64,39,39,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910508992,13120,864,0,320,0,11712,0,0,0,96,39,39,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910509024,13088,832,32,288,0,11680,0,32,0,128,38,38,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910614624,2112,800,32,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896807883360,16896,768,32,288,0,15584,0,0,0,32,51,51,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896807883328,16928,736,32,352,0,15552,32,0,0,64,52,52,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896807883328,16928,800,32,320,0,15456,32,0,0,128,51,51,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896807883328,16928,640,64,416,0,15520,0,32,0,96,52,52,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896807988064,6944,800,0,320,0,5536,32,0,0,96,17,17,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896807988032,6976,832,0,320,0,5376,0,0,0,256,16,16,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896807988032,6976,832,0,320,0,5312,0,0,0,352,16,16,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896807988032,6976,832,0,320,0,5600,0,0,0,32,17,17,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253478624,2112,704,0,416,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253478592,2144,832,0,320,0,704,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253478592,2144,832,0,352,0,736,0,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253478592,2144,832,0,320,0,704,32,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253572544,3328,800,0,288,0,1952,0,32,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253572544,3328,800,0,288,0,2016,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253572544,3328,704,32,352,0,1856,0,32,0,224,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253572544,3328,800,0,288,0,1984,32,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253634368,3584,768,0,352,0,2016,0,0,0,288,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169294400,11072,800,32,288,0,9600,32,0,0,160,31,31,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169294400,11072,800,0,320,0,9664,0,0,0,96,31,31,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169294400,11072,800,0,320,0,9728,0,0,0,32,32,32,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169294368,11104,832,32,352,0,9600,0,0,0,128,31,31,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169393984,6304,800,0,320,0,4800,0,32,0,224,14,14,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169393984,6304,800,0,320,0,4960,32,0,0,64,15,15,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169393984,6304,800,0,320,0,4960,0,0,0,96,15,15,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169393984,6304,800,0,320,0,4736,0,0,0,288,14,14,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169458976,3488,800,0,352,0,2080,0,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169458976,3488,800,0,352,0,2112,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169458976,3488,800,32,320,0,2112,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895718649408,26464,800,0,320,0,25120,32,0,0,32,86,86,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895718649376,26496,832,0,320,0,25024,0,0,0,160,84,84,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895718649376,26496,832,0,320,0,25056,32,0,0,96,85,85,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895718649408,26464,800,0,320,0,25056,0,0,0,128,85,85,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895718760544,10144,800,0,320,0,8800,0,0,0,64,28,28,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895718760544,10144,736,32,352,0,8448,0,0,0,416,27,27,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895718760544,10144,736,32,352,0,8544,0,0,0,320,27,27,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895718760544,10144,800,0,320,0,8608,0,0,0,256,28,28,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895718829792,3072,800,0,288,0,1728,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895718829792,3072,832,0,288,0,1728,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895718829792,3072,832,0,288,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895718829792,3072,672,32,384,0,1696,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895718893280,4032,768,0,352,0,2400,0,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896062705120,25120,800,32,288,0,23648,0,0,0,192,80,80,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896062705152,25088,768,32,288,0,23744,0,32,0,64,81,81,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896062705120,25120,800,32,288,0,23712,32,0,0,96,79,79,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896062705120,25120,832,0,288,0,23776,0,32,0,32,80,80,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896062815456,9632,800,32,256,0,8160,0,0,0,224,26,26,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896062815456,9632,800,0,320,0,8288,32,0,0,64,26,26,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896062815456,9632,832,0,288,0,7968,0,0,0,416,25,25,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896062815456,9632,672,32,352,0,8128,0,0,0,320,26,26,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896062883616,3936,800,32,320,0,2112,32,0,0,512,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896062883616,3936,800,0,352,0,2272,0,32,0,352,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896062883616,3968,800,32,320,0,2560,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896062883616,3936,800,0,352,0,2240,32,0,0,384,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896062948576,3232,736,32,320,0,1312,0,0,0,672,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896062948544,3264,800,32,320,0,1408,0,0,0,544,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896062948544,3264,832,0,288,0,1920,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140408000,11232,672,0,416,0,9856,32,0,0,96,32,32,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140408000,11232,672,0,416,0,9824,32,0,0,128,32,32,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140407968,11264,832,0,320,0,9888,0,0,0,64,32,32,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140407968,11264,832,32,288,0,9856,0,32,0,64,32,32,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140508928,4928,768,0,352,0,3584,0,32,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140508960,4896,704,32,320,0,3424,32,0,0,256,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140508928,4928,736,0,384,0,3552,0,32,0,96,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140508928,4928,736,32,320,0,3552,0,0,0,160,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140572160,4000,768,32,288,0,2656,0,0,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140572160,4032,800,0,320,0,2656,32,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140572160,4000,800,0,288,0,2624,0,0,0,160,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140572160,4000,704,0,384,0,2560,32,0,0,192,7,7,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140637472,3232,832,0,320,0,1472,0,32,0,416,3,3,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900252882656,4480,768,32,352,0,3072,32,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900252882656,4512,768,0,384,0,3072,0,0,0,128,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900252882624,4544,832,0,352,0,3104,32,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900252882656,4480,768,0,384,0,3008,0,0,0,192,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900252978144,3840,800,32,320,0,2432,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900252978144,3808,800,32,288,0,2368,0,32,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900252978144,3808,800,32,288,0,2432,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900252978144,3808,832,0,288,0,2400,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253040320,3808,832,0,320,0,2336,32,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253040320,3808,832,32,288,0,2432,0,32,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253040320,3808,832,32,288,0,2272,0,0,0,224,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253040320,3808,800,32,320,0,2368,32,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253103776,4800,704,0,352,0,3360,32,0,0,224,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253103776,4800,768,32,288,0,3104,0,0,0,448,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910614624,2112,800,0,320,0,768,32,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910614624,2112,800,0,320,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910614624,2112,800,0,320,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910676512,2688,768,0,288,0,1344,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910676480,2720,832,0,256,0,1408,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910676480,2688,832,0,256,0,1408,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910676512,2688,576,0,416,0,1376,0,0,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910741088,2112,800,0,352,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910741120,2080,768,32,320,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910741120,2080,704,0,384,0,736,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910741120,2080,736,32,320,0,736,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910805216,2816,768,0,320,0,1440,32,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910805216,2816,736,32,320,0,1472,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910805216,2816,736,32,320,0,1408,32,0,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910805216,2816,768,0,320,0,1504,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910868960,3008,800,0,320,0,1152,0,0,0,608,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910868928,3040,800,0,352,0,1152,0,0,0,96,2,2,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910868928,3040,832,0,320,0,1344,0,0,0,416,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910868928,3040,800,0,352,0,1664,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910934272,2080,736,32,320,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910934240,2112,800,0,320,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808054656,2112,800,0,320,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808054624,2112,832,0,288,0,736,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808054624,2112,832,0,288,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808054624,2112,736,32,352,0,704,32,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808117376,4192,800,32,320,0,2560,32,0,0,288,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808117376,4192,832,0,320,0,2816,0,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808117408,4160,768,32,320,0,2592,0,32,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808117408,4160,800,0,320,0,2496,0,0,0,384,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808181472,4160,800,0,352,0,2784,0,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808181504,4128,768,0,320,0,2592,0,0,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808181472,4160,736,0,384,0,2752,0,0,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808181472,4160,736,32,352,0,2592,0,0,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808245632,3936,800,0,320,0,2336,0,32,0,352,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808245632,3968,800,0,320,0,2208,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808245632,3936,768,0,352,0,2208,0,32,0,448,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808245632,3936,800,0,352,0,2208,0,0,0,448,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808310432,4512,768,0,352,0,2656,32,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808310432,4512,768,32,320,0,2784,32,0,0,416,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808310432,4512,768,32,352,0,2912,0,0,0,288,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808310432,4512,736,32,352,0,2752,0,0,0,448,8,8,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808375936,2080,736,0,384,0,704,32,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808375904,2112,704,0,448,0,704,32,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808375936,2080,800,32,320,0,704,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808375936,2112,672,0,448,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808439808,3456,800,0,320,0,2144,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808439776,3488,832,0,288,0,1952,32,0,0,256,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808439776,3488,832,0,320,0,2048,0,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253634336,3616,800,32,256,0,2304,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253634336,3616,768,32,320,0,2048,32,0,0,256,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253634368,3584,640,32,384,0,2048,0,0,0,320,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253698080,4320,832,0,288,0,2848,32,0,0,192,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253698080,4320,832,0,288,0,2976,0,32,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253698080,4320,832,0,288,0,2912,0,32,0,128,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253698080,4320,832,0,288,0,2944,0,32,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253762624,4128,800,0,320,0,2752,32,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253762624,4096,800,0,320,0,2368,0,0,0,480,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253762624,4096,800,0,352,0,2400,0,0,0,416,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253762624,4128,800,0,320,0,2528,0,0,0,320,7,7,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253827040,3520,800,0,288,0,1952,0,0,0,288,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253827040,3520,800,0,320,0,1760,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253827040,3520,800,0,288,0,1824,0,32,0,416,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253827040,3520,736,0,352,0,1984,0,32,0,256,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253890528,5280,800,0,320,0,3680,0,0,0,288,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253890528,5280,800,0,320,0,3936,0,32,0,32,11,11,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253890528,5280,736,0,352,0,3904,32,0,0,96,11,11,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253890560,5248,800,0,320,0,3584,0,0,0,384,10,10,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897253956096,3168,768,0,352,0,1792,0,32,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897253956064,3200,832,0,320,0,1536,0,0,0,320,3,3,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897253956064,3200,832,0,320,0,1824,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169458976,3488,800,0,352,0,2048,0,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169522208,4672,768,0,352,0,3232,0,32,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169522208,4672,800,0,320,0,3296,0,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169522208,4672,800,32,288,0,3168,0,0,0,256,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169522208,4672,768,0,352,0,3328,32,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169586592,4736,800,32,320,0,3360,0,0,0,32,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169586592,4736,800,32,320,0,3264,0,0,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169586592,4736,768,32,320,0,3328,0,0,0,128,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169586592,4736,704,32,352,0,3264,0,0,0,224,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169650752,4320,768,0,352,0,2976,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169650752,4288,768,0,320,0,2720,32,0,0,320,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169650720,4320,768,0,352,0,2784,0,0,0,288,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169650720,4320,800,0,320,0,2816,0,0,0,256,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169715136,4736,800,0,352,0,3360,0,0,0,96,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169715136,4768,800,32,320,0,3296,0,0,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169715136,4768,800,32,320,0,3392,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169715136,4736,800,32,320,0,3264,32,0,0,160,9,9,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169779968,3808,800,0,352,0,2400,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169779968,3808,800,32,320,0,2304,0,32,0,192,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169779968,3840,800,0,352,0,2432,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169779968,3808,800,0,352,0,2432,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169846304,2112,736,32,352,0,704,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169846272,2144,768,32,352,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169846272,2144,768,32,352,0,736,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895718893280,4032,768,0,352,0,2688,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895718893280,4032,768,32,320,0,2624,0,32,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895718893280,4032,800,0,320,0,2304,0,0,0,448,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895718958656,2784,800,32,288,0,1344,0,0,0,192,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895718958688,2784,768,32,320,0,1440,0,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895718958688,2752,736,0,352,0,1344,0,0,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895718958688,2784,768,32,288,0,1440,32,0,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719022720,2400,768,0,320,0,736,0,32,0,384,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719022720,2400,768,32,256,0,768,0,32,0,384,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719022720,2400,800,0,320,0,704,0,32,0,384,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719022720,2400,672,0,384,0,1120,0,0,0,32,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719086720,3712,832,0,288,0,2368,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719086720,3680,832,0,288,0,2016,32,0,0,384,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719086720,3680,832,0,288,0,1856,32,0,0,544,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719086720,3680,832,0,288,0,1984,0,32,0,416,5,5,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719149920,4576,832,0,320,0,2720,0,32,0,512,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719149952,4544,768,0,320,0,2720,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719149952,4512,800,0,320,0,3136,0,0,0,128,8,8,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719149920,4544,800,32,288,0,2720,0,0,0,576,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719216192,2784,800,0,320,0,1344,0,0,0,192,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719216192,2816,768,0,352,0,1472,0,0,0,64,2,2,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719216192,2784,768,32,320,0,1280,0,0,0,224,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719216192,2784,768,0,352,0,1408,0,0,0,128,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719281824,2816,864,0,320,0,1376,0,32,0,64,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896062948576,3232,768,32,320,0,1440,0,0,0,512,3,3,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063011808,3808,832,0,320,0,2336,32,0,0,160,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063011840,3776,800,0,320,0,2240,32,0,0,256,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063011808,3808,832,0,320,0,2464,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063011808,3808,832,0,320,0,2400,0,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063075744,3488,832,0,288,0,2016,0,0,0,224,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063075744,3488,832,0,320,0,2112,0,32,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063075744,3488,832,0,288,0,2080,0,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063075744,3488,832,0,288,0,2176,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063140192,4672,800,0,320,0,3328,0,32,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063140192,4672,800,0,320,0,2976,0,32,0,416,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063140192,4672,800,0,320,0,3008,0,0,0,352,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063140192,4672,800,0,320,0,2880,0,0,0,512,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063204160,4608,768,0,320,0,2976,0,0,0,384,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063204160,4608,704,0,352,0,3040,0,32,0,352,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063204160,4608,704,0,352,0,3328,0,32,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063204160,4608,768,0,352,0,3008,0,32,0,320,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063268896,4416,672,0,384,0,3072,0,32,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063268896,4416,800,0,288,0,3040,32,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063268896,4416,800,0,320,0,3072,0,32,0,32,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063268928,4384,768,0,320,0,3040,0,0,0,96,8,8,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063334176,5216,832,32,288,0,3840,0,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063334176,5216,832,32,256,0,3392,0,0,0,512,9,9,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063334176,5216,832,32,288,0,3424,0,0,0,480,10,10,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063334208,5184,800,32,288,0,3328,0,32,0,544,9,9,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140637472,3232,832,0,288,0,1888,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140637472,3232,832,0,288,0,1472,0,32,0,448,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140637472,3232,832,0,288,0,1440,0,32,0,480,3,3,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140702304,2080,768,0,352,0,704,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140702304,2080,768,0,352,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140702304,2080,768,0,352,0,704,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140702304,2080,768,0,352,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140764960,3200,800,0,320,0,1856,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140764992,3168,768,0,320,0,1760,32,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140764960,3200,800,0,352,0,1856,0,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140764960,3200,800,0,320,0,1824,0,0,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140827776,5760,800,0,288,0,4320,0,0,0,192,13,13,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140827776,5760,704,0,384,0,4384,0,0,0,160,13,13,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140827776,5792,800,0,288,0,4352,0,0,0,192,13,13,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140827776,5792,768,32,320,0,4416,32,0,0,64,13,13,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140893952,3488,736,32,352,0,2112,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140893952,3488,768,32,320,0,2080,0,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140893952,3488,768,32,320,0,2144,0,0,0,32,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140893952,3488,768,0,320,0,2112,0,32,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899140958336,3872,800,0,288,0,2368,0,0,0,224,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899140958336,3872,800,0,288,0,2560,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899140958304,3904,832,0,288,0,2464,32,0,0,128,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899140958304,3904,832,0,320,0,2496,0,0,0,96,6,6,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899141022752,5280,800,0,320,0,3680,0,32,0,288,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899141022752,5280,768,0,352,0,3616,0,0,0,384,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253103776,4800,800,0,288,0,3168,0,32,0,384,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253103776,4800,768,32,320,0,3488,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253168992,3360,736,0,384,0,1824,32,0,0,224,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253168992,3360,768,0,352,0,1984,0,0,0,96,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253168992,3360,768,32,320,0,1920,32,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253168992,3360,800,0,320,0,2016,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253232512,4064,800,32,288,0,2432,32,0,0,352,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253232512,4064,800,32,288,0,2336,0,0,0,480,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253232512,4096,800,32,288,0,2720,32,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253232512,4064,800,32,288,0,2560,0,0,0,256,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253296416,5088,768,0,320,0,3680,32,0,0,128,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253296416,5088,704,0,384,0,3776,0,0,0,64,11,11,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253296384,5088,800,0,352,0,3520,0,0,0,256,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253296384,5088,800,0,352,0,3712,0,0,0,96,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253362336,3136,768,0,352,0,1760,32,0,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253362336,3136,800,0,320,0,1696,0,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253362336,3136,800,0,320,0,1792,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253362336,3136,800,0,320,0,1760,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253426272,3904,736,32,320,0,2528,0,0,0,128,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253426272,3904,736,0,352,0,2368,0,0,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253426240,3936,768,0,352,0,2592,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253426240,3936,768,0,384,0,2336,0,0,0,288,6,6,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253490912,5024,768,0,352,0,3552,0,32,0,224,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253490880,5056,800,0,288,0,3488,0,0,0,320,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253490880,5056,800,0,352,0,3616,0,0,0,160,10,10,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253490880,5088,800,0,288,0,3776,0,0,0,64,11,11,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910934240,2112,800,0,320,0,768,0,32,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910934272,2080,736,32,320,0,704,0,32,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895910996512,4032,800,32,320,0,2432,32,0,0,288,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895910996512,4064,832,0,320,0,2400,0,0,0,352,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895910996512,4064,800,32,320,0,2400,0,32,0,320,6,6,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895910996512,4064,800,32,320,0,2688,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895911062528,3200,768,0,352,0,1824,0,32,0,64,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895911062496,3232,800,0,352,0,1856,0,32,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895911062496,3232,800,0,320,0,1824,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895911062528,3200,672,0,384,0,1760,0,0,0,224,4,4,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895911128704,2080,736,32,352,0,704,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895911128672,2112,800,0,352,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895911128672,2112,800,0,352,0,704,32,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895911128704,2080,768,0,352,0,704,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895911191424,4832,800,0,320,0,3520,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895911191392,4864,832,0,320,0,3008,0,0,0,576,8,8,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895911191424,4832,768,0,352,0,3168,0,0,0,384,9,9,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895911191424,4832,768,0,352,0,3136,32,0,0,416,9,9,1,0,0
+h20node3:30799:30799 [0] NCCL INFO AllReduce [Symmetric]: 4096 Bytes -> Kernel AllReduce_AGxLL_R nchannels 4 nthreads 512 nWorks 1
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808439776,3488,800,32,288,0,2048,0,0,0,192,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808505088,3936,768,32,288,0,2496,32,0,0,160,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808505088,3936,640,32,352,0,2656,0,32,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808505088,3936,768,32,256,0,2592,0,32,0,96,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808505088,3936,800,0,320,0,2592,0,0,0,32,7,7,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896808569632,4096,768,32,320,0,2400,32,0,0,416,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896808569632,4096,768,0,352,0,2336,0,0,0,480,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896808569632,4096,768,0,352,0,2784,0,0,0,64,6,6,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896808569632,4096,768,32,320,0,2432,0,32,0,384,6,6,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897253956096,3168,768,0,352,0,1792,0,0,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897254019840,4448,768,32,288,0,2976,0,32,0,192,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897254019808,4480,832,0,288,0,3008,0,32,0,160,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897254019840,4448,800,0,288,0,3136,0,0,0,64,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897254019840,4448,672,0,384,0,2912,0,0,0,320,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897254085600,4416,800,32,288,0,2976,0,0,0,192,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897254085600,4416,800,32,288,0,2976,32,0,0,160,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897254085600,4416,800,32,288,0,2880,0,0,0,288,8,8,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897254085632,4416,768,0,320,0,3104,0,0,0,64,9,9,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897254151264,3264,800,0,352,0,1920,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897254151264,3264,768,0,384,0,1824,0,0,0,160,5,5,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897254151264,3264,800,0,352,0,1728,0,32,0,224,4,4,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897254151264,3264,768,0,384,0,1856,0,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169846272,2112,736,32,384,0,704,0,0,0,128,1,1,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169908608,6016,672,32,352,0,4384,0,0,0,416,13,13,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169908608,6016,768,32,288,0,4192,0,0,0,64,12,12,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169908608,5984,800,0,320,0,4448,0,32,0,256,13,13,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169908640,5952,736,32,320,0,4160,0,0,0,544,12,12,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898169975296,4160,736,0,352,0,2752,0,0,0,192,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898169975296,4192,736,0,352,0,2624,0,32,0,288,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898169975296,4160,736,32,320,0,2720,0,32,0,224,7,7,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898169975296,4160,768,0,352,0,2848,0,0,0,64,7,7,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719281824,2784,864,0,256,0,1344,0,0,0,192,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719281824,2784,832,32,288,0,1408,0,0,0,96,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719281824,2784,832,32,256,0,1344,32,0,0,160,3,3,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895719346944,2144,800,0,320,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895719346912,2176,832,32,320,0,768,0,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895719346912,2144,832,32,288,0,736,0,0,0,96,1,1,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895719346912,2176,832,0,352,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896063400288,3200,800,0,320,0,1760,32,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896063400288,3200,768,32,320,0,1760,0,32,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896063400288,3200,768,0,352,0,1792,0,0,0,160,4,4,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896063400288,3232,704,0,384,0,1920,0,0,0,64,5,5,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899141022752,5280,768,32,320,0,3744,0,0,0,224,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899141022752,5280,768,0,352,0,3936,0,0,0,64,11,11,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899141089152,3136,800,0,320,0,1728,32,0,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899141089120,3168,832,0,352,0,1760,0,32,0,96,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899141089152,3136,768,32,320,0,1728,0,32,0,128,4,4,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899141089120,3200,800,32,320,0,1824,0,0,0,32,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900253557152,3424,768,0,352,0,2080,32,0,0,32,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900253557152,3424,768,0,384,0,1792,0,32,0,288,4,4,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900253557152,3424,768,32,320,0,1920,0,0,0,224,5,5,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900253557152,3424,736,32,352,0,2016,0,0,0,128,5,5,1,0,0
+AGXLL_PHASE_SUM,6,0,96,4096,1,1,1,1787658896809147968,247392,800,0,320,0,245696,0,0,0,448,847,847,1,0,0
+AGXLL_PHASE_SUM,6,0,0,4096,1,1,1,1787658896809147968,247392,800,0,352,0,246048,0,0,0,64,846,846,1,0,0
+AGXLL_PHASE_SUM,2,0,0,4096,1,1,1,1787658895720039936,131488,704,0,416,0,129792,32,0,0,384,449,449,1,0,0
+AGXLL_PHASE_SUM,2,0,32,4096,1,1,1,1787658895720039936,131488,704,0,416,0,130144,32,0,0,32,450,450,1,0,0
+AGXLL_PHASE_SUM,2,0,64,4096,1,1,1,1787658895720039936,131488,832,0,320,0,129792,32,0,0,352,449,449,1,0,0
+AGXLL_PHASE_SUM,0,0,96,4096,1,1,1,1787658895911864448,152864,768,32,320,0,151456,0,32,0,128,527,527,1,0,0
+AGXLL_PHASE_SUM,0,0,0,4096,1,1,1,1787658895911864448,152864,768,0,352,0,151488,32,0,0,96,528,528,1,0,0
+AGXLL_PHASE_SUM,0,0,32,4096,1,1,1,1787658895911864448,152896,736,0,384,0,151456,32,0,0,128,527,527,1,0,0
+AGXLL_PHASE_SUM,0,0,64,4096,1,1,1,1787658895911864448,152896,800,0,320,0,151552,0,0,0,64,527,527,1,0,0
+AGXLL_PHASE_SUM,6,0,32,4096,1,1,1,1787658896809147968,247392,800,0,320,0,245696,0,32,0,416,847,847,1,0,0
+AGXLL_PHASE_SUM,6,0,64,4096,1,1,1,1787658896809147968,247392,800,0,320,0,245728,0,0,0,384,846,846,1,0,0
+AGXLL_PHASE_SUM,7,0,96,4096,1,1,1,1787658897254837408,138624,640,0,448,0,137248,32,0,0,96,479,479,1,0,0
+AGXLL_PHASE_SUM,7,0,0,4096,1,1,1,1787658897254837376,138656,832,0,320,0,137280,0,0,0,64,478,478,1,0,0
+AGXLL_PHASE_SUM,7,0,32,4096,1,1,1,1787658897254837376,138656,832,0,288,0,137248,0,0,0,128,478,478,1,0,0
+AGXLL_PHASE_SUM,7,0,64,4096,1,1,1,1787658897254837376,138656,704,0,416,0,137344,0,0,0,32,479,479,1,0,0
+AGXLL_PHASE_SUM,4,0,96,4096,1,1,1,1787658896064092672,133216,640,32,416,0,131584,0,0,0,384,458,458,1,0,0
+AGXLL_PHASE_SUM,4,0,0,4096,1,1,1,1787658896064092640,133248,832,0,320,0,131424,32,0,0,480,457,457,1,0,0
+AGXLL_PHASE_SUM,4,0,32,4096,1,1,1,1787658896064092672,133216,672,0,416,0,131904,0,32,0,32,458,458,1,0,0
+AGXLL_PHASE_SUM,4,0,64,4096,1,1,1,1787658896064092672,133216,640,32,416,0,131488,0,32,0,448,458,458,1,0,0
+AGXLL_PHASE_SUM,2,0,96,4096,1,1,1,1787658895720039936,131488,736,32,352,0,130048,0,0,0,160,450,450,1,0,0
+AGXLL_PHASE_SUM,3,0,0,4096,1,1,1,1787658899141909696,4800,800,0,352,0,3392,32,0,0,64,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,32,4096,1,1,1,1787658899141909696,4800,800,0,320,0,3360,0,0,0,160,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,64,4096,1,1,1,1787658899141909696,4800,800,32,352,0,3392,32,0,0,32,10,10,1,0,0
+AGXLL_PHASE_SUM,3,0,96,4096,1,1,1,1787658899141909696,4800,800,32,288,0,3392,0,0,0,128,10,10,1,0,0
+AGXLL_PHASE_SUM,1,0,64,4096,1,1,1,1787658898170625440,175232,768,0,352,0,173888,0,0,0,64,603,603,1,0,0
+AGXLL_PHASE_SUM,1,0,96,4096,1,1,1,1787658898170625440,175232,736,32,352,0,173792,0,0,0,160,602,602,1,0,0
+AGXLL_PHASE_SUM,1,0,0,4096,1,1,1,1787658898170625440,175232,768,32,320,0,173824,0,32,0,96,603,603,1,0,0
+AGXLL_PHASE_SUM,1,0,32,4096,1,1,1,1787658898170625440,175200,768,32,320,0,173760,0,32,0,160,602,602,1,0,0
+AGXLL_PHASE_SUM,5,0,0,4096,1,1,1,1787658900254379744,2080,736,32,352,0,736,32,0,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,32,4096,1,1,1,1787658900254379744,2112,736,0,384,0,736,0,32,0,64,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,64,4096,1,1,1,1787658900254379744,2112,768,32,320,0,768,0,0,0,32,1,1,1,0,0
+AGXLL_PHASE_SUM,5,0,96,4096,1,1,1,1787658900254379744,2080,736,32,352,0,736,0,0,0,96,1,1,1,0,0
+    66.86    0.06    0.11       0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 0.106637 
+#
+# Collective test concluded: all_reduce_perf
+#
+

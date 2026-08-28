@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="920" height="520" fill="#f8fafc"/>
+  <text x="460" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">共享内存 Bank 冲突（32 banks × 4B，bank = (地址/4) % 32）</text>
+
+  <!-- bank strip -->
+  <text x="40" y="78" font-size="14" font-weight="bold" fill="#1e3a8a">bank 编号：</text>
+  <g font-size="11" fill="#1e293b">
+    <rect x="40" y="90" width="26" height="40" rx="2" fill="#dbeafe" stroke="#2563eb"/><text x="53" y="115" text-anchor="middle">0</text>
+    <rect x="66" y="90" width="26" height="40" rx="2" fill="#dbeafe" stroke="#2563eb"/><text x="79" y="115" text-anchor="middle">1</text>
+    <rect x="92" y="90" width="26" height="40" rx="2" fill="#dbeafe" stroke="#2563eb"/><text x="105" y="115" text-anchor="middle">2</text>
+    <text x="128" y="115" text-anchor="middle">…</text>
+    <rect x="146" y="90" width="26" height="40" rx="2" fill="#dbeafe" stroke="#2563eb"/><text x="159" y="115" text-anchor="middle">30</text>
+    <rect x="172" y="90" width="26" height="40" rx="2" fill="#dbeafe" stroke="#2563eb"/><text x="185" y="115" text-anchor="middle">31</text>
+    <rect x="198" y="90" width="26" height="40" rx="2" fill="#fee2e2" stroke="#dc2626"/><text x="211" y="115" text-anchor="middle">0</text>
+    <rect x="224" y="90" width="26" height="40" rx="2" fill="#fee2e2" stroke="#dc2626"/><text x="237" y="115" text-anchor="middle">1</text>
+    <text x="260" y="115" text-anchor="middle">…（每 32 字循环）</text>
+  </g>
+
+  <!-- patterns table -->
+  <rect x="40" y="160" width="400" height="160" rx="10" fill="#fffbeb" stroke="#d97706"/>
+  <text x="65" y="188" font-size="13" font-weight="bold" fill="#92400e">访问模式 → 冲突度（thread t 访问 base + t·stride）</text>
+  <text x="65" y="212" font-size="12" fill="#78350f">· stride=1（连续）→ 无冲突，32 线程覆盖 32 bank</text>
+  <text x="65" y="234" font-size="12" fill="#78350f">· stride=2 → 2 路冲突（偶数 bank 踩两轮）</text>
+  <text x="65" y="256" font-size="12" fill="#78350f">· stride=32（按列访问 32×32 tile）→ 32 路冲突，最糟</text>
+  <text x="65" y="278" font-size="12" fill="#78350f">· 奇数 stride → 无冲突（与 32 互质）</text>
+  <text x="65" y="300" font-size="12" fill="#78350f">· 全线程读同一地址 → 广播，不算冲突</text>
+
+  <!-- padding -->
+  <rect x="470" y="160" width="410" height="160" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="495" y="188" font-size="13" font-weight="bold" fill="#14532d">经典修复：padding 一列</text>
+  <text x="495" y="212" font-size="12" fill="#166534">tile[TILE_DIM][TILE_DIM + 1]（COLS=33）</text>
+  <text x="495" y="234" font-size="12" fill="#166534">按列访问 tile[t][j]：bank(t) = (t·33 + j)%32 = (t+j)%32</text>
+  <text x="495" y="256" font-size="12" fill="#166534">t=0..31 → 轮流命中 32 个不同 bank → 无冲突</text>
+  <text x="495" y="278" font-size="12" fill="#166534">代价：每行多 4B，换来整列访问并行</text>
+  <text x="495" y="300" font-size="12" fill="#166534">64 位数据可配 cudaSharedMemBankSizeEightByte</text>
+
+  <!-- examples -->
+  <text x="40" y="360" font-size="14" font-weight="bold" fill="#1e3a8a">例子（32×32 tile，行优先）</text>
+  <text x="40" y="388" font-size="12" fill="#334155">按行访问 tile[ty][tx]：bank = tx → warp 沿 x 连续 → 无冲突</text>
+  <text x="40" y="412" font-size="12" fill="#334155">按列访问 tile[tx][ty]：bank = ty（固定）→ 32 路冲突 → 转置类 kernel 的经典坑</text>
+  <text x="40" y="436" font-size="12" fill="#334155">原子操作同样受 bank 限制：热点计数器会串行化</text>
+  <text x="40" y="460" font-size="12" fill="#334155">排查：Nsight Compute 的 bank conflict 计数器；自查公式 (地址/4)%32 数重复</text>
+</svg>

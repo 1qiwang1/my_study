@@ -1,0 +1,60 @@
+[metadata]
+name = "AI-native Knowledge System Starter"
+version = "2.0.0"
+package_prefix = "AI-native-Knowledge-System-Starter"
+
+[allowlist]
+# Explicit file allowlist from root
+root_files = [
+    "AGENTS.md",
+    "README.md",
+    "SOURCE_OF_TRUTH.md",
+    "Start Here.md",
+    "Sidecar/README.md",
+]
+
+# Explicit directory allowlist
+system_dirs = [
+    "Core/System",
+    "Core/Indexes",
+    "Sidecar/tools",
+]
+
+# Empty canonical skeleton directories to generate
+empty_skeletons = [
+    "Core/Concepts/AI",
+    "Core/Concepts/Obsidian",
+    "Core/Entities",
+    "Core/Frameworks",
+    "Core/Methods/工作流",
+    "Core/Methods/效率工具",
+    "Core/Shared-Sources",
+    "Core/Indexes/MOCs",
+    "Topics/demo/raw/inbox/ideas",
+    "Topics/demo/raw/inbox/scratch",
+    "Topics/demo/raw/assets/images",
+    "Topics/demo/raw/assets/pdf",
+    "Topics/demo/questions/backlog",
+    "Topics/demo/questions/ready-to-produce",
+    "Topics/demo/questions/parked",
+    "Topics/demo/research/reviews",
+    "Topics/demo/outputs/qa",
+    "Topics/demo/outputs/health",
+    "Topics/demo/outputs/reports",
+    "Topics/demo/outputs/visualizations",
+    "Sidecar/embeddings",
+    "Sidecar/logs",
+    "Sidecar/manifests",
+    "Sidecar/search",
+]
+
+[privacy]
+# Regular expressions that must NOT match any exported file content
+forbidden_patterns = [
+    '(?i)/(?:Users)/[a-zA-Z0-9_.-]+',
+    '(?i)[a-z]:\\\\(?:Users)\\\\[a-zA-Z0-9_.-]+',
+    'sk-[a-zA-Z0-9_-]{20,}',
+    'ghp_[a-zA-Z0-9]{20,}',
+    'bearer\\s+[a-zA-Z0-9_.-]{20,}',
+    'BEGIN\\s+(RSA|OPENSSH|EC|PRIVATE)\\s+KEY',
+]

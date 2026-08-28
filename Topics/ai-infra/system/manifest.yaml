@@ -1,0 +1,14 @@
+topic: ai-infra
+title: "AI 基础设施"
+description: "AI Infra 工程实践、技术调研、实验证据与知识沉淀：算力、训练、推理、MLOps、存储网络、成本与底层机制。"
+owner: "user"
+status: active
+created: 2026-08-29
+sub_areas:
+  - compute
+  - training
+  - inference
+  - mlops
+  - storage-network
+  - cost
+  - foundation

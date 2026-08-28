@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="960" height="620" fill="#f8fafc"/>
+  <text x="480" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">AGxLL_R 单 epoch 数据流与同步（8 rank 示意，取 rank A 视角）</text>
+
+  <!-- rank A -->
+  <rect x="30" y="70" width="290" height="230" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="55" y="96" font-size="15" font-weight="bold" fill="#1e3a8a">Rank A（发送+归约）</text>
+  <rect x="55" y="112" width="120" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="115" y="131" text-anchor="middle" font-size="12" fill="#1e40af">input buffer</text>
+  <text x="115" y="147" text-anchor="middle" font-size="11" fill="#1e40af">（我的 GMEM）</text>
+  <rect x="185" y="112" width="110" height="44" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="240" y="131" text-anchor="middle" font-size="12" fill="#854d0e">① loadPack</text>
+  <text x="240" y="147" text-anchor="middle" font-size="11" fill="#854d0e">读 8B 到寄存器</text>
+  <rect x="55" y="176" width="240" height="44" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="175" y="195" text-anchor="middle" font-size="12" fill="#991b1b">② bcast：写 {8B数据, epoch} × nRanks</text>
+  <text x="175" y="211" text-anchor="middle" font-size="11" fill="#991b1b">st.relaxed.sys.v4.u32（16B 行，环序写所有 peer）</text>
+  <rect x="55" y="240" width="240" height="44" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="175" y="259" text-anchor="middle" font-size="12" fill="#14532d">⑤ endEpoch：CTA 内 __syncthreads</text>
+  <text x="175" y="275" text-anchor="middle" font-size="11" fill="#14532d">epoch+1，翻到另一个半区（仅本 CTA，不跨 rank）</text>
+
+  <!-- NVLink -->
+  <line x1="320" y1="198" x2="430" y2="198" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="375" y="188" text-anchor="middle" font-size="12" fill="#475569">NVLink</text>
+  <text x="375" y="176" text-anchor="middle" font-size="11" fill="#64748b">落到对端 L2</text>
+
+  <!-- rank B slot buffer -->
+  <rect x="435" y="70" width="290" height="230" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="460" y="96" font-size="15" font-weight="bold" fill="#4c1d95">Rank B 的 LL slot buffer（对称资源缓冲）</text>
+  <rect x="460" y="112" width="240" height="74" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="580" y="132" text-anchor="middle" font-size="12" fill="#4c1d95">16B 槽：x=data0 | y=epoch | z=data1 | w=epoch</text>
+  <rect x="472" y="146" width="110" height="28" rx="4" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="527" y="164" text-anchor="middle" font-size="11" fill="#4c1d95">half0（epoch 偶数）</text>
+  <rect x="588" y="146" width="110" height="28" rx="4" fill="#c4b5fd" stroke="#7c3aed"/>
+  <text x="643" y="164" text-anchor="middle" font-size="11" fill="#4c1d95">half1（epoch 奇数）</text>
+  <text x="580" y="198" text-anchor="middle" font-size="11" fill="#6d28d9">8 rank × 512 槽 = nSlots；物理在 B 的 HBM 页，常驻 B 的 L2</text>
+  <rect x="460" y="216" width="240" height="70" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="580" y="236" text-anchor="middle" font-size="12" fill="#3730a3">③ recvReduce：轮询自己 L2 里的槽</text>
+  <text x="580" y="254" text-anchor="middle" font-size="11" fill="#3730a3">直到 y==epoch &amp;&amp; w==epoch（同一值，双标签防撕裂）</text>
+  <text x="580" y="272" text-anchor="middle" font-size="11" fill="#3730a3">取 8B 数据 × nRanks → 累加归约（标签不进加法）</text>
+
+  <!-- rank B output -->
+  <rect x="740" y="112" width="190" height="44" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="835" y="131" text-anchor="middle" font-size="12" fill="#991b1b">④ storePack</text>
+  <text x="835" y="147" text-anchor="middle" font-size="11" fill="#991b1b">写回本地 output</text>
+  <line x1="725" y1="134" x2="740" y2="134" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- epoch timeline -->
+  <rect x="30" y="330" width="900" height="120" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="55" y="356" font-size="14" font-weight="bold" fill="#0f172a">双缓冲与 1-epoch 余量（由依赖链保证，非假设）</text>
+  <rect x="70" y="370" width="130" height="40" rx="6" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="135" y="386" text-anchor="middle" font-size="12" fill="#4c1d95">epoch E → half0</text>
+  <text x="135" y="402" text-anchor="middle" font-size="11" fill="#4c1d95">（A 写）</text>
+  <rect x="220" y="370" width="130" height="40" rx="6" fill="#c4b5fd" stroke="#7c3aed"/>
+  <text x="285" y="386" text-anchor="middle" font-size="12" fill="#4c1d95">E+1 → half1</text>
+  <text x="285" y="402" text-anchor="middle" font-size="11" fill="#4c1d95">（A 写）</text>
+  <rect x="370" y="370" width="150" height="40" rx="6" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="445" y="386" text-anchor="middle" font-size="12" fill="#4c1d95">E+2 → half0</text>
+  <text x="445" y="402" text-anchor="middle" font-size="11" fill="#4c1d95">（前提：所有 peer 已消费 E）</text>
+  <text x="560" y="390" font-size="12" fill="#334155">A 写 E 前必已完成 recvReduce(E-1)，它等所有 peer 的</text>
+  <text x="560" y="406" font-size="12" fill="#334155">bcast(E-1)；peer 发 E-1 前必已消费 E-2 → 写 half 时无人再读它</text>
+
+  <!-- bottom notes -->
+  <rect x="30" y="470" width="900" height="120" rx="12" fill="#fffbeb" stroke="#d97706"/>
+  <text x="55" y="496" font-size="14" font-weight="bold" fill="#92400e">要点</text>
+  <text x="55" y="518" font-size="12" fill="#78350f">· 跨 rank 无 barrier：bcast 不等确认，recvReduce 轮询标签，同步藏在数据里</text>
+  <text x="55" y="538" font-size="12" fill="#78350f">· bcast 写对端 GMEM 地址，落对端 L2（写回缓存）；轮询全程 L2 命中</text>
+  <text x="55" y="558" font-size="12" fill="#78350f">· 唯一显式同步是 endEpoch 的 CTA 内 __syncthreads：对齐 epoch、保护回绕清零、flag 记账</text>
+  <text x="55" y="578" font-size="12" fill="#78350f">· 快 rank 最多领先 1 epoch：写 E+2 前自己的 E 数据必须已被所有 peer 消费（因果链）</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+</marker>
+</defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#1a2b4a">NCCL(内核驱动) vs NCCLX(主机驱动 + 零拷贝)</text><text x="230" y="90" text-anchor="middle" font-size="18" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#a33">传统 NCCL:复制式</text><rect x="90" y="120" width="280" height="130" rx="8" fill="#fbe8ef" stroke="#4a6fa5" stroke-width="1.5"/><text x="230.0" y="190.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">GPU kernel 搬运
+(SM 占用 + D2D 复制)
+→ FIFO 缓冲 → 网络</text><rect x="90" y="280" width="280" height="110" rx="8" fill="#fff0f0" stroke="#c66" stroke-width="1.5"/><text x="230.0" y="340.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">问题:占 SM/HBM、
+初始化 O(N²)、内存浪费</text><text x="670" y="90" text-anchor="middle" font-size="18" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold" fill="#2a7a3a">NCCLX:零拷贝</text><rect x="530" y="120" width="280" height="130" rx="8" fill="#e3f2e3" stroke="#4a6fa5" stroke-width="1.5"/><text x="670.0" y="190.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">CPU 后台线程调度
+(CTran)+ stall kernel
+→ 直接用户缓冲区 RDMA</text><rect x="530" y="280" width="280" height="110" rx="8" fill="#f0fff0" stroke="#2a7a3a" stroke-width="1.5"/><text x="670.0" y="340.6" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#1a2b4a">收益:SM-free、初始化快 11×、
+内存 8.09→4.2GB、延迟更低</text><text x="450" y="480" text-anchor="middle" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal" fill="#666">训练 -12% 步延迟;推理解码 -15%~80%(AllToAllvDynamic)</text></svg>

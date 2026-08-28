@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="920" height="430" fill="#f8fafc"/>
+  <text x="460" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">LL 模式通信缓冲:DeepEP vs NCCL EP(内存约 14× 缩减)</text>
+
+  <!-- DeepEP -->
+  <text x="40" y="80" font-size="15" font-weight="bold" fill="#9f1239">DeepEP:每专家预留 B 个槽位,O(E·B·P),双缓冲 ×2</text>
+  <g font-size="11" fill="#1e293b">
+    <rect x="40" y="92" width="52" height="96" rx="4" fill="#fecdd3" stroke="#be123c"/>
+    <text x="66" y="150" text-anchor="middle">专家0</text>
+    <text x="66" y="163" text-anchor="middle">B槽</text>
+    <rect x="100" y="92" width="52" height="96" rx="4" fill="#fecdd3" stroke="#be123c"/>
+    <text x="126" y="150" text-anchor="middle">专家1</text>
+    <text x="126" y="163" text-anchor="middle">B槽</text>
+    <text x="176" y="140" text-anchor="middle">…</text>
+    <rect x="196" y="92" width="52" height="96" rx="4" fill="#fecdd3" stroke="#be123c"/>
+    <text x="222" y="150" text-anchor="middle">专家E-1</text>
+    <text x="222" y="163" text-anchor="middle">B槽</text>
+  </g>
+  <rect x="40" y="196" width="220" height="44" rx="6" fill="#fff1f2" stroke="#be123c" stroke-dasharray="4 3"/>
+  <text x="150" y="214" text-anchor="middle" font-size="12" fill="#9f1239">大量槽位永远空着(热点不均)</text>
+  <text x="150" y="232" text-anchor="middle" font-size="12" fill="#9f1239">dispatch 与 combine 各一份,再×2 双缓冲</text>
+
+  <!-- NCCL EP -->
+  <text x="500" y="80" font-size="15" font-weight="bold" fill="#166534">NCCL EP:按目标 rank 一次发送 + 路由缓存寻址</text>
+  <text x="500" y="106" font-size="12" fill="#166534">dispatch:O(N·B·P),子区域索引 idx(r)=r,与调用侧无关</text>
+  <g font-size="11" fill="#1e293b">
+    <rect x="500" y="116" width="52" height="96" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="526" y="158" text-anchor="middle">rank0</text>
+    <text x="526" y="171" text-anchor="middle">B槽</text>
+    <rect x="560" y="116" width="52" height="96" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="586" y="158" text-anchor="middle">rank1</text>
+    <text x="586" y="171" text-anchor="middle">B槽</text>
+    <text x="636" y="164" text-anchor="middle">…</text>
+    <rect x="656" y="116" width="52" height="96" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="682" y="158" text-anchor="middle">rankN-1</text>
+    <text x="682" y="171" text-anchor="middle">B槽</text>
+  </g>
+  <text x="500" y="238" font-size="12" fill="#166534">combine:O(B·K·P),dispatch 时缓存 "token t 的第 k 路由→专家",</text>
+  <text x="500" y="256" font-size="12" fill="#166534">combine 用 idx(t,k)=t·K+k 寻址,零浪费槽位</text>
+  <rect x="500" y="270" width="360" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-dasharray="4 3"/>
+  <text x="680" y="288" text-anchor="middle" font-size="12" fill="#166534">压缩比 = 2E/(N+K):N=64、E=512、K=8 → ≈14×</text>
+  <text x="680" y="306" text-anchor="middle" font-size="12" fill="#166534">消息头携带路由信息,不再靠布局寻址</text>
+
+  <text x="40" y="330" font-size="13" fill="#334155">示意:每 rank 最多 B 个 token,按目标 rank 分桶后每桶至多 B 个 → dispatch 缓冲只需 N×B×P;</text>
+  <text x="40" y="350" font-size="13" fill="#334155">combine 每个 token 只有 K 份专家结果,按 (token, top-k 序号) 精确落槽 → B×K×P。</text>
+</svg>

@@ -1,0 +1,6 @@
+NCCL_NVLS_ENABLE=0 NCCL_SYM_KERNEL=AllReduce_AGxLL_R NCCL_SYM_CTAS=1 \
+mpirun --allow-run-as-root --bind-to none --map-by slot -np 8 \
+  --output-filename <report>/per_rank/<size>/out \
+  /workspace/nccl-tests/build_mpi/all_reduce_perf \
+  -b <bytes> -e <bytes> -g 1 -d float -o sum \
+  -w 5 -n 10 -m 1 -N 1 -a 3 -c 1 -D 0 -V 1 -R 2
