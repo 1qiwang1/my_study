@@ -5,9 +5,9 @@ aliases: [DeepEP num_sms tuning, DeepEP performance model]
 status: active
 last_reviewed: 2026-08-24
 sources:
-  - Clippings/DeepEP 性能测试.md
-  - Clippings/DeepEP 典型场景性能分析.md
-  - Clippings/DeepEP 通信参数与性能模型.md
+  - raw/clippings/DeepEP 性能测试.md
+  - raw/clippings/DeepEP 典型场景性能分析.md
+  - raw/clippings/DeepEP 通信参数与性能模型.md
 ---
 
 # DeepEP 性能参数与拐点

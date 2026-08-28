@@ -25,6 +25,7 @@ created: 2026-08-23
 description: "Abstract page for arXiv paper 2603.13606: NCCL EP: Towards a Unified Expert Parallel Communication API for NCCL"
 tags:
   - "clippings"
+ingested: true
 ---
 ## Computer Science > Distributed, Parallel, and Cluster Computing
 

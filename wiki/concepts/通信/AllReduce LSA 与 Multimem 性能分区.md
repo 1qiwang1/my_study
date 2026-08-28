@@ -5,7 +5,7 @@ aliases: [AllReduce D0-D4 性能, LSA Multimem benchmark]
 status: active
 last_reviewed: 2026-08-24
 sources:
-  - Clippings/AllReduce-LSAMultimem 性能测试及分析报告.md
+  - raw/clippings/AllReduce-LSAMultimem 性能测试及分析报告.md
 ---
 
 # AllReduce LSA 与 Multimem 性能分区

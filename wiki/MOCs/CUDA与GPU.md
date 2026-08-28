@@ -21,8 +21,8 @@
 - [[raw/ai-infra/CUDA编程与GPU架构/GPGPU 编程模型与架构原理]]
 - [[raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化]](PCIe 拓扑实测)
 - [[raw/clippings/本机 Codex 工作内容摘录-2026-08-21]](H20、P2P 与计时工作)
-- [[Clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]](分块矩阵乘与 bank 冲突)
-- [[Clippings/GPU 算子优化之 Bank Conflict详解]]、[[Clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
+- [[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]](分块矩阵乘与 bank 冲突)
+- [[raw/clippings/GPU 算子优化之 Bank Conflict详解]]、[[raw/clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
 
 ## 待深挖
 

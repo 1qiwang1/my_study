@@ -3,8 +3,8 @@ title: Vector Addition
 source: https://zcno7tebsuja.feishu.cn/wiki/Ji5owp6xWi9MxmkjGqHcrKDHnqb
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Vector Addition
 
 ## Vector Addition

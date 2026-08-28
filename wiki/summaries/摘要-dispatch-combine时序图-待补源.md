@@ -1,7 +1,7 @@
 ---
 title: 摘要 — dispatch-combine 时序图（待补源）
 tags: [AI-Infra, 通信, DeepEP, 摘要, 知识缺口]
-source: Clippings/dispatch-combine时序图.md
+source: raw/clippings/dispatch-combine时序图.md
 ingested: 2026-08-24
 ---
 

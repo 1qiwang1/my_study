@@ -8,6 +8,7 @@ created: 2026-08-20
 description: "摘要： 本文以 vLLM Custom AllReduce 的代码实现为切入点，系统梳理 1-Stage / 2-Stage AllReduce 的设计原理与必要性、PCIe 拓扑对通信性能的影响机制，以及对应的通信代码实现细节。 Custom AllReduce 代码量不…"
 tags:
   - "clippings"
+ingested: true
 ---
 106 人赞同了该文章
 

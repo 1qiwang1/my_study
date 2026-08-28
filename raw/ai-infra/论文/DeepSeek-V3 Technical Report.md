@@ -3,8 +3,8 @@ title: DeepSeek-V3 Technical Report
 source: https://zcno7tebsuja.feishu.cn/wiki/BZtwwHKIaiqNxXkGqNEcwwSunvc
 tags:
   - AI-Infra
+ingested: true
 ---
-
 <figure view-type="Card"><source name="2412.19437v2.pdf" href="https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=OTM0MTU2NzRlOWVjMzljOWE0ZDUxMTMxNDM1ZDE4MWFfM2EwMGQxM2VhYmYxMDgyYTQxNmRjNmRjNGZkN2Q5ZWZfSUQ6NzYzNjAwODg0MjAyNzE0MjA4NF8xNzg3MjQxODQ5OjE3ODcyNDU0NDlfVjM" mime="application/pdf" size="1887366" token="M7jxby3vIobUNyx6GW7cjCCLnve"/></figure>
 
 # DeepSeek-V3 技术报告详细解读

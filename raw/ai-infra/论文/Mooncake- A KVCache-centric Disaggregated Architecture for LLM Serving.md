@@ -3,8 +3,8 @@ title: Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving
 source: https://zcno7tebsuja.feishu.cn/wiki/SlgLwIqdJiry1EkMD3mcGW8Lncf
 tags:
   - AI-Infra
+ingested: true
 ---
-
 <figure view-type="Card"><source name="2407.00079v4.pdf" href="https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ZDU2YmZjNzJhNDU2ZTAzMGZjNTExZjNhNGNjY2VjM2FfYjZjMmQ1NTE1YjhlOWJiNWQwOTUxYTM4NzI1MjEzMzZfSUQ6NzYzODQ2NzQwMzYxNDI0NDAzOV8xNzg3MjQxODUxOjE3ODcyNDU0NTFfVjM" mime="application/pdf" size="681606" token="SqO7bvmnQoM8cKxTp1zcnZVQnHf"/></figure>
 
 # Mooncake: 面向LLM服务的KVCache中心化解耦架构 论文全面解读

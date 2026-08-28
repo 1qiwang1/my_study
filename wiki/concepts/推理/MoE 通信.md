@@ -6,8 +6,8 @@ status: active
 last_reviewed: 2026-08-24
 sources:
   - raw/ai-infra/推理框架/DeepEP 推理框架.md
-  - Clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md
-  - Clippings/DeepEP 背景调研.md
+  - raw/clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md
+  - raw/clippings/DeepEP 背景调研.md
 ---
 
 # MoE 通信(All-to-All vs AG/RS)

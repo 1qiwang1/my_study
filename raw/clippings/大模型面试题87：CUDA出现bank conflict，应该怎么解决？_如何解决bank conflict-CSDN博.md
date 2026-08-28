@@ -8,6 +8,7 @@ created: 2026-08-23
 description: "文章浏览阅读1.2k次，点赞23次，收藏7次。要理解bank conflict，先搞懂CUDA里的共享内存（Shared Memory）——这是GPU线程块（block）内所有线程共享的高速内存，速度比全局内存快几十倍，是CUDA优化的核心，但它的“存储结构”是导致冲突的关键。Bank Conflict本质：多个线程同时访问共享内存的同一个Bank，导致并行访问变成串行。核心解决思路：让线程访问的地址分散到不同Bank，优先用「调整访问模式」和「Padding」（最简单有效）。验证方法：用Nsight Compute查看冲突率，降到0%即解决。_如何解决bank conflict"
 tags:
   - "clippings"
+ingested: true
 ---
 ## CUDA Bank Conflict（存储体冲突）：小白也能懂的解决方法
 

@@ -1,7 +1,7 @@
 ---
 title: 摘要 — NCCL EP: Towards a Unified Expert Parallel Communication API for NCCL
 tags: [AI-Infra, 通信, 论文, 摘要]
-source: Clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
+source: raw/clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
 ingested: 2026-08-23
 ---
 

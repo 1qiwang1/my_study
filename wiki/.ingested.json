@@ -263,7 +263,7 @@
       "wiki/concepts/推理/KV Cache.md"
     ]
   },
-  "Clippings/FlashAttention：少搬数据，比少算更重要.md": {
+  "raw/clippings/FlashAttention：少搬数据，比少算更重要.md": {
     "last_ingested": "2026-08-23",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-FlashAttention.md",
@@ -271,7 +271,7 @@
       "wiki/concepts/推理/FlashAttention.md"
     ]
   },
-  "Clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md": {
+  "raw/clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md": {
     "last_ingested": "2026-08-23",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-MoE推理瓶颈.md",
@@ -279,7 +279,7 @@
       "wiki/concepts/推理/MoE 通信.md"
     ]
   },
-  "Clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md": {
+  "raw/clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md": {
     "last_ingested": "2026-08-23",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-NCCL-EP.md",
@@ -301,7 +301,7 @@
     ],
     "note": "来源为 2026-08-23 Codex 对话;基于本机 NCCL 2.30.7-1 源码核对;raw 未修改"
   },
-  "Clippings/GPU 算子优化之 Bank Conflict详解.md": {
+  "raw/clippings/GPU 算子优化之 Bank Conflict详解.md": {
     "last_ingested": "2026-08-24",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
@@ -310,7 +310,7 @@
     ],
     "note": "知乎详解,内容正确,提供场景与解决方案清单"
   },
-  "Clippings/【CUDA编程概念】一、什么是bank conflict？.md": {
+  "raw/clippings/【CUDA编程概念】一、什么是bank conflict？.md": {
     "last_ingested": "2026-08-24",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
@@ -319,7 +319,7 @@
     ],
     "note": "引官方文档,澄清 BankSize 配置语义与广播/多播细节"
   },
-  "Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md": {
+  "raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md": {
     "last_ingested": "2026-08-24",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-Bank-Conflict-剪藏合集.md",
@@ -355,50 +355,78 @@
     ],
     "note": "2026-08-24 Codex 对话与 172.31.128.219 实测;含源码快照、编译证据、measured 记录与分析;raw 未修改"
   },
-  "Clippings/AllReduce-LSAMultimem 性能测试及分析报告.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/AllReduce-LSAMultimem 性能测试及分析报告.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-AllReduce-LSA-Multimem性能测试.md",
-    "concepts": ["wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区.md"]
+    "concepts": [
+      "wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区.md"
+    ]
   },
-  "Clippings/DeepEP 背景调研.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP 背景调研.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
-    "concepts": ["wiki/concepts/论文/DeepEP 通信内核.md", "wiki/concepts/推理/MoE 通信.md"]
+    "concepts": [
+      "wiki/concepts/论文/DeepEP 通信内核.md",
+      "wiki/concepts/推理/MoE 通信.md"
+    ]
   },
-  "Clippings/DeepEP 代码架构.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP 代码架构.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
-    "concepts": ["wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"
+    ]
   },
-  "Clippings/DeepEP RDMANVLinkGIN 通信流程.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP RDMANVLinkGIN 通信流程.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
-    "concepts": ["wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md"
+    ]
   },
-  "Clippings/GPU KernelBufferToken layoutScheduling.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/GPU KernelBufferToken layoutScheduling.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP-V2架构与混合通信.md",
-    "concepts": ["wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md"
+    ]
   },
-  "Clippings/DeepEP 性能测试.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP 性能测试.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
-    "concepts": ["wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP 性能参数与拐点.md"
+    ]
   },
-  "Clippings/DeepEP 典型场景性能分析.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP 典型场景性能分析.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
-    "concepts": ["wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP 性能参数与拐点.md"
+    ]
   },
-  "Clippings/DeepEP 通信参数与性能模型.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/DeepEP 通信参数与性能模型.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-DeepEP性能测试与参数模型.md",
-    "concepts": ["wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md", "wiki/concepts/通信/DeepEP 性能参数与拐点.md"]
+    "concepts": [
+      "wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md",
+      "wiki/concepts/通信/DeepEP 性能参数与拐点.md"
+    ]
   },
-  "Clippings/dispatch-combine时序图.md": {
-    "last_ingested": "2026-08-24", "times_ingested": 1,
+  "raw/clippings/dispatch-combine时序图.md": {
+    "last_ingested": "2026-08-24",
+    "times_ingested": 1,
     "summary": "wiki/summaries/摘要-dispatch-combine时序图-待补源.md",
-    "concepts": [], "note": "原文仅有 XWiki 导出界面文字，无时序图正文，标记待补源"
+    "concepts": [],
+    "note": "原文仅有 XWiki 导出界面文字，无时序图正文，标记待补源"
   },
   "codex-conversation/2026-08-25-AGxLLR-fixed-vs-dynamic-CTA-phase-analysis": {
     "last_ingested": "2026-08-25",

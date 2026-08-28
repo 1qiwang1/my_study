@@ -1,7 +1,7 @@
 ---
 title: 摘要 — AllReduce LSA/Multimem 性能测试
 tags: [AI-Infra, 通信, NCCL, 性能分析, 摘要]
-source: Clippings/AllReduce-LSAMultimem 性能测试及分析报告.md
+source: raw/clippings/AllReduce-LSAMultimem 性能测试及分析报告.md
 ingested: 2026-08-24
 ---
 

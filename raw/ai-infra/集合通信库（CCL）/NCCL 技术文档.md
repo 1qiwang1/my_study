@@ -3,8 +3,8 @@ title: NCCL 技术文档
 source: https://zcno7tebsuja.feishu.cn/wiki/JABiwjdFbizdDSkioTecu3Crncc
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # NCCL (Nickel) 技术文档
 
 ## 项目概述

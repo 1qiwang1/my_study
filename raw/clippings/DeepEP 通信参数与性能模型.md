@@ -8,6 +8,7 @@ created: 2026-08-24
 description: "DeepEP 通信参数与性能模型"
 tags:
   - "clippings"
+ingested: true
 ---
 本文整理 DeepEP V2 elastic dispatch/combine 中几个最容易混淆、但又直接影响性能的参数：hidden、token、top-k、SM、warp、channel、TMA、RDMA/NVLink 搬运。如何将这些概念和 DeepEP 源码设计、可控参数、环境变量、典型性能现象对应。
 

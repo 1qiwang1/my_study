@@ -8,6 +8,7 @@ created: 2026-08-24
 description: "AllReduce-LSA/Multimem 性能测试及分析报告"
 tags:
   - "clippings"
+ingested: true
 ---
 ## 1\. 核心结论
 

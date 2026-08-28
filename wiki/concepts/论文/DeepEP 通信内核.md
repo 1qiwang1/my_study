@@ -5,11 +5,11 @@ aliases: [DeepEP low-latency kernel, DeepEP normal 模式]
 status: active
 last_reviewed: 2026-08-24
 sources:
-  - Clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
+  - raw/clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
   - raw/ai-infra/推理框架/DeepEP 推理框架.md
   - https://github.com/deepseek-ai/DeepEP
-  - Clippings/DeepEP 背景调研.md
-  - Clippings/DeepEP 代码架构.md
+  - raw/clippings/DeepEP 背景调研.md
+  - raw/clippings/DeepEP 代码架构.md
 ---
 
 # DeepEP 通信内核

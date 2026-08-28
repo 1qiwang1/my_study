@@ -6,10 +6,10 @@ status: active
 last_reviewed: 2026-08-24
 sources:
   - Codex 对话：2026-08-23 Bank 冲突详解
-  - Clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md
-  - Clippings/GPU 算子优化之 Bank Conflict详解.md
-  - Clippings/【CUDA编程概念】一、什么是bank conflict？.md
-  - Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md
+  - raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md
+  - raw/clippings/GPU 算子优化之 Bank Conflict详解.md
+  - raw/clippings/【CUDA编程概念】一、什么是bank conflict？.md
+  - raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md
 ---
 
 # 共享内存与 Bank 冲突

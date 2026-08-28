@@ -5,9 +5,9 @@ aliases: [DeepEP V2, ElasticBuffer, DeepEP hybrid dispatch]
 status: active
 last_reviewed: 2026-08-24
 sources:
-  - Clippings/DeepEP 背景调研.md
-  - Clippings/DeepEP 代码架构.md
-  - Clippings/DeepEP RDMANVLinkGIN 通信流程.md
+  - raw/clippings/DeepEP 背景调研.md
+  - raw/clippings/DeepEP 代码架构.md
+  - raw/clippings/DeepEP RDMANVLinkGIN 通信流程.md
 ---
 
 # DeepEP ElasticBuffer 与混合通信路径

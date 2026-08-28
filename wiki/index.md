@@ -95,6 +95,39 @@ CUDA / 基础:
 - [ ] 补 ZeRO 数据并行优化概念卡
 - [ ] 每周跑一次 Lint 和复习队列
 
+各概念卡「待深挖」缺口汇总(2026-08-29,摄入/归档时持续更新):
+
+**通信 / NCCL**
+- [[wiki/concepts/通信/NCCL Device API]] — GIN backend 的 CPU progress 与硬件依赖矩阵;GPI vs GDAKI 能力对比
+- [[wiki/concepts/通信/NCCL]] — 多机 GIN / PXN 细节;NCCL 2.28 Copy Engine collectives
+- [[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]] — 多机 GIN 路径的 symmetric kernel
+- [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]] — H20 远端 load/store 链路方向与带宽差异实测
+- [[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]] — 固定 vs 动态 CTA 同机回测;未插桩 baseline 量化真实收益
+- [[wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区]] — 同一 CUDA Event 边界复测分区交叉点
+
+**推理**
+- [[wiki/concepts/推理/KV Cache]] — PagedAttention 与 RadixAttention 实现细节
+- [[wiki/concepts/推理/MoE 通信]] — EP + Prefill/Decode 分离后的通信预算实测
+- [[wiki/concepts/推理/FlashAttention]] — FlashAttention-2/3 与分页注意力差异
+- [[wiki/concepts/推理/LLM 推理延迟指标]] — TTFT/TPOT 的量化测量方法
+
+**训练**
+- [[wiki/concepts/训练/流水线并行]] — 1F1B、ZB1P、virtual PP 调度细节
+- [[wiki/concepts/训练/数据并行]] — ZeRO 1/2/3 与 DP 的关系
+- [[wiki/concepts/训练/计算访存比]] — Roofline 模型在具体 GPU 上的量化应用
+
+**CUDA / GPU**
+- [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]] — H20 上 8B/16B 访问的 bank 行为实测;padding/swizzle 取舍
+- [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]] — H20 扇区/缓存行粒度事务合并实测
+- [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]] — H20 P2P 确认与 pointer-chasing 实测
+- [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]] — 统一报告模板(event boundary、warmup、iterations)
+
+**论文**
+- [[wiki/concepts/论文/NCCL EP]] — HT 模式多节点性能;LL combine 落后 DeepEP 5-12% 的原因
+- [[wiki/concepts/论文/DeepEP 通信内核]] — normal(HT) warp pipeline;NVSHMEM/IBGDA vs GIN 性能矩阵
+- [[wiki/concepts/论文/GIN 设备发起网络通信]] — GIN window 寻址与流控;GPI 部署矩阵
+- [[wiki/concepts/论文/Mooncake 解耦推理架构]] — Splitwise/DistServe 与 Mooncake 的差异
+
 ## 复习队列
 
 > 由 Review 操作生成,按 `last_reviewed` 最久优先。

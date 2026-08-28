@@ -3,8 +3,8 @@ title: Data Parallel
 source: https://zcno7tebsuja.feishu.cn/wiki/XDzZwuIyliGRq3k7q2wcWxd0nkf
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Data Parallel
 
 ## 一、数据并行（DP）

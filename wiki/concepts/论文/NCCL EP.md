@@ -5,7 +5,7 @@ aliases: [Expert Parallelism, ncclEpDispatch, ncclEpCombine]
 status: active
 last_reviewed: 2026-08-23
 sources:
-  - Clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
+  - raw/clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
   - https://arxiv.org/abs/2603.13606
 ---
 

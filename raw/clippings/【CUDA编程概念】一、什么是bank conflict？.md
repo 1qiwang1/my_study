@@ -8,6 +8,7 @@ created: 2026-08-23
 description: "前言搜了不少答案，大多是在避免Bank Conflict，很难找到一个关于Bank Conflict的详细定义，这里找了些资料来尝试解释下（可能理解也有偏差，欢迎指出）； 一、基础概念先简单复习下相关概念 GPU调度执行流程：SM…"
 tags:
   - "clippings"
+ingested: true
 ---
 [收录于 · CUDA编程](https://www.zhihu.com/column/c_1691473661058670592)
 

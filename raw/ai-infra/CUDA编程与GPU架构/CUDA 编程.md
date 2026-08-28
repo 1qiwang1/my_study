@@ -3,8 +3,8 @@ title: CUDA 编程
 source: https://zcno7tebsuja.feishu.cn/wiki/Aa0uw5peWioMsfkrQfmchtninKd
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # CUDA 编程
 
 <figure view-type="Card"><source name="7.CUDA C编程权威指南.pdf" href="https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NWVmNGI5ZmUzYjYzYTM4ZWFiOTg0MzNlNTIwYTlmYmZfNDI2OGY3OGUwYmVmMzgxNjA5MDRiM2M0NTljY2U2NzlfSUQ6NzYyMDQ4Nzg1NDM5Mjc0MDc5NF8xNzg3MjQxODcxOjE3ODcyNDU0NzFfVjM" mime="application/pdf" size="13854432" token="CT4SbFW2boBm1MxOMCfcX6F9ncf"/></figure>

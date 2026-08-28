@@ -8,6 +8,7 @@ created: 2026-08-24
 description: "GPU Kernel/Buffer/Token layout/Scheduling"
 tags:
   - "clippings"
+ingested: true
 ---
 DeepEP GPU Kernel · Buffer · Token Layout · Scheduling
 

@@ -3,8 +3,8 @@ title: Sequence Parallel
 source: https://zcno7tebsuja.feishu.cn/wiki/PiwvwFoY0i35EJkWiRvcROv5n8f
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Sequence Parallel
 
 ## 一、SP 产生的背景与动机

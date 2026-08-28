@@ -8,6 +8,7 @@ created: 2026-08-22
 description: "MoE通过每个Token只激活少量专家降低计算量，却把Token在GPU之间重新分发。模型越大、专家越多、节点越多，All-to-All通信和专家负载不均衡越可能成为Token产能的决定因素。"
 tags:
   - "clippings"
+ingested: true
 ---
 AI拆解师 博士AI拆解师 *2026年8月16日 11:38*
 

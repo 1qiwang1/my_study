@@ -8,7 +8,7 @@ sources:
   - raw/ai-infra/CUDA编程与GPU架构/CUDA 编程.md
   - raw/ai-infra/算子/计算算子/Vector Addition.md
   - raw/ai-infra/算子/计算算子/Matrix Multiplication.md
-  - Clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md
+  - raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md
   - Codex 对话：2026-08-24 合并访存详解
 ---
 

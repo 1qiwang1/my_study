@@ -3,8 +3,8 @@ title: GPGPU 编程模型与架构原理
 source: https://zcno7tebsuja.feishu.cn/wiki/TNU7wfRwmi8y5okCDmec0kBWnkf
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # 第二章 编程模型
 
 ![[Assets/GPGPU 编程模型与架构原理-1.png]]

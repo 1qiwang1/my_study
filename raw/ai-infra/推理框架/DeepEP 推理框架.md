@@ -3,8 +3,8 @@ title: DeepEP 推理框架
 source: https://zcno7tebsuja.feishu.cn/wiki/PYlVw2HiGivo8AkDcbNcsVdsnqh
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # MoE 通信到底在搬什么？All-to-All 和 All-Gather/Reduce-Scatter 一次讲清
 
 ## 从 dispatch / combine 看懂 All-to-All 与 All-Gather/Reduce-Scatter 的数据布局选择

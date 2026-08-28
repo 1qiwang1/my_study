@@ -1,7 +1,7 @@
 ---
 title: 摘要 — MoE 推理的真正瓶颈:All-to-All 通信
 tags: [AI-Infra, 推理, 通信, 摘要]
-source: Clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md
+source: raw/clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md
 ingested: 2026-08-23
 ---
 

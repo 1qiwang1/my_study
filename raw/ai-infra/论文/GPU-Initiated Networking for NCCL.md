@@ -3,8 +3,8 @@ title: GPU-Initiated Networking for NCCL
 source: https://zcno7tebsuja.feishu.cn/wiki/Vy8hw80W8iiV1zkumTici8Kgn1b
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # GPU-Initiated Networking for NCCL
 
 <figure view-type="Card"><source name="2511.15076v2.pdf" href="https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NDNjZThiNWRlMzg1ZTc4ZTVlNWU4YWQxZjQwMDEyZTBfZWI0MzNlYTcxMjg2NGY5ZWNiMzBlZTAyMWM1MTZiMjdfSUQ6NzYzNjAwODAwMjExNTEyODUzOF8xNzg3MjQxODQ3OjE3ODcyNDU0NDdfVjM" mime="application/pdf" size="1723531" token="JwGdbTpf9otsQexRx8jcySvVnOz"/></figure>

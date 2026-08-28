@@ -3,8 +3,8 @@ title: Collective Communication for 100k+ GPUs
 source: https://zcno7tebsuja.feishu.cn/wiki/LKqowBp3SiGMLwkpsvtcntypn5b
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Collective Communication for 100k+ GPUs
 
 <figure view-type="Card"><source name="2510.20171v3.pdf" href="https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=ODM5MTRlZjljZTBkY2MzZmJlNTZhMGJmYzQyYTg4MjVfNTczYWRjZWY5MGI4NGZiNWUyNTcwZGUwMzk0OGMwNzVfSUQ6NzU3NzA0Njk4MDEwMzQyNTIyMV8xNzg3MjQxODQ1OjE3ODcyNDU0NDVfVjM" mime="application/pdf" size="2083231" token="BQd4bG8hmojmflxWQylc3Mion6f"/></figure>

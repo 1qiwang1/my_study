@@ -1,7 +1,7 @@
 ---
 title: 摘要 — FlashAttention:少搬数据,比少算更重要
 tags: [AI-Infra, 推理, 摘要]
-source: Clippings/FlashAttention：少搬数据，比少算更重要.md
+source: raw/clippings/FlashAttention：少搬数据，比少算更重要.md
 ingested: 2026-08-23
 ---
 

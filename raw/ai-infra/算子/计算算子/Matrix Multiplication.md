@@ -3,8 +3,8 @@ title: Matrix Multiplication
 source: https://zcno7tebsuja.feishu.cn/wiki/AeSnw8uw5iTF2Ukn5zTcpFtjneb
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Matrix Multiplication
 
 实现矩阵乘

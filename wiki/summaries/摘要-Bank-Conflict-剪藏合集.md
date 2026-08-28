@@ -1,7 +1,7 @@
 ---
 title: 摘要 — Bank Conflict 剪藏合集（知乎详解 / CUDA 概念 / 面试题）
 tags: [AI-Infra, CUDA, 性能, 摘要]
-source: Clippings/GPU 算子优化之 Bank Conflict详解.md + Clippings/【CUDA编程概念】一、什么是bank conflict？.md + Clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md
+source: raw/clippings/GPU 算子优化之 Bank Conflict详解.md + raw/clippings/【CUDA编程概念】一、什么是bank conflict？.md + raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博.md
 ingested: 2026-08-24
 ---
 

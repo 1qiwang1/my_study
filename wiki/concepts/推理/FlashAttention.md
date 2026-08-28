@@ -5,7 +5,7 @@ aliases: [IO-aware Attention, Online Softmax]
 status: active
 last_reviewed: 2026-08-23
 sources:
-  - Clippings/FlashAttention：少搬数据，比少算更重要.md
+  - raw/clippings/FlashAttention：少搬数据，比少算更重要.md
 ---
 
 # FlashAttention

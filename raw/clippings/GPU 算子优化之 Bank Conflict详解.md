@@ -8,6 +8,7 @@ created: 2026-08-23
 description: "1. 问题的起点：为什么 GPU 内存要分 Bank？1.1 第一性原理：并行访问的物理约束要理解 bank conflict，我们必须先回到一个更根本的问题： 如何让多个处理单元同时读取内存？在 CPU 世界中，我们有多级缓存（L1/L2…"
 tags:
   - "clippings"
+ingested: true
 ---
 [收录于 · AI编译（triton）](https://www.zhihu.com/column/c_2002509650197759976)
 

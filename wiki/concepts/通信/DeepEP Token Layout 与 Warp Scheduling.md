@@ -5,8 +5,8 @@ aliases: [DeepEP BufferLayout, DeepEP channel scheduling]
 status: active
 last_reviewed: 2026-08-24
 sources:
-  - Clippings/GPU KernelBufferToken layoutScheduling.md
-  - Clippings/DeepEP 通信参数与性能模型.md
+  - raw/clippings/GPU KernelBufferToken layoutScheduling.md
+  - raw/clippings/DeepEP 通信参数与性能模型.md
 ---
 
 # DeepEP Token Layout 与 Warp Scheduling

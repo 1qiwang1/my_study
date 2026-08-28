@@ -8,6 +8,7 @@ created: 2026-08-24
 description: "DeepEP RDMA/NVLink/GIN 通信流程"
 tags:
   - "clippings"
+ingested: true
 ---
 本文整理 DeepEP ElasticBuffer 中 RDMA、NVLink 与 GIN（GPU Initiated Network）的通信流程。重点不是泛泛介绍 RDMA/NVLink，而是沿着 DeepEP 的真实代码路径理解：host 初始化如何建立 NCCL device communicator 和 symmetric memory，kernel 内如何在 LSA/NVLink direct path 与 GIN/RDMA path 之间切换，以及 dispatch/combine/barrier 如何使用这两条路径。
 

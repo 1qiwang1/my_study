@@ -3,8 +3,8 @@ title: Tensor Parallel
 source: https://zcno7tebsuja.feishu.cn/wiki/IZwDwU897i9ee7kYVG9cCeIinuv
 tags:
   - AI-Infra
+ingested: true
 ---
-
 # Tensor Parallel
 
 首先，简单讲一下Megatron-LM的Tensor Parallelism和Sequence Parallelism([1])，我们知道，Megatron-LM在2020年的论文中，针对Transformers架构，最开始提出的[并行化](https://zhida.zhihu.com/search?content_id=250172581&content_type=Article&match_order=1&q=%E5%B9%B6%E8%A1%8C%E5%8C%96&zhida_source=entity)方式是Tensor Parallelism，也就是以下这样经典的图：
