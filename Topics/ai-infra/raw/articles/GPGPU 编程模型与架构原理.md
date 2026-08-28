@@ -7,7 +7,7 @@ type: raw
 topic: ai-infra
 source_type: article
 sub_area: foundation
-compile_status: pending
+compile_status: compiled
 routing_confidence: 1.0
 routing_reason: my_study/raw 迁移
 migrated_from: ai-infra/CUDA编程与GPU架构/GPGPU 编程模型与架构原理.md

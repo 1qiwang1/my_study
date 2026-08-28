@@ -12,7 +12,7 @@ type: raw
 topic: ai-infra
 source_type: article
 sub_area: foundation
-compile_status: pending
+compile_status: compiled
 routing_confidence: 1.0
 routing_reason: my_study/raw/clippings 迁移
 migrated_from: clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md

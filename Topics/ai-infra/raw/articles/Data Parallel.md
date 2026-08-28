@@ -7,7 +7,7 @@ type: raw
 topic: ai-infra
 source_type: article
 sub_area: training
-compile_status: pending
+compile_status: compiled
 routing_confidence: 1.0
 routing_reason: my_study/raw 迁移
 migrated_from: ai-infra/Megatron 训练框架/Data Parallel.md

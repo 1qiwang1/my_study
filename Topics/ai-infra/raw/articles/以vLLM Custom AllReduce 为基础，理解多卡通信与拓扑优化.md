@@ -12,7 +12,7 @@ type: raw
 topic: ai-infra
 source_type: article
 sub_area: foundation
-compile_status: pending
+compile_status: compiled
 routing_confidence: 1.0
 routing_reason: my_study/raw/clippings 迁移
 migrated_from: clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
