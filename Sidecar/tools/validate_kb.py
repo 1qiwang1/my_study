@@ -8,8 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 REQUIRED = [
     'AGENTS.md',
-    'README.md',
-    'Start Here.md',
+    '使用指南.md',
     'Core',
     'Core/System/system.yaml',
     'Core/System/ontology.md',
@@ -36,11 +35,6 @@ TOPIC_REQUIRED = [
     'questions',
     'research',
     'outputs',
-    'outputs/qa',
-    'outputs/health',
-    'outputs/reports',
-    'outputs/visualizations',
-    'outputs/content',
     'system/manifest.yaml',
     'system/scope.md',
     'system/status.md',

@@ -4,7 +4,7 @@
 
 - topic: `ai-infra`
 - owner: `topic:ai-infra`
-- 子领域（`sub_area`）：`compute` / `training` / `inference` / `mlops` / `storage-network` / `cost` / `foundation`
+- 子领域（`sub_area`）：`compute` / `training` / `inference` / `mlops` / `foundation`
 
 ## 常用指令
 

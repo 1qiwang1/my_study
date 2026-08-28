@@ -9,8 +9,6 @@ compute         算力与集群
 training        训练系统
 inference       推理系统
 mlops           平台与工具链
-storage-network 存储与网络
-cost            成本与容量
 foundation      GPU / CUDA / 互联等底层机制
 ```
 
@@ -26,12 +24,14 @@ raw → sources → compile knowledge → research → outputs → distill durab
 Topics/ai-infra/
 ├── system/         主题清单与状态
 ├── raw/            原始材料（articles / papers / inbox / assets）
-├── sources/        外部来源 source notes
+├── sources/        外部来源（articles / papers / official-docs / github）
 ├── knowledge/      综合知识（按子领域）
 ├── questions/      问题（backlog / to-research / answered / parked）
 ├── research/       调研、选型、实验、论文精读、复盘
-└── outputs/        报告、设计文档、文章、分享、周报、QA、健康报告
+└── outputs/        报告、设计文档、文章、周报、QA、健康报告、图文内容
 ```
+
+> 空目录按需自动创建：文章、报告、实验等第一次出现时才建目录，平时目录树只显示有内容的部分。
 
 ## 输入输出
 

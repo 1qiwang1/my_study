@@ -1,8 +1,7 @@
 version = 1
 agents_path = "AGENTS.md"
 user_guide_candidates = [
-  "AI-native-Knowledge-System-用户使用指南.md",
-  "Core/System/AI-native-Knowledge-System-用户使用指南.md"
+  "使用指南.md"
 ]
 routing_rules_path = "Sidecar/tools/knowledge-router/routing-rules.toml"
 logs_dir = "Sidecar/logs/docs-sync"

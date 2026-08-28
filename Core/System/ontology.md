@@ -16,7 +16,7 @@
 
 Topic 内维护的综合知识，使用 `type: knowledge`。AI Infra 主题通过 `sub_area`
 字段标记子领域（`compute` / `training` / `inference` / `mlops` /
-`storage-network` / `cost` / `foundation`），物理路径投影到
+`foundation`），物理路径投影到
 `Topics/ai-infra/knowledge/<sub_area>/`。Knowledge 是跨证据的综合，不是单篇
 来源的摘要。
 
@@ -46,13 +46,14 @@ invalidated。
 ### Review
 
 针对一段时间、一个项目或一次故障的结构化复盘，使用 `type: review`。
-`review_type` 区分：`incident`（故障复盘）、`project`（项目复盘）、`monthly`
-（月度回顾）。复盘中的改进项与长期结论应回写 Knowledge。
+统一进入 `Topics/<topic>/research/reviews/`，`review_type` 在元数据中区分：
+`incident`（故障复盘）、`project`（项目复盘）、`monthly`（月度回顾）。复盘中的
+改进项与长期结论应回写 Knowledge。
 
 ### Output
-面向交付的产物，例如 memo、report、design-doc、article、slides、weekly、QA、
-health report、visualization、content 等。Output 是派生视图；其中形成的长期
-发现必须回写到 knowledge notes。
+面向交付的产物，例如 report、design-doc、article、weekly、QA、health report、
+content（图文）等。Output 是派生视图；其中形成的长期发现必须回写到
+knowledge notes。
 
 ## 认识论标签
 

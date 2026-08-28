@@ -6,9 +6,7 @@
     "Sidecar"
   ],
   "topics": [
-    "ai-infra",
-    "demo",
-    "self-media"
+    "ai-infra"
   ],
   "routing": {
     "version": 1,
@@ -50,21 +48,9 @@
         "type": "raw"
       },
       {
-        "name": "source-to-read",
-        "status": "to-read",
-        "target": "Topics/{topic}/sources/to-read",
-        "type": "source"
-      },
-      {
         "name": "source-article",
         "source_type": "article",
         "target": "Topics/{topic}/sources/articles",
-        "type": "source"
-      },
-      {
-        "name": "source-community",
-        "source_type": "community",
-        "target": "Topics/{topic}/sources/community",
         "type": "source"
       },
       {
@@ -83,24 +69,6 @@
         "name": "source-paper",
         "source_type": "paper",
         "target": "Topics/{topic}/sources/papers",
-        "type": "source"
-      },
-      {
-        "name": "source-product",
-        "source_type": "product",
-        "target": "Topics/{topic}/sources/product",
-        "type": "source"
-      },
-      {
-        "name": "source-report",
-        "source_type": "report",
-        "target": "Topics/{topic}/sources/reports",
-        "type": "source"
-      },
-      {
-        "name": "source-video",
-        "source_type": "video",
-        "target": "Topics/{topic}/sources/videos",
         "type": "source"
       },
       {
@@ -125,18 +93,6 @@
         "name": "knowledge-subarea-mlops",
         "sub_area": "mlops",
         "target": "Topics/{topic}/knowledge/mlops",
-        "type": "knowledge"
-      },
-      {
-        "name": "knowledge-subarea-storage-network",
-        "sub_area": "storage-network",
-        "target": "Topics/{topic}/knowledge/storage-network",
-        "type": "knowledge"
-      },
-      {
-        "name": "knowledge-subarea-cost",
-        "sub_area": "cost",
-        "target": "Topics/{topic}/knowledge/cost",
         "type": "knowledge"
       },
       {
@@ -199,21 +155,8 @@
         "type": "research"
       },
       {
-        "name": "review-incident",
-        "review_type": "incident",
-        "target": "Topics/{topic}/research/reviews/incident",
-        "type": "review"
-      },
-      {
-        "name": "review-project",
-        "review_type": "project",
-        "target": "Topics/{topic}/research/reviews/project",
-        "type": "review"
-      },
-      {
-        "name": "review-monthly",
-        "review_type": "monthly",
-        "target": "Topics/{topic}/research/reviews/monthly",
+        "name": "review",
+        "target": "Topics/{topic}/research/reviews",
         "type": "review"
       },
       {
@@ -235,12 +178,6 @@
         "type": "output"
       },
       {
-        "artifact_type": "visualization",
-        "name": "output-visualization",
-        "target": "Topics/{topic}/outputs/visualizations",
-        "type": "output"
-      },
-      {
         "artifact_type": "design-doc",
         "name": "output-design-doc",
         "target": "Topics/{topic}/outputs/design-docs",
@@ -253,21 +190,9 @@
         "type": "output"
       },
       {
-        "artifact_type": "slides",
-        "name": "output-slides",
-        "target": "Topics/{topic}/outputs/slides",
-        "type": "output"
-      },
-      {
         "artifact_type": "weekly",
         "name": "output-weekly",
         "target": "Topics/{topic}/outputs/weekly",
-        "type": "output"
-      },
-      {
-        "artifact_type": "memo",
-        "name": "output-memo",
-        "target": "Topics/{topic}/outputs/memos",
         "type": "output"
       },
       {
@@ -344,33 +269,10 @@
       },
       {
         "extensions": [
-          ".mp3",
-          ".wav",
-          ".m4a",
-          ".aac",
-          ".flac",
-          ".ogg"
-        ],
-        "name": "asset-audio",
-        "target": "Topics/{topic}/raw/assets/audio"
-      },
-      {
-        "extensions": [
           ".pdf"
         ],
         "name": "asset-pdf",
         "target": "Topics/{topic}/raw/assets/pdf"
-      },
-      {
-        "extensions": [
-          ".mp4",
-          ".mov",
-          ".mkv",
-          ".webm",
-          ".m4v"
-        ],
-        "name": "asset-video",
-        "target": "Topics/{topic}/raw/assets/video"
       }
     ],
     "asset_metadata_rules": [
@@ -378,11 +280,6 @@
         "asset_type": "screenshot",
         "name": "asset-screenshot",
         "target": "Topics/{topic}/raw/assets/screenshots"
-      },
-      {
-        "asset_type": "cover",
-        "name": "asset-cover",
-        "target": "Topics/{topic}/raw/assets/covers"
       },
       {
         "asset_type": "project",
@@ -440,14 +337,12 @@
       "Source.md",
       "Universal New Object",
       "ai-infra",
-      "self-media",
       "web-clipper"
     ],
     "policies": [
       "docs-sync-policy.md",
       "evidence-policy.md",
       "naming-policy.md",
-      "release-policy.md",
       "review-policy.md",
       "routing-policy.md"
     ],
@@ -461,7 +356,6 @@
       "output.schema.md",
       "qa.schema.md",
       "question.schema.md",
-      "release.schema.md",
       "research.schema.md",
       "routing.schema.md",
       "source.schema.md"
@@ -474,7 +368,6 @@
       "health-check.md",
       "ingest-source.md",
       "promote-to-core.md",
-      "release-builder.md",
       "research-question.md",
       "route-knowledge.md"
     ]
@@ -483,9 +376,8 @@
     "Core/System/policies/docs-sync-policy.md": "00fbe2229060d5bbc3d9b19ca8ca612fcd11473848c6d15a66dd7aa8becb3384",
     "Core/System/policies/evidence-policy.md": "ae09d37df1e347285483f6f17a6e6f17c7734c9c16dc85e4053ed57056df657b",
     "Core/System/policies/naming-policy.md": "66b350d36fc772c265880b320e37be6c3f5a022ca4f72da7467c6d55b20810f6",
-    "Core/System/policies/release-policy.md": "bda784195add0ec11eea17649915b15138d5e12a03544e4270a80a720ef86416",
     "Core/System/policies/review-policy.md": "4eee176382bfaec25e6767f38c47427cf27183997cad1204f378232b29fb5f31",
-    "Core/System/policies/routing-policy.md": "68e3f6e7b0a1386fbb675537564046fdc444797ffafe486e6c714cd99100d3c7",
+    "Core/System/policies/routing-policy.md": "5d68b030d8f17df81444b28d8df1feb69071e5dd4dc11f662815201f967bbdbc",
     "Core/System/schemas/common.schema.md": "c330d6e41dddd34b244b2cac789ec38b103a2c82f3c0fc5b2fbd4561a8547e79",
     "Core/System/schemas/concept.schema.md": "fdaec4f343c919818caf82e09a54e61fa18946ddfb64d6160d49b5ae838a80e8",
     "Core/System/schemas/docs-sync.schema.md": "5dad880c602067aa9c6e9600fc8430b9dc20f5726576a8c7775ee70f4ebbc997",
@@ -495,7 +387,6 @@
     "Core/System/schemas/output.schema.md": "49699df10d5d4d79ec8e5265344db1da5b11ee87186008d188271430d0d7478b",
     "Core/System/schemas/qa.schema.md": "cfea27147ab0ee62e14f2dd734a356d5d770a403c97a59a3dacdc0bd0694c97f",
     "Core/System/schemas/question.schema.md": "424e827388b592bae66b7382127e3f044dda90d4fab0b36a282eef6c38c28e6e",
-    "Core/System/schemas/release.schema.md": "4a07e29f10ba3776bdfa18205b68379dd08e4bf60cf32a7e65d85fd6b9e0c797",
     "Core/System/schemas/research.schema.md": "799589f227dd78841119bb7cf04a44809fa0e2dd1f0848f1d20c54290c017a90",
     "Core/System/schemas/routing.schema.md": "85e5ab865b89709c1ef41d758bf423f2f56abff3f3658b7f5d25c2d0031160eb",
     "Core/System/schemas/source.schema.md": "078f1749d59133bc552cb2c0718f71c934ff995af0d74005bae553f876fe7cb3",
@@ -520,16 +411,6 @@
     "Core/System/templates/ai-infra/设计文档模板.md": "376ec615ae53fb8d0d38ce4b3fd02184bb97f419fbc245495c4053c6c04616de",
     "Core/System/templates/ai-infra/资料笔记模板.md": "7f6267c0c63a97ba88126910cb5150080baafb0f484d1251c78a095f3ec385dd",
     "Core/System/templates/ai-infra/选型对比模板.md": "6280026fa990d29d6df49a15aea261341487de7eedfd41f8c3a271ccad73deac",
-    "Core/System/templates/self-media/公众号模板.md": "2914dd19f08a2559eeb7f282f712efc805b94565e08cfd769230724eae0bdde8",
-    "Core/System/templates/self-media/内容母本模板.md": "d6afdcfa6ce57a98db4810a189a4f7facd56cb3b825698c34028601bdce4fd09",
-    "Core/System/templates/self-media/内容项目模板.md": "79c45046970e07467c48faadd564554b5aad7c5af32b3365bdf05f2216e90099",
-    "Core/System/templates/self-media/发布记录模板.md": "41e4cbf86523c2bbaa8ce2ae705e2cafbd760dcc078278bf24901c2fde11b28c",
-    "Core/System/templates/self-media/复盘模板.md": "8c9fb3152318b47c7e128e5128c200f10bcc03ab66faddc0382d516de2f36838",
-    "Core/System/templates/self-media/小红书模板.md": "f13b4f6cb5156a7d4aa49f0d877c7878f1320eb0186a94ab97154fa37abab61b",
-    "Core/System/templates/self-media/知识笔记模板.md": "3b117d5d635b584f6da66e294bf74185beb6ac284e2008802e2f9a775162883b",
-    "Core/System/templates/self-media/视频号模板.md": "4a5b941a7e488bc01f43187fc43615f41adc3186e6a446df24f76f93ea438141",
-    "Core/System/templates/self-media/资料笔记模板.md": "3ee90fb63a87d1d108ab6edb369228323a2415182cc655730fd63f8422267c3f",
-    "Core/System/templates/self-media/选题模板.md": "35f1bba71d934bf6767cca29616f685dc606e4a8600758f4c27e9fa4da5b04ca",
     "Core/System/templates/web-clipper/raw-article-ai-infra.json": "7ab0ca474d3613395c1652fdc0fc4f8c1686634d9bcca91983af29fa2767ec41",
     "Core/System/workflows/compile-topic.md": "9b1cb9d597dc38682c7b985e1177c4b5e3326d21b8b919862387fbd131351ecd",
     "Core/System/workflows/distill-output-to-knowledge.md": "aabb687dd4da76c63596bb2ada61dd5f44ebfa43f1b0b4877a16bc9ad0096432",
@@ -538,15 +419,14 @@
     "Core/System/workflows/health-check.md": "b7c3845c23335a02c242fded1df7e62365ecc0294234902a507efc7e2a145031",
     "Core/System/workflows/ingest-source.md": "b4b16531fd0d888b9c9ea6066693ee657efddb1971be74894df7ebff95bb2af1",
     "Core/System/workflows/promote-to-core.md": "c10cf32f78ac171788a0ec63907a769250ead01a3ced2640336e8d8e0493e161",
-    "Core/System/workflows/release-builder.md": "484f7eb1c8b55daa7e5dbf8574f57c60a9901c5468af1089ce8364cc4ae2cd9d",
     "Core/System/workflows/research-question.md": "647e9bd44fa9edbe1d3d7e491b40759716caf5e745e330581f92fabaa5a74fc6",
     "Core/System/workflows/route-knowledge.md": "9853e2268da7140eee0256c8284b1d4ba87a497d81fe5eeb210e0348e614deda",
-    "Sidecar/tools/docs-sync/docs-sync.toml": "0b934bd480115b0435883a304d230f3b6891c9120f59886f4dde7ae8132392fe",
+    "Sidecar/tools/docs-sync/docs-sync.toml": "adb49a10dc7c7e8e3d2da5ad752934d9afc454ae942f8659d832fcb25a5e197b",
     "Sidecar/tools/docs-sync/docs_sync.py": "45accf4c24183c272f8b21ecd6776d8745790b29a40a02224d351b81e2bbcb58",
     "Sidecar/tools/knowledge-router/knowledge_router.py": "ff3e842b8d13870f4cc8bca3ad35b7807a2939c43d8608d58f6c8905d0b78006",
-    "Sidecar/tools/knowledge-router/routing-rules.toml": "0c07d0e84f4d2575588c554aa6d5416da70cbf53828999a5f6351eb247846a5a"
+    "Sidecar/tools/knowledge-router/routing-rules.toml": "041bc2a571e258d23b4254109834664009aae1eb5cb763b044cacb525c9a517e"
   },
-  "public_fingerprint": "34dcc7ef0b8b283df3f1d534c7eb3751daf8d689aecc7b53199f822aec1f0795",
-  "strong_fingerprint": "5cf8e2bcdf9799022b3e0164d3cf7e93417eda736b3379b7afda3d2fbfed6d2b",
-  "generated_at": "2026-08-29T02:05:37"
+  "public_fingerprint": "f7cff8b9f2ea3866939994977d316f84e8b1fbce9e82f3e5e54139669a04a98c",
+  "strong_fingerprint": "125a033b331482dbf7c19eca8e408df5b9274d1f11ce3159f8707e419420df94",
+  "generated_at": "2026-08-29T02:37:48"
 }

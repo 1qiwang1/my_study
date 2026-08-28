@@ -3,8 +3,8 @@ review_inbox = "Topics/{topic}/raw/inbox/to-organize"
 default_confidence = 1.0
 
 [settings]
-ignore_names = ["README.md", "AGENTS.md", "Start Here.md", "SOURCE_OF_TRUTH.md", "CLAUDE.md", "index.md", ".gitkeep", ".DS_Store", "DS_Store", ".gitignore", "gitignore"]
-ignore_prefixes = [".git/", ".obsidian/", "claudian/", "Core/System/", "Core/Indexes/", "Sidecar/tools/knowledge-router/"]
+ignore_names = ["README.md", "AGENTS.md", "Start Here.md", "SOURCE_OF_TRUTH.md", "使用指南.md", "CLAUDE.md", "index.md", ".gitkeep", ".DS_Store", "DS_Store", ".gitignore", "gitignore"]
+ignore_prefixes = [".git/", ".obsidian/", "claudian/", "_archive/", "Core/System/", "Core/Indexes/", "Sidecar/tools/knowledge-router/"]
 
 [[rules]]
 name = "raw-article"
@@ -43,22 +43,10 @@ status = "to-organize"
 target = "Topics/{topic}/raw/inbox/to-organize"
 
 [[rules]]
-name = "source-to-read"
-type = "source"
-status = "to-read"
-target = "Topics/{topic}/sources/to-read"
-
-[[rules]]
 name = "source-article"
 type = "source"
 source_type = "article"
 target = "Topics/{topic}/sources/articles"
-
-[[rules]]
-name = "source-community"
-type = "source"
-source_type = "community"
-target = "Topics/{topic}/sources/community"
 
 [[rules]]
 name = "source-github"
@@ -77,24 +65,6 @@ name = "source-paper"
 type = "source"
 source_type = "paper"
 target = "Topics/{topic}/sources/papers"
-
-[[rules]]
-name = "source-product"
-type = "source"
-source_type = "product"
-target = "Topics/{topic}/sources/product"
-
-[[rules]]
-name = "source-report"
-type = "source"
-source_type = "report"
-target = "Topics/{topic}/sources/reports"
-
-[[rules]]
-name = "source-video"
-type = "source"
-source_type = "video"
-target = "Topics/{topic}/sources/videos"
 
 [[rules]]
 name = "knowledge-subarea-compute"
@@ -119,18 +89,6 @@ name = "knowledge-subarea-mlops"
 type = "knowledge"
 sub_area = "mlops"
 target = "Topics/{topic}/knowledge/mlops"
-
-[[rules]]
-name = "knowledge-subarea-storage-network"
-type = "knowledge"
-sub_area = "storage-network"
-target = "Topics/{topic}/knowledge/storage-network"
-
-[[rules]]
-name = "knowledge-subarea-cost"
-type = "knowledge"
-sub_area = "cost"
-target = "Topics/{topic}/knowledge/cost"
 
 [[rules]]
 name = "knowledge-subarea-foundation"
@@ -192,22 +150,9 @@ research_type = "paper"
 target = "Topics/{topic}/research/papers"
 
 [[rules]]
-name = "review-incident"
+name = "review"
 type = "review"
-review_type = "incident"
-target = "Topics/{topic}/research/reviews/incident"
-
-[[rules]]
-name = "review-project"
-type = "review"
-review_type = "project"
-target = "Topics/{topic}/research/reviews/project"
-
-[[rules]]
-name = "review-monthly"
-type = "review"
-review_type = "monthly"
-target = "Topics/{topic}/research/reviews/monthly"
+target = "Topics/{topic}/research/reviews"
 
 [[rules]]
 name = "output-qa"
@@ -228,12 +173,6 @@ artifact_type = "report"
 target = "Topics/{topic}/outputs/reports"
 
 [[rules]]
-name = "output-visualization"
-type = "output"
-artifact_type = "visualization"
-target = "Topics/{topic}/outputs/visualizations"
-
-[[rules]]
 name = "output-design-doc"
 type = "output"
 artifact_type = "design-doc"
@@ -246,22 +185,10 @@ artifact_type = "article"
 target = "Topics/{topic}/outputs/articles"
 
 [[rules]]
-name = "output-slides"
-type = "output"
-artifact_type = "slides"
-target = "Topics/{topic}/outputs/slides"
-
-[[rules]]
 name = "output-weekly"
 type = "output"
 artifact_type = "weekly"
 target = "Topics/{topic}/outputs/weekly"
-
-[[rules]]
-name = "output-memo"
-type = "output"
-artifact_type = "memo"
-target = "Topics/{topic}/outputs/memos"
 
 [[rules]]
 name = "output-content"
@@ -326,29 +253,14 @@ extensions = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"]
 target = "Topics/{topic}/raw/assets/images"
 
 [[asset_rules]]
-name = "asset-audio"
-extensions = [".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"]
-target = "Topics/{topic}/raw/assets/audio"
-
-[[asset_rules]]
 name = "asset-pdf"
 extensions = [".pdf"]
 target = "Topics/{topic}/raw/assets/pdf"
-
-[[asset_rules]]
-name = "asset-video"
-extensions = [".mp4", ".mov", ".mkv", ".webm", ".m4v"]
-target = "Topics/{topic}/raw/assets/video"
 
 [[asset_metadata_rules]]
 name = "asset-screenshot"
 asset_type = "screenshot"
 target = "Topics/{topic}/raw/assets/screenshots"
-
-[[asset_metadata_rules]]
-name = "asset-cover"
-asset_type = "cover"
-target = "Topics/{topic}/raw/assets/covers"
 
 [[asset_metadata_rules]]
 name = "asset-project"

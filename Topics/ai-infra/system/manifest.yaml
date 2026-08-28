@@ -9,6 +9,4 @@ sub_areas:
   - training
   - inference
   - mlops
-  - storage-network
-  - cost
   - foundation

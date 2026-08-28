@@ -9,10 +9,6 @@ topics:
     id: ai-infra
     path: /Topics/ai-infra
     status: active
-  self_media:
-    id: self-media
-    path: /Topics/self-media
-    status: archived
 
 canonical:
   synthesized_knowledge: markdown
@@ -21,8 +17,8 @@ canonical:
 
 entrypoints:
   agent: /AGENTS.md
-  human: /README.md
-  start_note: /Start Here.md
+  human: /使用指南.md
+  start_note: /Topics/ai-infra/README.md
 
 roots:
   core: /Core
@@ -51,13 +47,10 @@ note_types:
 output_artifact_types:
   - qa
   - health_report
-  - memo
   - report
-  - visualization
   - content
   - design-doc
   - article
-  - slides
   - weekly
 
 workflows:

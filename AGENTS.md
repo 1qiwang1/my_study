@@ -930,10 +930,10 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 
 > This block is generated from the live Vault. For mutable system facts, this block overrides stale examples elsewhere in this file. Do not edit inside these markers by hand.
 
-- Strong fingerprint: `5cf8e2bcdf9799022b3e0164d3cf7e93417eda736b3379b7afda3d2fbfed6d2b`
-- Public fingerprint: `34dcc7ef0b8b283df3f1d534c7eb3751daf8d689aecc7b53199f822aec1f0795`
+- Strong fingerprint: `125a033b331482dbf7c19eca8e408df5b9274d1f11ce3159f8707e419420df94`
+- Public fingerprint: `f7cff8b9f2ea3866939994977d316f84e8b1fbce9e82f3e5e54139669a04a98c`
 - Top-level domains: `Core, Topics, Sidecar`
-- Topics: `ai-infra, demo, self-media`
+- Topics: `ai-infra`
 
 ### Detected capabilities
 - Auto Router: detected
@@ -947,21 +947,14 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 - `raw + inbox_type=link` → `Topics/{topic}/raw/inbox/links`
 - `raw + inbox_type=scratch` → `Topics/{topic}/raw/inbox/scratch`
 - `raw + status=to-organize` → `Topics/{topic}/raw/inbox/to-organize`
-- `source + status=to-read` → `Topics/{topic}/sources/to-read`
 - `source + source_type=article` → `Topics/{topic}/sources/articles`
-- `source + source_type=community` → `Topics/{topic}/sources/community`
 - `source + source_type=github` → `Topics/{topic}/sources/github`
 - `source + source_type=official-doc` → `Topics/{topic}/sources/official-docs`
 - `source + source_type=paper` → `Topics/{topic}/sources/papers`
-- `source + source_type=product` → `Topics/{topic}/sources/product`
-- `source + source_type=report` → `Topics/{topic}/sources/reports`
-- `source + source_type=video` → `Topics/{topic}/sources/videos`
 - `knowledge + sub_area=compute` → `Topics/{topic}/knowledge/compute`
 - `knowledge + sub_area=training` → `Topics/{topic}/knowledge/training`
 - `knowledge + sub_area=inference` → `Topics/{topic}/knowledge/inference`
 - `knowledge + sub_area=mlops` → `Topics/{topic}/knowledge/mlops`
-- `knowledge + sub_area=storage-network` → `Topics/{topic}/knowledge/storage-network`
-- `knowledge + sub_area=cost` → `Topics/{topic}/knowledge/cost`
 - `knowledge + sub_area=foundation` → `Topics/{topic}/knowledge/foundation`
 - `type=knowledge` → `Topics/{topic}/knowledge`
 - `question + status=backlog` → `Topics/{topic}/questions/backlog`
@@ -972,18 +965,13 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 - `research + research_type=eval` → `Topics/{topic}/research/evals`
 - `research + research_type=experiment` → `Topics/{topic}/research/experiments`
 - `research + research_type=paper` → `Topics/{topic}/research/papers`
-- `review + review_type=incident` → `Topics/{topic}/research/reviews/incident`
-- `review + review_type=project` → `Topics/{topic}/research/reviews/project`
-- `review + review_type=monthly` → `Topics/{topic}/research/reviews/monthly`
+- `type=review` → `Topics/{topic}/research/reviews`
 - `output + artifact_type=qa` → `Topics/{topic}/outputs/qa`
 - `output + artifact_type=health` → `Topics/{topic}/outputs/health`
 - `output + artifact_type=report` → `Topics/{topic}/outputs/reports`
-- `output + artifact_type=visualization` → `Topics/{topic}/outputs/visualizations`
 - `output + artifact_type=design-doc` → `Topics/{topic}/outputs/design-docs`
 - `output + artifact_type=article` → `Topics/{topic}/outputs/articles`
-- `output + artifact_type=slides` → `Topics/{topic}/outputs/slides`
 - `output + artifact_type=weekly` → `Topics/{topic}/outputs/weekly`
-- `output + artifact_type=memo` → `Topics/{topic}/outputs/memos`
 - `output + artifact_type=content` → `Topics/{topic}/outputs/content`
 - `output + artifact_type=content + platform=wechat + status=final` → `Topics/{topic}/outputs/content/published/公众号`
 - `output + artifact_type=content + platform=xiaohongshu + status=final` → `Topics/{topic}/outputs/content/published/小红书`
@@ -995,11 +983,8 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 
 ### Asset routing
 - `extensions=.png,.jpg,.jpeg,.webp,.gif,.svg,.avif` → `Topics/{topic}/raw/assets/images`
-- `extensions=.mp3,.wav,.m4a,.aac,.flac,.ogg` → `Topics/{topic}/raw/assets/audio`
 - `extensions=.pdf` → `Topics/{topic}/raw/assets/pdf`
-- `extensions=.mp4,.mov,.mkv,.webm,.m4v` → `Topics/{topic}/raw/assets/video`
 - `asset_type=screenshot` → `Topics/{topic}/raw/assets/screenshots`
-- `asset_type=cover` → `Topics/{topic}/raw/assets/covers`
 - `asset_type=project` → `Topics/{topic}/raw/assets/projects`
 
 ### Core routing (promotion-protected)
@@ -1011,10 +996,10 @@ When system structure, routing rules, schemas, policies, workflows, templates, T
 - `core_kind=moc` → `Core/Indexes/MOCs`
 
 ### Installed system resources
-- Policies: `docs-sync-policy.md, evidence-policy.md, naming-policy.md, release-policy.md, review-policy.md, routing-policy.md`
-- Schemas: `common.schema.md, concept.schema.md, docs-sync.schema.md, entity.schema.md, health-report.schema.md, method-framework.schema.md, output.schema.md, qa.schema.md, question.schema.md, release.schema.md, research.schema.md, routing.schema.md, source.schema.md`
-- Workflows: `compile-topic.md, distill-output-to-knowledge.md, docs-sync.md, generate-output.md, health-check.md, ingest-source.md, promote-to-core.md, release-builder.md, research-question.md, route-knowledge.md`
-- Templates: `Concept.md, Entity.md, Health Report.md, Output.md, QA.md, Question.md, Research.md, Source.md, Universal New Object, ai-infra, self-media, web-clipper`
+- Policies: `docs-sync-policy.md, evidence-policy.md, naming-policy.md, review-policy.md, routing-policy.md`
+- Schemas: `common.schema.md, concept.schema.md, docs-sync.schema.md, entity.schema.md, health-report.schema.md, method-framework.schema.md, output.schema.md, qa.schema.md, question.schema.md, research.schema.md, routing.schema.md, source.schema.md`
+- Workflows: `compile-topic.md, distill-output-to-knowledge.md, docs-sync.md, generate-output.md, health-check.md, ingest-source.md, promote-to-core.md, research-question.md, route-knowledge.md`
+- Templates: `Concept.md, Entity.md, Health Report.md, Output.md, QA.md, Question.md, Research.md, Source.md, Universal New Object, ai-infra, web-clipper`
 
 ### Docs Sync behavior
 - Treat this AGENTS block as strong-sync.

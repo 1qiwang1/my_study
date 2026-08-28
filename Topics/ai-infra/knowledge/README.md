@@ -19,6 +19,6 @@
 - [[KNO-006 MoE 通信：All-to-All 与 AG-RS]]
 - [[KNO-007 KVCache 中心化解耦推理架构]]
 
-## compute / mlops / storage-network / cost
+## compute / mlops
 
 暂无综合知识页，待积累。

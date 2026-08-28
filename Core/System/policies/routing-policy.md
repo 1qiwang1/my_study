@@ -97,18 +97,13 @@ Do not encode semantic meaning only in filenames or folder location when metadat
 - `type: research`, `research_type: eval` -> `research/evals/`
 - `type: research`, `research_type: experiment` -> `research/experiments/`
 - `type: research`, `research_type: paper` -> `research/papers/`
-- `type: review`, `review_type: incident` -> `research/reviews/incident/`
-- `type: review`, `review_type: project` -> `research/reviews/project/`
-- `type: review`, `review_type: monthly` -> `research/reviews/monthly/`
+- `type: review` -> `research/reviews/`（`review_type` 写在元数据里）
 - `type: output`, `artifact_type: qa` -> `outputs/qa/`
 - `type: output`, `artifact_type: health` -> `outputs/health/`
 - `type: output`, `artifact_type: report` -> `outputs/reports/`
-- `type: output`, `artifact_type: visualization` -> `outputs/visualizations/`
 - `type: output`, `artifact_type: design-doc` -> `outputs/design-docs/`
 - `type: output`, `artifact_type: article` -> `outputs/articles/`
-- `type: output`, `artifact_type: slides` -> `outputs/slides/`
 - `type: output`, `artifact_type: weekly` -> `outputs/weekly/`
-- `type: output`, `artifact_type: memo` -> `outputs/memos/`
 - `type: content`, `status: draft` -> `outputs/content/`
 - `type: content`, `status: published` + platform -> platform-specific published folder
 
