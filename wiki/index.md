@@ -19,6 +19,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-01：新增 [[output/GIN-设备发起网络通信-深度分析]]（GPU-Initiated Networking for NCCL 深度分析，链接 [[raw/PDFs/2511.15076v2.pdf]]）
+- 2026-09-01：新增 [[output/DeepSeek-V3技术报告-深度分析]]（DeepSeek-V3 技术报告深度分析，链接 [[raw/PDFs/2412.19437v2.pdf]]）
 - 2026-09-01：摄入剪藏 [[raw/clippings/【NCCL】Ring Allreduce]]（ring 理论分析：通信下界/冗余=通信/延迟主导换 tree），新增 [[wiki/summaries/摘要-NCCL-Ring-Allreduce-剪藏]]，更新 [[wiki/concepts/通信/Ring AllReduce]]
 - 2026-09-01：摄入 raw/PDFs/（3 篇 arXiv 论文 + 6 本五道口沈腾「源码深度解读」：NCCL/DeepEP/vLLM/SGLang/Mooncake/Megatron-LM），新增 [[wiki/summaries/摘要-2026-09-01-Codex对话-NCCL-Ring-AllReduce-源码深读]]，更新 [[wiki/concepts/通信/Ring AllReduce]]、[[wiki/concepts/通信/NCCL 算法与协议]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]，新建 [[wiki/concepts/推理/SGLang 推理框架]]
 - 2026-08-25：[[wiki/summaries/摘要-2026-08-25-AGxLL_R固定与动态CTA分阶段对照]]（219固定1 CTA vs 211动态CTA，新增[[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]）
