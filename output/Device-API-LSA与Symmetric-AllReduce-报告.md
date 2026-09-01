@@ -133,73 +133,159 @@ AllReduce 有 5 个 symmetric kernel（`src/include/sym_kernels.h`）：
 5. LL kernel 附加条件：`nWorks == 1`（不做多任务分组）、buffer 注册或 `NCCL_SYM_NOWIN_ENABLE` 或用户强制 `NCCL_SYM_KERNEL`、`busBytes < 2GB`；
 6. 窗口不含 sysmem 段；多播路径还需 NVLS 支持 + CTK ≥ 12.1。
 
-### 4.3 Host 如何选型（`ncclSymkPickKernel`）
+### 4.3 Host 如何选型：成本模型详解（`ncclSymkPickKernel`）
 
-选型分两段：先算 **mask（候选集合）**，再对每个候选跑 **cost model** 比价。
+选型分两步：第一步确定**候选集合**（哪些 kernel 有资格），第二步用**成本模型**给每个候选估一个时间、再按 SM 占用修正，取最小者。成本模型本身只有一个总公式，下面先给公式，再逐项拆解"成本有哪几项、每项由什么组成、受什么影响"。
 
-#### ① 候选集合（`ncclSymkMask`，sym_kernels.cc L540）
+#### 4.3.1 总公式
+
+设消息大小 N（字节）、rank 数 n、候选 kernel k，估计时间：
+
+**T_k(N) = L_k + S( B_k(N) / W_k(c_k) − 1 )**
+
+其中每一项的含义：
+
+| 符号 | 名称 | 一句话解释 |
+| --- | --- | --- |
+| L_k | 固定启动延迟（baseLat） | 与数据量无关的固定开销 |
+| B_k(N) | 总线流量（busBytes） | 数据在瓶颈路径上被搬运的总字节数 |
+| W_k(c) | 有效带宽 | 随 CTA 数 c 增长、被硬件封顶的实际带宽 |
+| S(x) | 小消息修正（softplus） | 对"裸传输时间"的平滑修正 |
+| c_k | CTA 数（block 数） | 该 kernel 实际使用的线程块数 |
+
+两个辅助函数（源码原样，改成数学写法）：
+
+- **softmin**（平滑的"取小"）：softmin(x, cap, σ) = cap − σ·ln( 1 + (e^(cap/σ) − 1)·e^(−x/σ) )
+- **softplus**（平滑的"取正"）：S(x) = x（x ≥ 100 时），否则 S(x) = ln(1 + e^x)
+
+**有效带宽**：W_k(c) = softmin( c · s_k · m_k , p_k , s_k )，其中 s_k 是单 CTA 的 SM 搬运带宽，m_k 是 busMultiplier，p_k 是架构带宽上限。
+
+**最终选型**：k* = argmin_k  T_k(N) · (1 + 0.025 · c_k)
+
+下面把公式里的每一项拆开讲。
+
+---
+
+#### 4.3.2 成本第一项：固定启动延迟 L_k
+
+公式：L_k = 4.5µs（LL 系）/ 7.8µs（非 LL 系）——Hopper；Blackwell 更高：LL 系 AllReduce 11µs、非 LL 系 19.5µs（LL 的 AllGather 类 8.5µs）。
+
+- **是什么**：与消息大小完全无关的固定开销，对应 kernel 启动、会话（session）建立、第一轮同步/轮询就绪的时间。
+- **由什么组成**：kernel 启动 + 资源会话初始化 + 首个同步点（LL 系是"写第一槽并等标签"，非 LL 系是"等 LSA barrier 集合"）。
+- **影响因素**：
+  1. **协议族**：LL 系为什么低？LL"数据即同步"，没有跨 rank barrier，少一个等待回合；非 LL 系要先等所有 rank 的 CTA 到齐（LSA barrier）才开始干活，启动成本更高。
+  2. **架构代际**：Blackwell 的硬件延迟标定整体更大，所以 L 抬高一倍以上。
+  3. **kernel 类别**：同为 LL 系，AllGather 类（8.5µs）比 AllReduce 类（11µs）低，因为归约 kernel 的累加/标签检查逻辑更重。
+- **对选型的影响**：消息越小，L 占估计时间的比重越大 → 小消息天然偏向 L 小的 LL 系。
+
+---
+
+#### 4.3.3 成本第二项：总线流量 B_k(N)
+
+公式：B_k(N) = N · α_k(n)，其中 α_k 是"每 1 字节用户数据要经过瓶颈几次"。
+
+各 kernel 的 α_k（含 8 rank 时的数值与拆解）：
+
+| kernel | α_k 表达式 | 8 rank | 这个"几次"是怎么来的 |
+| --- | --- | --- | --- |
+| AGxLL_R | n × 9 | 72 | 每个 rank 的数据要复制给全部 n 个 rank（n 份，来自 nRanks×nBytes）；每份在 LL 路径上再乘折算系数 9 |
+| AGxLLMC_R | n × 9 | 72 | 同上（多播只改变"一条指令写多个 peer"，流量模型里仍按 n×9 计，便宜在带宽项） |
+| RSxLD_AGxST | 2(n−1)/n | 1.75 | 每个字节被 owner 读一次（RS）+ 写一次（AG）= 2 次，均摊到 n 个 owner 头上 ×(n−1)/n；与 Ring 相同 |
+| RSxTmaLD_AGxTmaST | 2(n−1)/n | 1.75 | 同上 |
+| RSxLDMC_AGxSTMC | 1/n + 1 | 1.125 | 多播读：一条指令当 n 份读，摊到每个 owner 只有 1/n；多播写：一次写所有 peer，贡献 1 |
+
+其中 AGxLL 的折算系数 **9（LL_BusFactor）** 要拆开看：9 = 2（线上冗余）× 4.5（处理折算）。
+
+- **2** 是实打实的字节膨胀：LL 槽 16B 只装 8B 数据，另一半是 epoch 标签——每传 8B 用户数据，线上实际走 16B。
+- **4.5** 是"等效"折算：LL kernel 没有 unroll、指令碎、还要轮询标签，同样的字节数比 SIMPLE 路径慢约 4.5 倍，所以按 4.5 倍流量计入。
+- 因此 B 是**等效流量**，不是真实搬了多少字节——模型用它来对比 kernel 之间的传输时间量级。
+
+- **影响因素**：
+  1. **算法拓扑**：one-shot（AGxLL）α 大、two-shot（RS+AG）α 小、多播 α 趋近 1——这是大消息切换 kernel 的根本原因。
+  2. **rank 数 n**：AGxLL 的 α 随 n 线性涨；two-shot 随 n 趋近 2；多播随 n 趋近 1。
+  3. **LL 打包效率**：16B/8B 的浪费，已折算进 9。
+- **对选型的影响**：消息越大，B 的差异越主导 → 大消息必然选 α 小的 two-shot/MC 系。
+
+---
+
+#### 4.3.4 成本第三项：有效带宽 W_k(c)
+
+公式：W_k(c) = softmin( c · s_k · m_k , p_k , s_k )
+
+参数（Hopper；Blackwell 括号内）：
+
+| 参数 | 取值 | 含义 |
+| --- | --- | --- |
+| c | 1 ~ min(maxCTAs, 64)；MC 变体上限 ⌈16/n⌉ | CTA 数 |
+| s_k（smBw） | AllReduce 65 GB/s（55）；其他 44 GB/s | 单个 CTA 的 SM 搬运带宽 |
+| m_k（busMultiplier） | AGxLLMC_R=1.1；RSxLDMC=n（8）；其余=1 | 多播对单 CTA 搬运能力的放大 |
+| p_k（peakBw） | 非 MC 320 GB/s（600）；MC 480 GB/s（1000） | 硬件聚合带宽上限 |
+
+- **是什么**：通信数据经过 SM 的 load/store 指令搬运时，实际能用的带宽。每多一个 CTA，就多一份"线程发 load/store"的能力，所以带宽随 c **线性增长**；但硬件（NVLink / 多播聚合）有物理上限，必须封顶。
+- **softmin 在干什么**：如果直接用 min(c·s·m, p)，带宽曲线在"刚好到峰值"那点有个硬折角——消息量扫过这个点时，选型可能先选 A、再跳 B、又跳回 A（抖动）。softmin 把折角磨圆，让切换渐进、可预测。
+- **影响因素**：
+  1. **CTA 数 c**：越多带宽越高，但受 4.3.6 的规则限制（够用就好）。
+  2. **smBw s**：取决于"是不是 AllReduce"（65 vs 44）和架构代际（Blackwell 55）。注意它标定的是 **SM 的搬运能力**，不是 NVLink 带宽——模型把"数据进出 SM"当作瓶颈路径来建模。
+  3. **busMultiplier m**：多播一条指令当 n 条用，等效放大单 CTA 搬运能力。RSxLDMC 的 m=n 是"物理真实"（一次多播读 = n 份）；AGxLLMC_R 的 m=1.1 是**刻意调参**——让 MC 版在带宽未饱和时刚好比非 MC 版便宜一点，否则没人会选它。
+  4. **peakBw p**：多播走 NVSwitch 聚合，硬件上限更高，所以 p 更大。
+- **对选型的影响**：CTA 不足时带宽是短板；CTA 够了之后被 p 封顶，此时比的就是 B 和 L。
+
+---
+
+#### 4.3.5 成本第四项：小消息修正 S(x)
+
+公式：S(x) = ln(1 + e^x)，其中 x = B_k(N) / W_k(c_k) − 1（单位 µs）。
+
+- x ≥ 0（大消息，裸传输时间 ≥ 1µs）：S(x) ≈ x，传输项 ≈ B/W − 1，**线性增长**；
+- x < 0（小消息，裸传输时间 < 1µs）：S(x) ≈ e^x → 0，但**最小不会归零**：x = −1 时 S = ln(1+e⁻¹) ≈ 0.31µs。
+
+- **是什么**：对"裸传输时间 B/W"的修正。直接写 B/W 的话，消息极小时传输项趋近 0，但实际最少也要一个"往返/轮询粒度"（数据要到对端、标签要被读到），不可能为 0。
+- **为什么减 1**：让 B/W 在 1µs 附近才开始"计费"——可以把 1µs 理解为单次传输的最小粒度；小于它的传输时间被压成常数托底，大于它才线性涨。
+- **为什么用 softplus 而不是 max(0, x)**：max 在 0 处有个硬折角，同样会引起选型抖动；softplus 是它的平滑近似（x 大时趋近 x，x 很负时趋近 e^x）。
+- **影响因素**：只有 B/W 与 1µs 的相对大小。大消息时该项主导并线性增长；小消息时它退化为常数。
+
+---
+
+#### 4.3.6 成本第五项：CTA 数 c_k 的确定
+
+规则（两步）：
+
+1. 先取上限：c_max = min(maxCTAs, 64)；MC 变体再压到 c_max = ⌈16/n⌉（Hopper 上 8 rank 就是 2）。
+2. 用 c_max 算出"峰值参考时间" T(c_max)，然后从 c = 1 往上找**最小的 c**，满足 T_k(c) ≤ 1.025 × T_k(c_max)（102.5% 容差）。
+
+- **是什么**：先假设用满 CTA，再往回找"少用几个 CTA 也不损失性能"——损失不超过 2.5% 就接受。
+- **为什么这样定**：带宽随 CTA 增加但边际收益递减；多占 SM 会挤掉同 GPU 上的计算 kernel，所以"够用就好"。
+- **影响因素**：
+  1. **maxCTAs**（用户配置）：上限越大，可选空间越大；
+  2. **消息大小**：消息越大，需要的 CTA 越多（才能进入 102.5% 容差）；
+  3. **MC 变体的 ⌈16/n⌉ 上限**：多播 kernel 的 CTA 被刻意限制，避免多播放大 + 过多 CTA 打爆资源。
+
+---
+
+#### 4.3.7 成本第六项：SM 占用惩罚与最终比价
+
+公式：Score_k = T_k(N) × (1 + 0.025 × c_k)
+
+- **是什么**：通信 kernel 每占一个 CTA，就给同 GPU 上的计算 kernel 少留一块 SM；每个 CTA 收 2.5% 的"占位税"。
+- **影响因素**：c_k（该 kernel 实际 CTA 数）。两个 kernel 估计时间相近时，CTA 多的会被惩罚掉——这是"通信给计算让路"的显式表达。
+- **最终选型**：k* = argmin_k Score_k（严格小于；同分时取候选集合中先枚举的 kernel，即 kernel id 更小的）。
+
+---
+
+#### 4.3.8 成本构成一图总结
 
 ```text
-kmask = kernelMask_coll(AllReduce) & kernelMask_user()   # 用户 NCCL_SYM_KERNEL 可强制
-# 架构/能力过滤：
-if !hasLsaMultimem:              kmask &= ~(STMC | LDMC)  # 多播 kernel（NVLS + lsa nRanks>2 + 非 cross-clique）
-if !hasLDMC(ty, red):            kmask &= ~LDMC           # f32/f64 仅 Sum/SumPostDiv；i32/u32/i64/u64/f16/bf16 另有 MinMax
-if nBusBytes >= 2GB:             kmask &= ~kernelMask_LL  # LL 用 32bit 计数（AllReduce 时 nBusBytes = 1×nBytes）
-if !(compCap>=100 && SYM_TMA):   kmask &= ~kernelMask_Tma # TMA 仅 sm_100+ 且 NCCL_SYM_TMA_ENABLE
-if lsa nRanks == nRanks:         kmask &= ~kernelMask_Gin # 单节点无 GIN
+一次 AllReduce 的估计时间
+= 启动延迟 L                       ← 协议族（LL/非 LL）× 架构代际
++ 传输时间 S(B/W − 1)              ← 总线流量 B = N × α(拓扑, rank数)
+                                     ÷ 有效带宽 W = softmin(CTA×smBw×m, peakBw)
+                                     （CTA 由 102.5% 容差规则决定）
+比价时再加：SM 占用惩罚 = 2.5% × CTA
 ```
 
-随后 `ncclSymkPickKernel`（L599）再叠加两个约束：
+**候选集合（哪些 kernel 有资格）**：先按硬件能力过滤——多播 kernel 需要 NVLS + LSA 多播组（`hasLsaMultimem`）；LDMC 还受数据类型/归约操作限制（f32/f64 仅 Sum/SumPostDiv）；TMA 需要 sm_100 + `NCCL_SYM_TMA_ENABLE`；LL 系在数据量 ≥2GB 时被排除（32bit 计数）；单节点排除 GIN。再按任务约束过滤——`nWorks > 1` 排除 LL（不支持分组）；AllReduce 且 send/recv buffer 未全部注册时只留 LL 系。
 
-```text
-if nWorks > 1: kmask &= ~kernelMask_LL                 # LL kernel 不支持分组
-if AllReduce 且 winRegType != SendRegRecvReg: kmask &= kernelMask_LL  # buffer 未全部注册只能走 LL
-```
-
-#### ② 成本模型（`queryModel_lsa`，L338）
-
-核心三件套（源码原样）：
-
-```text
-softmin(x, ceiling, softness) = ceiling − softness·log1p((exp(ceiling/softness)−1)·exp(−x/softness))
-softplus(x, softness)          = x,                      若 x/softness ≥ 100
-                               = softness·log1p(exp(x/softness))
-model(busBytes, baseLat, nBlocks, smBw, busMultiplier, peakBw):
-    bw  = softmin(nBlocks·smBw·busMultiplier, peakBw, smBw)
-    return baseLat + softplus(busBytes/bw − 1, 1)
-```
-
-含义：带宽随 block 数线性上涨（每块贡献 smBw）并 softmin 平滑封顶到 peakBw；传输项 `busBytes/bw` 用 softplus 抹平小消息折角（x<1µs 时渐进趋零，最小仍有 ≈0.31µs 余量）；`baseLat` 是固定启动延迟。
-
-**参数表**（`queryModel_lsa`，Hopper 列；Blackwell 括号内）：
-
-| kernel | busBytes（字节） | busMultiplier | baseLat | smBw | peakBw | nMaxBlocks |
-| --- | --- | --- | --- | --- | --- | --- |
-| AGxLL_R | `nRanks×nBytes×9`（LL_BusFactor） | 1 | 4.5µs（LL） | 65GB/s（AR） | 320GB/s | min(maxCTAs, 64) |
-| AGxLLMC_R | 同 AGxLL_R | 1.1（刻意压过非 MC） | 4.5µs | 65GB/s | 320GB/s | 同左 |
-| RSxLD_AGxST | `2×nBytes×(nRanks−1)/nRanks` | 1 | 7.8µs | 65GB/s | 320GB/s | 同左 |
-| RSxTmaLD_AGxTmaST | 同 RSxLD_AGxST | 1 | 19.5µs（Blackwell 非 LL 系） | 55GB/s | 600GB/s | 同左（仅 sm_100） |
-| RSxLDMC_AGxSTMC | `nBytes/nRanks + nBytes` | nRanks | 7.8µs | 65GB/s | 480GB/s | `ceil(16/nRanks)`（Hopper） |
-
-单位说明：`GBps = (1<<30)/1e6 = 1073.74`（字节/µs，即 GiB/s 换算），`busBytes/bw` 直接得 µs。`LL_BusFactor=9` 是经验系数：LL 槽 16B 只装 8B 数据（线上 2×）+ 指令碎 + 轮询 + 无 unroll 的时间折算。
-
-#### ③ block 数（CTA）与最终比价
-
-```text
-nMaxBlocks = min(maxCTAs, ncclSymkMaxBlocks=64)   # MC 变体再压到 ceil(16/nRanks)
-nMinBlocks = minCTAs（默认 CTA 策略下取 1）
-
-# 1) 先用 nMaxBlocks 算参考时间
-timeMax = model(busBytes, baseLat, nMaxBlocks, smBw, busMultiplier, peakBw)
-# 2) 从 nMinBlocks 向上找"最少的 block 数"：其时间 ≤ 1.025×timeMax
-for bn in [nMinBlocks, nMaxBlocks):
-    if model(busBytes, baseLat, bn, ...) ≤ 1.025×timeMax:  nBlocks = bn; break
-# 3) 横向比价：每个候选 kernel 用"带 SM 惩罚"的估计时间
-score = kTime × (1 + 2.5% × kBlocks)              # SM 惩罚：通信少占 SM，留给计算
-选 score 最小的 kernel（严格 <，同分取 mask 中先枚举者）
-```
-
-> 结论性规律：小消息 → LL 系（baseLat 4.5µs 占优）；大消息 → 2-Stage 系（busBytes 小、带宽利用率高）；多播可用时 MC 变体以更小 busBytes/更高 peakBw 胜出；TMA 只在 Blackwell 且开启 `NCCL_SYM_TMA_ENABLE` 时进入候选。
+> 结论性规律：小消息 → L 主导 → LL 系；大消息 → B/W 主导 → two-shot/MC 系；MC 系靠 α 小 + p 高 + 特殊 CTA 上限取胜；TMA 只在 Blackwell 且开启 `NCCL_SYM_TMA_ENABLE` 时进入候选。
 
 ### 4.4 建模算例：8 rank，4KB~64MB 两倍递增
 
