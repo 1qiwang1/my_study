@@ -3,11 +3,12 @@ title: DeepEP ElasticBuffer 与混合通信路径
 tags: [AI-Infra, 通信, DeepEP, NCCL, GIN, RDMA, NVLink]
 aliases: [DeepEP V2, ElasticBuffer, DeepEP hybrid dispatch]
 status: active
-last_reviewed: 2026-08-24
+last_reviewed: 2026-09-01
 sources:
   - raw/clippings/DeepEP 背景调研.md
   - raw/clippings/DeepEP 代码架构.md
   - raw/clippings/DeepEP RDMANVLinkGIN 通信流程.md
+  - raw/PDFs/DeepEP.pdf
 ---
 
 # DeepEP ElasticBuffer 与混合通信路径

@@ -3,9 +3,10 @@ title: Custom AllReduce (vLLM)
 tags: [AI-Infra, 通信, 推理]
 aliases: [vLLM Custom AR, 1-Stage AllReduce, 2-Stage AllReduce, one-shot, two-shot]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-01
 sources:
   - raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
+  - raw/PDFs/vLLM.pdf
 ---
 
 # Custom AllReduce (vLLM)

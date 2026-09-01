@@ -2,6 +2,7 @@
 title: 摘要 — Mooncake(KVCache-centric Disaggregated Architecture)
 tags: [AI-Infra, 推理, 论文, 摘要]
 source: raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
+also_source: raw/PDFs/2407.00079v4.pdf
 ingested: 2026-08-21
 ---
 

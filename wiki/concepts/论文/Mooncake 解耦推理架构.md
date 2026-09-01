@@ -3,9 +3,11 @@ title: Mooncake 解耦推理架构
 tags: [AI-Infra, 推理, 论文]
 aliases: [KVCache-centric, Prefill/Decode 解耦, Conductor]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-01
 sources:
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
+  - raw/PDFs/2407.00079v4.pdf
+  - raw/PDFs/Mooncake.pdf
 ---
 
 # Mooncake 解耦推理架构

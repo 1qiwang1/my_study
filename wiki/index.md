@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-01：摄入 raw/PDFs/（3 篇 arXiv 论文 + 6 本五道口沈腾「源码深度解读」：NCCL/DeepEP/vLLM/SGLang/Mooncake/Megatron-LM），新增 [[wiki/summaries/摘要-2026-09-01-Codex对话-NCCL-Ring-AllReduce-源码深读]]，更新 [[wiki/concepts/通信/Ring AllReduce]]、[[wiki/concepts/通信/NCCL 算法与协议]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]，新建 [[wiki/concepts/推理/SGLang 推理框架]]
 - 2026-08-25：[[wiki/summaries/摘要-2026-08-25-AGxLL_R固定与动态CTA分阶段对照]]（219固定1 CTA vs 211动态CTA，新增[[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]）
 - 2026-08-24:[[wiki/summaries/摘要-2026-08-24-Codex对话-合并访存Coalescing]](合并访存,新建 [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]])
 - 2026-08-24:[[wiki/summaries/摘要-Bank-Conflict-剪藏合集]](bank conflict 三篇,含来源纠错,更新 [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]])
@@ -59,7 +60,7 @@ tags: [AI-Infra, 索引]
 
 推理:
 
-- [[wiki/concepts/推理/LLM 推理延迟指标]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/推理/FlashAttention]]、[[wiki/concepts/推理/Prefill 与 Decode]]
+- [[wiki/concepts/推理/LLM 推理延迟指标]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/推理/FlashAttention]]、[[wiki/concepts/推理/Prefill 与 Decode]]、[[wiki/concepts/推理/SGLang 推理框架]]
 - [[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]](MoE 设备发起通信)
 
 论文(跨模块视图,卡片归入各主题模块):

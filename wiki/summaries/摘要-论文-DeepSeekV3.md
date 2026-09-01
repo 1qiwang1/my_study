@@ -2,6 +2,7 @@
 title: 摘要 — DeepSeek-V3 Technical Report
 tags: [AI-Infra, 训练, 论文, 摘要]
 source: raw/ai-infra/论文/DeepSeek-V3 Technical Report.md
+also_source: raw/PDFs/2412.19437v2.pdf
 ingested: 2026-08-21
 ---
 

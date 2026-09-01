@@ -3,9 +3,11 @@ title: NCCL 算法与协议
 tags: [AI-Infra, 通信, NCCL]
 aliases: [NCCL_ALGO, NCCL_PROTO]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-01
 sources:
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
+  - raw/PDFs/NCCL.pdf
+  - codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读
 ---
 
 # NCCL 算法与协议
@@ -14,15 +16,17 @@ sources:
 
 ## 核心要点
 
-7 种算法:
+传统路径 6 种算法 + 1 个单卡捷径（`src/device/all_reduce.h` / `onerank.cu`）：
 
 | 算法 | 说明 |
 | --- | --- |
-| TREE | 树形广播/规约,跨节点友好 |
-| RING | 环形,最常用 |
-| COLLNET_DIRECT / COLLNET_CHAIN | 集合网络(硬件加速)直连/链式 |
-| NVLS / NVLS_TREE | NVLink SHARP 加速及其树混合 |
-| PAT | 路径感知传输(Parallel Aggregate Transfer) |
+| RING | 环形两阶段流水（RS+AG），带宽最优、延迟随 n 线性；`runRing` |
+| TREE | 树上行归约+下行广播，延迟 O(log n)；`runTreeUpDown`（旧）/ `runTreeSplit`（线程劈半并行，默认） |
+| COLLNET_DIRECT | 网络参与归约，线程四组（scatter/reduce/gather/bcast），按 nHeads 轮转网卡头 |
+| COLLNET_CHAIN | 网络链式，半组上行归约、半组下行广播 |
+| NVLS | NVSwitch 多播（multimem），无 FIFO 信用，三线程组（scatter/gather/reduce） |
+| NVLS_TREE | 节点内 NVLS + 跨节点树 |
+| onerank | 单卡捷径，直接 memcpy，无调度 |
 
 3 种协议:
 
@@ -51,3 +55,4 @@ sources:
 ## 待深挖(知识缺口)
 
 - PAT 算法与 Tuner 插件的选择逻辑
+- 各算法"三层调度"（CBD 切分 / 算法步进 / 传输线程）的对照，见 [[wiki/summaries/摘要-2026-09-01-Codex对话-NCCL-Ring-AllReduce-源码深读]]

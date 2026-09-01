@@ -3,12 +3,14 @@ title: Ring AllReduce
 tags: [AI-Infra, 通信]
 aliases: [环形 AllReduce]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-01
 sources:
   - raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/ai-infra/集合通信库（CCL）/集合通信库基础知识.md
+  - raw/PDFs/NCCL.pdf
+  - codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读
 ---
 
 # Ring AllReduce
@@ -22,6 +24,15 @@ sources:
 - 弱点:步数随卡数线性增长,**小消息延迟高**
 - NCCL 中 Ring 的 busBytes 与 2-Stage 一致——它输在步数,不是带宽
 - 相关变体:Tree(步数少,适合大数据/跨节点)、PXN(机内聚合)
+
+### 源码层（runRing，NCCL 2.30.7，`src/device/all_reduce.h`）
+
+- **调度**：chunk 编号由 `modRanks(ringIx + nranks - j)` 决定；每 rank 序列 `r-1, r-2, ..., r-(n-2), r`（RS 阶段）→ `r-1, ..., r-(n-2), r-(n-1)`（AG 阶段）；kernel 共 2n-1 次 primitive 调用，其中发送/接收各 2(n-1) 次。
+- **阶段结构**：RS n-1 步 + 融合边界（收齐 chunk r → postOp 定稿 → 写 recvbuff → 推给 next）+ AG n-1 步。
+- **5 个 primitive**（genericOp 封装）：`directSend`（只发）、`directRecvReduceDirectSend`（收+归约+发）、`directRecvReduceCopyDirectSend(postOp)`（收+归约+定稿+写+发）、`directRecvCopyDirectSend`（收+写+发）、`directRecv`（只收）。"direct" 是否真直读直写由连接 flags 决定，普通路径仍走 FIFO。
+- **SIMPLE 传输**：每连接 8-step FIFO，`stepSize = buffSize/8`；ring chunk = 4 steps（2 slices × 2 steps），流水深度 2 chunk；发送等 `head+8` 信用，接收等 `tail`；post 线程先 fence 再发布，worker 与 post 分工。
+- **数据量**：每 rank 收发各 `2(n-1)/n × N`，全网流量 `2(n-1) × N`，带宽利用率 `n/(2(n-1))` → 大 n 趋近 50%。
+- **延迟模型**（`src/graph/tuning.cc`）：`nsteps = 2(n-1)`，`latency ≈ (nsteps-nInterSteps)·intraLat + nInterSteps·interLat`（allreduce 跨节点步数 `2(nNodes-1)`）；`busBw = nChannels × bw`，LL ×0.5、LL128 ×0.92。
 
 ## 图示
 
@@ -38,3 +49,4 @@ sources:
 ## 待深挖(知识缺口)
 
 - Ring 与 Tree 的切换阈值(代价模型)
+- Ring 的 8-step FIFO 信用窗口在超长消息下的吞吐边界实测

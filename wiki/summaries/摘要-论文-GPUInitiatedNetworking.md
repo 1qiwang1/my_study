@@ -2,6 +2,7 @@
 title: 摘要 — GPU-Initiated Networking for NCCL
 tags: [AI-Infra, 通信, 论文, 摘要]
 source: raw/ai-infra/论文/GPU-Initiated Networking for NCCL.md
+also_source: raw/PDFs/2511.15076v2.pdf
 ingested: 2026-08-21
 ---
 

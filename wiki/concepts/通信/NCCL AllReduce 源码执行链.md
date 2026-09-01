@@ -3,10 +3,12 @@ title: NCCL AllReduce 源码执行链
 tags: [AI-Infra, 通信, NCCL, 源码]
 aliases: [ncclAllReduce call chain, NCCL planner]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-01
 sources:
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
+  - raw/PDFs/NCCL.pdf
+  - codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读
 ---
 
 # NCCL AllReduce 源码执行链
@@ -32,6 +34,7 @@ ncclAllReduce
 - API 返回不代表 collective 完成；完成边界是同 stream 上的 event 或显式同步。
 - Ring 逻辑为 Reduce-Scatter + All-Gather，包含 `2*(nRanks-1)` 个步骤；设备 primitive 可融合阶段边界。
 - 算法与协议由拓扑、能力、消息量、注册状态、channel、配置和 tuner 共同约束，不是固定的大小阈值规则。
+- Ring 设备侧只用 5 个 genericOp 封装：`directSend` / `directRecvReduceDirectSend` / `directRecvReduceCopyDirectSend(postOp)` / `directRecvCopyDirectSend` / `directRecv`；模板参数 `<DirectRecv, DirectSend, Recv, Send, SrcBuf, DstBuf>` 决定"收/归约/写本地/发"的动作组合，`SrcBuf/DstBuf = Input(sendbuff)/Output(recvbuff)/-1`。
 
 ## 与其他概念的关系
 
@@ -48,4 +51,3 @@ ncclAllReduce
 ## 待深挖(知识缺口)
 
 - 按 NCCL 新版本复核 symmetric scheduler、work batch 和 proxy op 的字段与源码位置。
-

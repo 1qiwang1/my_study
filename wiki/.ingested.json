@@ -443,5 +443,116 @@
       "output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md"
     ],
     "note": "来源为2026-08-25 Codex对话及219固定1 CTA、211动态CTA实测；两主机对照仅用于机制分析；raw未修改"
+  },
+  "codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-09-01-Codex对话-NCCL-Ring-AllReduce-源码深读.md",
+    "concepts": [
+      "wiki/concepts/通信/Ring AllReduce.md",
+      "wiki/concepts/通信/NCCL 算法与协议.md",
+      "wiki/concepts/通信/NCCL AllReduce 源码执行链.md"
+    ],
+    "note": "来源为2026-09-01 Codex对话；基于本机 ~/Code/nccl 2.30.7 源码只读核对（runRing/genericOp/SIMPLE FIFO/数据量与延迟模型）；raw 未修改"
+  },
+  "raw/PDFs/2407.00079v4.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-Mooncake.md",
+    "concepts": [
+      "wiki/concepts/论文/Mooncake 解耦推理架构.md",
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "Mooncake 论文 arXiv v4（23 页）；既有摘要（2026-08-21）补充本 PDF 源"
+  },
+  "raw/PDFs/2412.19437v2.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-DeepSeekV3.md",
+    "concepts": [
+      "wiki/concepts/论文/DeepSeek-V3.md",
+      "wiki/concepts/论文/MLA 多头潜在注意力.md",
+      "wiki/concepts/论文/MTP 多 token 预测.md",
+      "wiki/concepts/论文/DualPipe 流水线调度.md"
+    ],
+    "note": "DeepSeek-V3 Technical Report arXiv v2（53 页）；补充 PDF 源"
+  },
+  "raw/PDFs/2511.15076v2.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-GPUInitiatedNetworking.md",
+    "concepts": [
+      "wiki/concepts/论文/GIN 设备发起网络通信.md"
+    ],
+    "note": "GPU-Initiated Networking for NCCL arXiv v2（13 页）；补充 PDF 源"
+  },
+  "raw/PDFs/NCCL.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-NCCL源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL.md",
+      "wiki/concepts/通信/Ring AllReduce.md",
+      "wiki/concepts/通信/NCCL 算法与协议.md",
+      "wiki/concepts/通信/NCCL AllReduce 源码执行链.md",
+      "wiki/concepts/通信/NCCL 内部机制与拓扑发现.md"
+    ],
+    "note": "五道口沈腾《NCCL 源码深度解读》基于 NCCL 2.30，13 章 804 页"
+  },
+  "raw/PDFs/DeepEP.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-DeepEP源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径.md",
+      "wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling.md",
+      "wiki/concepts/论文/DeepEP 通信内核.md",
+      "wiki/concepts/论文/GIN 设备发起网络通信.md"
+    ],
+    "note": "五道口沈腾《DeepEP 源码深度解读》基于 2.1.0，14 章 243 页"
+  },
+  "raw/PDFs/vLLM.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-vLLM源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/通信/Custom AllReduce (vLLM).md",
+      "wiki/concepts/推理/KV Cache.md",
+      "wiki/concepts/推理/Prefill 与 Decode.md"
+    ],
+    "note": "五道口沈腾《vLLM 源码深度解读》基于 v0.27.1，16 章 679 页"
+  },
+  "raw/PDFs/SGLang.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-SGLang源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/推理/SGLang 推理框架.md",
+      "wiki/concepts/推理/KV Cache.md",
+      "wiki/concepts/推理/MoE 通信.md"
+    ],
+    "note": "五道口沈腾《SGLang 源码深度解读》基于 v0.5.17，17 章 863 页；新建 SGLang 概念卡"
+  },
+  "raw/PDFs/Mooncake.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-Mooncake源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/论文/Mooncake 解耦推理架构.md",
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "五道口沈腾《Mooncake 源码深度解读》基于 v0.3.12.post1，10 章 450 页"
+  },
+  "raw/PDFs/Megatron-LM.pdf": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-论文-Megatron-LM源码深度解读.md",
+    "concepts": [
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/流水线并行.md",
+      "wiki/concepts/训练/数据并行.md",
+      "wiki/concepts/训练/序列并行.md"
+    ],
+    "note": "五道口沈腾《Megatron-LM 源码深度解读》基于 0.20.0，14 章 692 页"
   }
 }
