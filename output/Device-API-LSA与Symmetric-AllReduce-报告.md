@@ -28,12 +28,26 @@ NCCL 2.28 引入 **Device API（设备端 API）**，目标是让用户自己的
 
 ### 1.2 使用场景
 
+**训练 / 通用场景**
+
 - **计算通信融合**：如 rmsnorm + AllReduce 融合、GEMM tile 级归约，减少 kernel 边界与中间 HBM 往返；
 - **小消息低延迟**：TP 维度的 AllReduce、MoE 的 token 路由等，单次消息很小，延迟由步数和 host 开销主导；
 - **自定义通信模式**：Device API 提供的是构件（Reduce/Copy/远端读写/barrier），可拼装出 NCCL 没有现成实现的原语；
 - **跨节点设备发起通信**：MoE 的 All-to-All、KV Cache 传输等（GIN 路径）。
 
-> 正确评价指标是通信在模型关键路径上的**暴露时间**（TTFT/TPOT/P99/吞吐），而不是单独的 busbw。
+**推理场景（关键）**
+
+推理的延迟指标把通信开销"暴露"得很直接，Device API 的收益可以逐指标对应：
+
+| 推理指标 | 通信特征 | Device API 的作用/优势 |
+| --- | --- | --- |
+| **TTFT**（首 token 延迟） | prefill 阶段大 batch、长上下文，通信量大 | LSA/Multimem 的带宽利用 + tile 级计算通信融合，压 prefill 关键路径；LSA barrier 让跨 rank 同步与计算重叠 |
+| **TPOT / ITL**（每 token 生成时间） | decode 每步都做 TP AllReduce，消息小（几百 B~几十 KB）、频率高（每 token 一次） | 传统 host 发起模型下每步的 launch/同步/事件开销占比大；Device API 把通信内联进计算 kernel，直接压缩每 token 的通信暴露时间 |
+| **P99 尾部延迟** | 抖动来自 host 调度、阻塞同步 | 设备发起（GIN）消除 CPU 协调；LL 协议"数据即同步"无 barrier，少一个抖动源 |
+| **吞吐** | MoE 的 all-to-all（dispatch/combine）是每 token 必经路径 | GIN 设备发起 + 通信计算重叠：DeepEP 集成实测 token 路由延迟降 30~40%、重叠率 90%+ |
+| **KV Cache 传输** | prefill/decode 解耦（如 Mooncake）中 KV 迁移是 RDMA 大块传输 | GIN 单边 put/signal 减少 CPU 协调与中间拷贝 |
+
+> 结论：Device API 在推理侧的价值 = 把通信从"离散黑盒 kernel"变成"可重叠进计算的基本构件"，按指标对应——TTFT 看 prefill 通信融合、TPOT 看每 token 暴露时间、P99 看同步抖动、吞吐看 MoE 路由与重叠率。正确评价指标是通信在模型关键路径上的**暴露时间**，而不是单独的 busbw。
 
 ---
 
@@ -121,28 +135,103 @@ AllReduce 有 5 个 symmetric kernel（`src/include/sym_kernels.h`）：
 
 ### 4.3 Host 如何选型（`ncclSymkPickKernel`）
 
-```text
-kmask = ncclSymkMask(comm, coll, red, ty, nEltsMax)   # 架构/类型/大小过滤
-if nWorks > 1: kmask &= ~kernelMask_LL                 # LL kernel 不支持分组
-if AllReduce 且 winRegType != SendRegRecvReg: kmask &= kernelMask_LL
+选型分两段：先算 **mask（候选集合）**，再对每个候选跑 **cost model** 比价。
 
-对每个候选 k：
-  queryModel(comm, k, nBytes, &time, &nBlocks)
-  选 min( time × (1 + 2.5% × nBlocks) )               # SM 隐性惩罚
+#### ① 候选集合（`ncclSymkMask`，sym_kernels.cc L540）
+
+```text
+kmask = kernelMask_coll(AllReduce) & kernelMask_user()   # 用户 NCCL_SYM_KERNEL 可强制
+# 架构/能力过滤：
+if !hasLsaMultimem:              kmask &= ~(STMC | LDMC)  # 多播 kernel（NVLS + lsa nRanks>2 + 非 cross-clique）
+if !hasLDMC(ty, red):            kmask &= ~LDMC           # f32/f64 仅 Sum/SumPostDiv；i32/u32/i64/u64/f16/bf16 另有 MinMax
+if nBusBytes >= 2GB:             kmask &= ~kernelMask_LL  # LL 用 32bit 计数（AllReduce 时 nBusBytes = 1×nBytes）
+if !(compCap>=100 && SYM_TMA):   kmask &= ~kernelMask_Tma # TMA 仅 sm_100+ 且 NCCL_SYM_TMA_ENABLE
+if lsa nRanks == nRanks:         kmask &= ~kernelMask_Gin # 单节点无 GIN
 ```
 
-成本模型（`queryModel_lsa`，Hopper 参数）：
+随后 `ncclSymkPickKernel`（L599）再叠加两个约束：
 
-| kernel | busBytes | busMultiplier | baseLat | smBw | peakBw |
-| --- | --- | --- | --- | --- | --- |
-| AGxLL_R | `nRanks × nBytes × 9`（LL_BusFactor） | 1 | 4.5µs（LL） | 65GB/s（AR） | 320GB/s |
-| AGxLLMC_R | 同 AGxLL_R | 1.1（刻意压过非 MC） | 4.5µs | 65GB/s | 320GB/s |
-| RSxLD_AGxST | `2 × nBytes × (nRanks−1)/nRanks` | 1 | 7.8µs（非 LL） | 65GB/s | 320GB/s |
-| RSxLDMC_AGxSTMC | `nBytes/nRanks + nBytes` | nRanks | 7.8µs | 65GB/s | 480GB/s（Hopper） |
+```text
+if nWorks > 1: kmask &= ~kernelMask_LL                 # LL kernel 不支持分组
+if AllReduce 且 winRegType != SendRegRecvReg: kmask &= kernelMask_LL  # buffer 未全部注册只能走 LL
+```
 
-模型函数：`bw = softmin(nSM × smBw × busMultiplier, peakBw)`；`time = baseLat + softplus(busBytes/bw − 1)`；再用最少 block 数逼近峰值 102.5% 以内（`nBlocks` 也参与选型）。
+#### ② 成本模型（`queryModel_lsa`，L338）
 
-> 结论性规律：小消息 → AGxLL_R（LL 步数少、baseLat 低）；大消息 → RSxLD_AGxST（busBytes 小、带宽利用率高）；多播可用且大消息 → MC 变体。
+核心三件套（源码原样）：
+
+```text
+softmin(x, ceiling, softness) = ceiling − softness·log1p((exp(ceiling/softness)−1)·exp(−x/softness))
+softplus(x, softness)          = x,                      若 x/softness ≥ 100
+                               = softness·log1p(exp(x/softness))
+model(busBytes, baseLat, nBlocks, smBw, busMultiplier, peakBw):
+    bw  = softmin(nBlocks·smBw·busMultiplier, peakBw, smBw)
+    return baseLat + softplus(busBytes/bw − 1, 1)
+```
+
+含义：带宽随 block 数线性上涨（每块贡献 smBw）并 softmin 平滑封顶到 peakBw；传输项 `busBytes/bw` 用 softplus 抹平小消息折角（x<1µs 时渐进趋零，最小仍有 ≈0.31µs 余量）；`baseLat` 是固定启动延迟。
+
+**参数表**（`queryModel_lsa`，Hopper 列；Blackwell 括号内）：
+
+| kernel | busBytes（字节） | busMultiplier | baseLat | smBw | peakBw | nMaxBlocks |
+| --- | --- | --- | --- | --- | --- | --- |
+| AGxLL_R | `nRanks×nBytes×9`（LL_BusFactor） | 1 | 4.5µs（LL） | 65GB/s（AR） | 320GB/s | min(maxCTAs, 64) |
+| AGxLLMC_R | 同 AGxLL_R | 1.1（刻意压过非 MC） | 4.5µs | 65GB/s | 320GB/s | 同左 |
+| RSxLD_AGxST | `2×nBytes×(nRanks−1)/nRanks` | 1 | 7.8µs | 65GB/s | 320GB/s | 同左 |
+| RSxTmaLD_AGxTmaST | 同 RSxLD_AGxST | 1 | 19.5µs（Blackwell 非 LL 系） | 55GB/s | 600GB/s | 同左（仅 sm_100） |
+| RSxLDMC_AGxSTMC | `nBytes/nRanks + nBytes` | nRanks | 7.8µs | 65GB/s | 480GB/s | `ceil(16/nRanks)`（Hopper） |
+
+单位说明：`GBps = (1<<30)/1e6 = 1073.74`（字节/µs，即 GiB/s 换算），`busBytes/bw` 直接得 µs。`LL_BusFactor=9` 是经验系数：LL 槽 16B 只装 8B 数据（线上 2×）+ 指令碎 + 轮询 + 无 unroll 的时间折算。
+
+#### ③ block 数（CTA）与最终比价
+
+```text
+nMaxBlocks = min(maxCTAs, ncclSymkMaxBlocks=64)   # MC 变体再压到 ceil(16/nRanks)
+nMinBlocks = minCTAs（默认 CTA 策略下取 1）
+
+# 1) 先用 nMaxBlocks 算参考时间
+timeMax = model(busBytes, baseLat, nMaxBlocks, smBw, busMultiplier, peakBw)
+# 2) 从 nMinBlocks 向上找"最少的 block 数"：其时间 ≤ 1.025×timeMax
+for bn in [nMinBlocks, nMaxBlocks):
+    if model(busBytes, baseLat, bn, ...) ≤ 1.025×timeMax:  nBlocks = bn; break
+# 3) 横向比价：每个候选 kernel 用"带 SM 惩罚"的估计时间
+score = kTime × (1 + 2.5% × kBlocks)              # SM 惩罚：通信少占 SM，留给计算
+选 score 最小的 kernel（严格 <，同分取 mask 中先枚举者）
+```
+
+> 结论性规律：小消息 → LL 系（baseLat 4.5µs 占优）；大消息 → 2-Stage 系（busBytes 小、带宽利用率高）；多播可用时 MC 变体以更小 busBytes/更高 peakBw 胜出；TMA 只在 Blackwell 且开启 `NCCL_SYM_TMA_ENABLE` 时进入候选。
+
+### 4.4 建模算例：8 rank，4KB~64MB 两倍递增
+
+**假设**：Hopper（sm90）、单节点 8 卡 NVLink、NVLS 支持（`hasLsaMultimem=true`）、f32 Sum、send/recv buffer 均注册、`nWorks=1`、默认 CTA 策略（minCTAs=1、maxCTAs=64）、无 `NCCL_SYM_KERNEL/SYM_CTAS` 强制。TMA 变体在 sm90 被 mask 掉，不参与。
+
+逐档跑 `queryModel_lsa + ncclSymkPickKernel`（格子格式：`估计时间 µs / block 数`）：
+
+| 消息大小 | AGxLL_R | AGxLLMC_R | RSxLD_AGxST | RSxLDMC_AGxSTMC | **选中 kernel** | **CTA** |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4KB | 5.19 / 5 | 5.09 / 5 | 8.14 / 1 | 8.12 / 1 | AGxLLMC_R | 5 |
+| 8KB | 5.69 / 6 | 5.39 / 6 | 8.17 / 1 | 8.12 / 1 | AGxLLMC_R | 6 |
+| 16KB | 7.09 / 7 | 6.18 / 7 | 8.24 / 1 | 8.12 / 1 | AGxLLMC_R | 7 |
+| 32KB | 10.54 / 7 | 8.24 / 8 | 8.24 / 2 | 8.13 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 64KB | 17.57 / 7 | 12.93 / 8 | 8.42 / 2 | 8.16 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 128KB | 31.64 / 7 | 22.01 / 9 | 8.44 / 4 | 8.20 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 256KB | 59.77 / 7 | 40.51 / 9 | 8.80 / 5 | 8.32 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 512KB | 116.0 / 7 | 77.5 / 9 | 9.79 / 6 | 8.61 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 1MB | 228.6 / 7 | 151.5 / 9 | 12.28 / 7 | 9.45 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 2MB | 453.7 / 7 | 299.6 / 9 | 17.74 / 7 | 11.68 / 1 | RSxLDMC_AGxSTMC | 1 |
+| 4MB | 903.9 / 7 | 595.7 / 9 | 28.68 / 7 | 15.96 / 2 | RSxLDMC_AGxSTMC | 2 |
+| 8MB | 1804 / 7 | 1188 / 9 | 50.57 / 7 | 25.11 / 2 | RSxLDMC_AGxSTMC | 2 |
+| 16MB | 3605 / 7 | 2372 / 9 | 94.33 / 7 | 43.42 / 2 | RSxLDMC_AGxSTMC | 2 |
+| 32MB | 7206 / 7 | 4741 / 9 | 181.9 / 7 | 80.04 / 2 | RSxLDMC_AGxSTMC | 2 |
+| 64MB | 14409 / 7 | 9478 / 9 | 356.9 / 7 | 153.3 / 2 | RSxLDMC_AGxSTMC | 2 |
+
+**解读**：
+
+1. **≤16KB：LL 系（AGxLLMC_R）**。baseLat 4.5µs 压过 2-Stage 的 7.8µs，传输项还远未追上；MC 版靠 `busMultiplier=1.1` 在带宽未饱和时略占优（4KB 时 5.09 vs 5.19µs）。CTA 5~7 个是"102.5% 容差内最少 block"——小消息下 1 个 block 会差 2~4µs，不值得省。
+2. **≥32KB：RSxLDMC_AGxSTMC**。切换点由 busBytes 决定：LL 系每字节要过 `nRanks×9=72×`，2-Stage 只要 `2(n−1)/n=1.75×`，MC 更只有 `1/n+1=1.125×` 且 peakBw 480GB/s。32KB 起 LDMC 的估计时间反超。
+3. **CTA 数规律**：2-Stage 系 32KB~2MB 用 1 个 block（1 块即可进入 102.5% 容差）；4MB 起需要 2 个（LDMC 的 nMaxBlocks 上限就是 `ceil(16/8)=2`）；LL 系始终 7~9 个。若 maxCTAs 更小，block 数会被压更低、估计时间略升。
+4. **灵敏度**：若无 NVLS（`hasLsaMultimem=false`），MC 变体全部移出 mask，≤16KB 由 AGxLL_R 当选、≥32KB 由 RSxLD_AGxST 当选（每档约 +0.3~3µs）；若 buffer 未注册，整个 mask 只剩 LL 系。
+5. **这些是"相对比价"用的估计值**，绝对数值（尤其 baseLat）按架构标定，实测应以插桩为准（见 5.3/6.4）。
 
 ---
 
@@ -220,9 +309,13 @@ while (0 < nPacks) {
 - `store_sys_fenced`：storePack 全部落盘并 fence
 - `epoch_sync`：endEpoch 完成
 
-| 指标 | 理论值 | 实测值 | 备注 |
+| 指标 | 理论值（cost model，8 rank） | 实测值 | 备注 |
 | --- | --- | --- | --- |
-| 总延迟（8 rank，消息 X） | TBD | TBD | 含一次会话全部 epoch |
+| 总延迟 @4KB | 5.19µs（AGxLL_R）/ 5.09µs（AGxLLMC_R） | TBD | 含一次会话全部 epoch |
+| 总延迟 @8KB | 5.69 / 5.39µs | TBD | |
+| 总延迟 @16KB | 7.09 / 6.18µs | TBD | |
+| 总延迟 @32KB | 10.54 / 8.24µs | TBD | 32KB 起模型切到 2-Stage |
+| 总延迟 @64KB | 17.57 / 12.93µs | TBD | |
 | loadPack 阶段 | TBD | TBD | |
 | bcast 阶段（含 fence） | TBD | TBD | |
 | recvReduce 阶段（含轮询） | TBD | TBD | |
@@ -231,7 +324,7 @@ while (0 < nPacks) {
 | 单 epoch 时间 | TBD | TBD | |
 | polling round 数（recvReduce） | TBD | TBD | 首轮看不齐为正常 |
 | 有效带宽（busBytes/time） | TBD | TBD | busBytes = nRanks×nBytes×9 |
-| 消息大小扫描（1B~64KB） | TBD | TBD | 待补数据 |
+| 消息大小扫描（1B~64KB） | 见 4.4 表 | TBD | 待补数据 |
 | rank 数扫描（2/4/8） | TBD | TBD | 待补数据 |
 
 ---
@@ -287,16 +380,21 @@ for r = rank, rank+1, ...（环序）:
 
 ### 6.4 理论值 vs 实测值（预留）
 
-| 指标 | 理论值 | 实测值 | 备注 |
+| 指标 | 理论值（cost model，8 rank） | 实测值 | 备注 |
 | --- | --- | --- | --- |
-| 总延迟（8 rank，消息 X） | TBD | TBD | |
+| 总延迟 @128KB | 8.44µs（RSxLD）/ 8.20µs（LDMC） | TBD | |
+| 总延迟 @512KB | 9.79 / 8.61µs | TBD | |
+| 总延迟 @1MB | 12.28 / 9.45µs | TBD | |
+| 总延迟 @4MB | 28.68 / 15.96µs | TBD | LDMC 4MB 起 2 CTA |
+| 总延迟 @16MB | 94.33 / 43.42µs | TBD | |
+| 总延迟 @64MB | 356.9 / 153.3µs | TBD | |
 | RS 阶段（远端 load + 归约） | TBD | TBD | |
 | AG 阶段（远端 store） | TBD | TBD | |
 | LSA barrier 开销 | TBD | TBD | |
 | 单分片处理时间 | TBD | TBD | |
 | 有效带宽（busBytes/time） | TBD | TBD | busBytes = 2(n−1)/n×N |
-| 消息大小扫描（64KB~512MB） | TBD | TBD | 待补数据 |
-| 与 AGxLL_R 的交叉点（延迟曲线交点） | TBD | TBD | 选型切换点 |
+| 消息大小扫描（64KB~512MB） | 见 4.4 表 | TBD | 待补数据 |
+| 与 AGxLL_R 的交叉点（延迟曲线交点） | ≈16~32KB（8 rank） | TBD | 模型切换点 |
 
 ---
 
@@ -365,4 +463,5 @@ for r = rank, rank+1, ...（环序）:
 - [ ] AGxLL_R：各阶段耗时 / polling round / 消息大小与 rank 数扫描
 - [ ] RSxLD_AGxST：RS/AG 分阶段耗时 / barrier 开销 / 消息大小扫描
 - [ ] 两 kernel 的延迟交叉点（选型切换点）实测
+- [ ] 4.4 算例中模型估计值与实测的偏差（验证 baseLat/smBw/peakBw 标定）
 - [ ] （可选）AGxLLMC_R / RSxTmaLD_AGxTmaST / RSxLDMC 对照
