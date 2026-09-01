@@ -7,6 +7,7 @@ last_reviewed: 2026-09-01
 sources:
   - raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
+  - raw/clippings/【NCCL】Ring Allreduce.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/ai-infra/集合通信库（CCL）/集合通信库基础知识.md
   - raw/PDFs/NCCL.pdf
@@ -34,6 +35,13 @@ sources:
 - **数据量**：每 rank 收发各 `2(n-1)/n × N`，全网流量 `2(n-1) × N`，带宽利用率 `n/(2(n-1))` → 大 n 趋近 50%。
 - **延迟模型**（`src/graph/tuning.cc`）：`nsteps = 2(n-1)`，`latency ≈ (nsteps-nInterSteps)·intraLat + nInterSteps·interLat`（allreduce 跨节点步数 `2(nNodes-1)`）；`busBw = nChannels × bw`，LL ×0.5、LL128 ×0.92。
 
+### 理论性质（通信量 / 冗余 / 最优性）
+
+- **通信下界**：任何算法每设备至少发送 `(p-1)V/p`，ring 达到该下界（V 为单设备数据量，p 为设备数）。
+- **时间**：双工带宽 β 下每阶段 `(p-1)V/pβ`，大消息时 ≈ `V/β`，与 p 无关；但全网总通信量 `2(p-1)V` 与冗余显存均随 p 线性增长。
+- **冗余 = 通信**：reduce-scatter 省显存（每设备 V/p），allgather 造冗余（每设备 V），每设备冗余量恰好等于其通信量 `(p-1)V/p`。
+- **延迟主导换 tree**：V 小 / p 大时延迟项占优，ring 让位给树状算法（NCCL double-tree）；这也是 NCCL 同时实现 ring 与 tree 的原因。
+
 ## 图示
 
 ![[Assets/RingAllReduce.svg]]
@@ -50,3 +58,4 @@ sources:
 
 - Ring 与 Tree 的切换阈值(代价模型)
 - Ring 的 8-step FIFO 信用窗口在超长消息下的吞吐边界实测
+- 冗余显存与通信量等价关系在 NVLS（多播）下的表现是否不同

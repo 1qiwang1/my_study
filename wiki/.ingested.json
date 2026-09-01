@@ -554,5 +554,14 @@
       "wiki/concepts/训练/序列并行.md"
     ],
     "note": "五道口沈腾《Megatron-LM 源码深度解读》基于 0.20.0，14 章 692 页"
+  },
+  "raw/clippings/【NCCL】Ring Allreduce.md": {
+    "last_ingested": "2026-09-01",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-NCCL-Ring-Allreduce-剪藏.md",
+    "concepts": [
+      "wiki/concepts/通信/Ring AllReduce.md"
+    ],
+    "note": "cnblogs 剪藏（2025-10-09）理论分析：通信下界 (p-1)V/p、冗余=通信、延迟主导时换 tree"
   }
 }
