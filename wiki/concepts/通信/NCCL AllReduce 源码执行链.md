@@ -3,12 +3,13 @@ title: NCCL AllReduce 源码执行链
 tags: [AI-Infra, 通信, NCCL, 源码]
 aliases: [ncclAllReduce call chain, NCCL planner]
 status: active
-last_reviewed: 2026-09-01
+last_reviewed: 2026-09-03
 sources:
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/PDFs/NCCL.pdf
   - codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读
+  - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
 ---
 
 # NCCL AllReduce 源码执行链
@@ -39,6 +40,7 @@ ncclAllReduce
 ## 与其他概念的关系
 
 - API 入口:[[wiki/concepts/通信/NCCL]]、[[wiki/concepts/通信/NCCL Device API]]
+- Device/rank/stream 映射:[[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 - 算法:[[wiki/concepts/通信/Ring AllReduce]]、[[wiki/concepts/通信/NCCL 算法与协议]]
 - 选型:[[wiki/concepts/通信/NCCL 代价模型]]
 - 测试路径:[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]

@@ -563,5 +563,16 @@
       "wiki/concepts/通信/Ring AllReduce.md"
     ],
     "note": "cnblogs 剪藏（2025-10-09）理论分析：通信下界 (p-1)V/p、冗余=通信、延迟主导时换 tree"
+  },
+  "raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md": {
+    "last_ingested": "2026-09-03",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-09-03-CUDA-Stream与NCCL-Rank映射.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射.md",
+      "wiki/concepts/通信/NCCL AllReduce 源码执行链.md",
+      "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md"
+    ],
+    "note": "Codex 对话摄入：CUDA device/context、NCCL rank 与 CUDA Stream 的映射及完成边界"
   }
 }

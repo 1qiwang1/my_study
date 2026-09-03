@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-03：摄入 [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]]，新增 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] 与 [[wiki/summaries/摘要-2026-09-03-CUDA-Stream与NCCL-Rank映射]]
 - 2026-09-01：新增 [[output/GIN-设备发起网络通信-深度分析]]（GPU-Initiated Networking for NCCL 深度分析，链接 [[raw/PDFs/2511.15076v2.pdf]]）
 - 2026-09-01：新增 [[output/DeepSeek-V3技术报告-深度分析]]（DeepSeek-V3 技术报告深度分析，链接 [[raw/PDFs/2412.19437v2.pdf]]）
 - 2026-09-01：摄入剪藏 [[raw/clippings/【NCCL】Ring Allreduce]]（ring 理论分析：通信下界/冗余=通信/延迟主导换 tree），新增 [[wiki/summaries/摘要-NCCL-Ring-Allreduce-剪藏]]，更新 [[wiki/concepts/通信/Ring AllReduce]]
@@ -73,6 +74,7 @@ tags: [AI-Infra, 索引]
 CUDA / 基础:
 
 - [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]、[[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
+- [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
 - [[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
 - [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]]、[[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]、[[wiki/concepts/CUDA与GPU/SIMT 与 SIMD]]
@@ -121,6 +123,7 @@ CUDA / 基础:
 - [[wiki/concepts/训练/计算访存比]] — Roofline 模型在具体 GPU 上的量化应用
 
 **CUDA / GPU**
+- [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] — 对照当前 nccl-tests checkout 补 stream 创建、`startColl/completeColl` 与 Event 行号
 - [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]] — H20 上 8B/16B 访问的 bank 行为实测;padding/swizzle 取舍
 - [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]] — H20 扇区/缓存行粒度事务合并实测
 - [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]] — H20 P2P 确认与 pointer-chasing 实测

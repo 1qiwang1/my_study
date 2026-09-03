@@ -7,6 +7,7 @@
 - [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]
 - [[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
+- [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 - [[wiki/concepts/通信/PCIe 拓扑与通信性能]](多卡拓扑)
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
 - [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
@@ -21,9 +22,11 @@
 - [[raw/ai-infra/CUDA编程与GPU架构/GPGPU 编程模型与架构原理]]
 - [[raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化]](PCIe 拓扑实测)
 - [[raw/clippings/本机 Codex 工作内容摘录-2026-08-21]](H20、P2P 与计时工作)
+- [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]](device、rank 与 stream 的对应关系)
 - [[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]](分块矩阵乘与 bank 冲突)
 - [[raw/clippings/GPU 算子优化之 Bank Conflict详解]]、[[raw/clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
 
 ## 待深挖
 
 - volatile 与 acquire-release 的官方语义边界
+- 对照当前 nccl-tests 源码补齐 stream 创建和 Event 完成路径的行号

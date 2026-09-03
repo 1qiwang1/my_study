@@ -3,12 +3,13 @@ title: CUDA 编程要点
 tags: [AI-Infra, CUDA]
 aliases: [内存合并, Bank 冲突, Pinned Memory]
 status: active
-last_reviewed: 2026-08-24
+last_reviewed: 2026-09-03
 sources:
   - raw/ai-infra/CUDA编程与GPU架构/CUDA 编程.md
   - raw/ai-infra/算子/计算算子/Vector Addition.md
   - raw/ai-infra/算子/计算算子/Matrix Multiplication.md
   - raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md
+  - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
   - Codex 对话：2026-08-24 合并访存详解
 ---
 
@@ -34,6 +35,7 @@ sources:
 ## 与其他概念的关系
 
 - 模型:[[GPGPU 编程模型与架构]]
+- 异步执行队列:[[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 - 跨卡扩展:[[GPU P2P 内存访问与跨卡同步]]
 - 全局内存:[[合并访存 Coalescing]];共享内存:[[共享内存与 Bank 冲突]]
 

@@ -3,9 +3,10 @@ title: nccl-tests D0-D4 Device API 路径
 tags: [AI-Infra, 通信, NCCL, benchmark]
 aliases: [D0-D4, all_reduce_perf Device API]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-03
 sources:
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
+  - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
 ---
 
 # nccl-tests D0-D4 Device API 路径
@@ -28,6 +29,7 @@ sources:
 - D0 执行链:[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]
 - 能力检查:[[wiki/concepts/通信/NCCL 实验能力前置检查]]
 - 计时解释:[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
+- 多 GPU 执行队列:[[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 
 ## 应用/示例
 
@@ -36,4 +38,3 @@ sources:
 ## 待深挖(知识缺口)
 
 - 恢复前重新确认已暂停的 D1-D4 per-rank trace 方案和当前源码 diff。
-
