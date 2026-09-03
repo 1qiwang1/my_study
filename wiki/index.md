@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-03：生成 [[output/单机8卡-AllReduce-从Host到Device完整流程]]（串通 nccl-tests、NCCL Host planner、kernel launch、Ring channel/chunk 数据搬运、AGxLL_R 分支与完成语义）
 - 2026-09-03：摄入 [[raw/clippings/nccl-tests AllReduce 端到端测试流程]]，新增 [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] 与 [[wiki/summaries/摘要-2026-09-03-nccl-tests-AllReduce端到端流程]]
 - 2026-09-03：摄入 [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]]，新增 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] 与 [[wiki/summaries/摘要-2026-09-03-CUDA-Stream与NCCL-Rank映射]]
 - 2026-09-01：新增 [[output/GIN-设备发起网络通信-深度分析]]（GPU-Initiated Networking for NCCL 深度分析，链接 [[raw/PDFs/2511.15076v2.pdf]]）

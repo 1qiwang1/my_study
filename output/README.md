@@ -6,3 +6,7 @@
 
 - 从概念卡出发,附来源追溯
 - 精品文章可复制到 `raw/clippings/` 重新摄入,实现知识复利
+
+## 文档
+
+- [[output/单机8卡-AllReduce-从Host到Device完整流程]] — 从 nccl-tests、communicator 初始化、Host planner 到 Device Ring/AGxLL_R 数据搬运与完成语义
