@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-03：摄入 [[raw/clippings/nccl-tests AllReduce 端到端测试流程]]，新增 [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] 与 [[wiki/summaries/摘要-2026-09-03-nccl-tests-AllReduce端到端流程]]
 - 2026-09-03：摄入 [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]]，新增 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] 与 [[wiki/summaries/摘要-2026-09-03-CUDA-Stream与NCCL-Rank映射]]
 - 2026-09-01：新增 [[output/GIN-设备发起网络通信-深度分析]]（GPU-Initiated Networking for NCCL 深度分析，链接 [[raw/PDFs/2511.15076v2.pdf]]）
 - 2026-09-01：新增 [[output/DeepSeek-V3技术报告-深度分析]]（DeepSeek-V3 技术报告深度分析，链接 [[raw/PDFs/2412.19437v2.pdf]]）
@@ -50,6 +51,7 @@ tags: [AI-Infra, 索引]
 - [[wiki/concepts/通信/PCIe 拓扑与通信性能]]、[[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - [[wiki/concepts/通信/通信层次与硬件互联]]、[[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/NCCL 环境变量与调试]]
 - [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]、[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]、[[wiki/concepts/通信/NCCL 实验能力前置检查]]
+- [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 - [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
 - [[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]
 - [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]]
@@ -104,6 +106,7 @@ CUDA / 基础:
 各概念卡「待深挖」缺口汇总(2026-08-29,摄入/归档时持续更新):
 
 **通信 / NCCL**
+- [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] — 补当前 checkout 的 harness 行号、blocking/nonblocking 与 `agg_iters` 计时差异
 - [[wiki/concepts/通信/NCCL Device API]] — GIN backend 的 CPU progress 与硬件依赖矩阵;GPI vs GDAKI 能力对比
 - [[wiki/concepts/通信/NCCL]] — 多机 GIN / PXN 细节;NCCL 2.28 Copy Engine collectives
 - [[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]] — 多机 GIN 路径的 symmetric kernel

@@ -574,5 +574,17 @@
       "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md"
     ],
     "note": "Codex 对话摄入：CUDA device/context、NCCL rank 与 CUDA Stream 的映射及完成边界"
+  },
+  "raw/clippings/nccl-tests AllReduce 端到端测试流程.md": {
+    "last_ingested": "2026-09-03",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-09-03-nccl-tests-AllReduce端到端流程.md",
+    "concepts": [
+      "wiki/concepts/通信/nccl-tests AllReduce 端到端流程.md",
+      "wiki/concepts/通信/nccl-tests D0-D4 Device API 路径.md",
+      "wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射.md",
+      "wiki/concepts/通信/AllReduce.md"
+    ],
+    "note": "Codex 对话与既有源码分析摄入：以 AllReduce 串联 nccl-tests 初始化、warmup、BenchTime、collective、完成、校验和报告流程"
   }
 }

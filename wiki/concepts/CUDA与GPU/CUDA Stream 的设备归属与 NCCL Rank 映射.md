@@ -6,6 +6,7 @@ status: active
 last_reviewed: 2026-09-03
 sources:
   - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
+  - raw/clippings/nccl-tests AllReduce 端到端测试流程.md
 ---
 
 # CUDA Stream 的设备归属与 NCCL Rank 映射
@@ -53,6 +54,7 @@ GPU2/context2: stream2 -> rank2 AllReduce -> event2
 - 完成与计时:[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
 - NCCL 调用链:[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]
 - 测试框架:[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]
+- 端到端 Harness:[[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 
 ## 应用/示例
 
@@ -64,4 +66,3 @@ GPU2/context2: stream2 -> rank2 AllReduce -> event2
 
 - 对照当前 nccl-tests checkout，补充 stream 数组的创建、`startColl/completeColl` 和 CUDA Event 的准确源码行号。
 - 梳理同一 communicator 跨多个 stream 提交时 NCCL 版本相关的顺序约束与隐式 launch-order 行为。
-

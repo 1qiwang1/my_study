@@ -7,6 +7,7 @@ last_reviewed: 2026-09-03
 sources:
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
+  - raw/clippings/nccl-tests AllReduce 端到端测试流程.md
 ---
 
 # nccl-tests D0-D4 Device API 路径
@@ -25,6 +26,7 @@ sources:
 
 ## 与其他概念的关系
 
+- Harness 主流程:[[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 - 基准对象:[[wiki/concepts/通信/AllReduce]]、[[wiki/concepts/通信/NCCL Device API]]
 - D0 执行链:[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]
 - 能力检查:[[wiki/concepts/通信/NCCL 实验能力前置检查]]

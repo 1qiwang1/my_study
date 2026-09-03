@@ -3,11 +3,12 @@ title: AllReduce
 tags: [AI-Infra, 通信]
 aliases: [全归约]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-03
 sources:
   - raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/ai-infra/集合通信库（CCL）/集合通信库基础知识.md
+  - raw/clippings/nccl-tests AllReduce 端到端测试流程.md
 ---
 
 # AllReduce
@@ -40,6 +41,7 @@ sources:
 - 算法:[[Ring AllReduce]]、[[Custom AllReduce (vLLM)]]
 - 硬件加速:[[NVLink SHARP (NVLS)]]
 - 实现载体:[[NCCL]]
+- 基准流程:[[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 
 ## 待深挖(知识缺口)
 
