@@ -36,6 +36,9 @@ sources:
 - 核心对象:[[KV Cache]]
 - 指标:[[LLM 推理延迟指标]](TTFT/TBT SLO)
 - 对比:vLLM 耦合架构(基线)
+- 架构演进:[[PD 分离]](Mooncake 是 PD 分离的代表实现)、[[AF 分离]]
+- 硬件基础:[[NUMA 与 NUMA 亲和性]](拓扑感知路由与 KV 本地化)
+- 存储层:[[Mooncake 分层存储与硬件交互]](KV 在 HBM/DRAM/SSD/远程 SSD 的分层与搬家)
 
 ## 待深挖(知识缺口)
 

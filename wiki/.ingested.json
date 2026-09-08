@@ -586,5 +586,179 @@
       "wiki/concepts/通信/AllReduce.md"
     ],
     "note": "Codex 对话与既有源码分析摄入：以 AllReduce 串联 nccl-tests 初始化、warmup、BenchTime、collective、完成、校验和报告流程"
+  },
+  "raw/笔记同步助手/2026-09-06/大模型推理并行到底怎么分？一文讲清 TP、PP、DP、EP、CP.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理并行架构-TP-PP-DP-EP-CP.md",
+    "concepts": [
+      "wiki/concepts/训练/上下文并行 CP.md",
+      "wiki/concepts/训练/专家并行 EP.md",
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/数据并行.md",
+      "wiki/concepts/训练/流水线并行.md",
+      "wiki/concepts/推理/MoE 通信.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-07/从切 8 个 KV Heads 讲透 TP、DP 和 EP.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理并行架构-TP-PP-DP-EP-CP.md",
+    "concepts": [
+      "wiki/concepts/训练/专家并行 EP.md",
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/数据并行.md"
+    ],
+    "note": "MiMo-V2.5-Pro 128Q/8KV GQA 的 TP8/TP16 约束与 checkpoint 合同、DP Attention"
+  },
+  "raw/笔记同步助手/2026-09-07/一文讲透大模型并行推理架构.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理并行架构-TP-PP-DP-EP-CP.md",
+    "concepts": [
+      "wiki/concepts/训练/专家并行 EP.md",
+      "wiki/concepts/训练/上下文并行 CP.md",
+      "wiki/concepts/推理/PD 分离.md",
+      "wiki/concepts/推理/AF 分离.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-02/Megatron 核心十问 07｜CP.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理并行架构-TP-PP-DP-EP-CP.md",
+    "concepts": [
+      "wiki/concepts/训练/上下文并行 CP.md"
+    ],
+    "note": "Ring CP / Ulysses CP / online softmax / GQA+CP 通信量"
+  },
+  "raw/笔记同步助手/2026-09-07/PD分离（Prefill‑Decode Disaggregation）技术详细分析.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-PD分离与AF分离.md",
+    "concepts": [
+      "wiki/concepts/推理/PD 分离.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-07/从 1-3 到 3-1：PD 分离配比选型逻辑分析.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-PD分离与AF分离.md",
+    "concepts": [
+      "wiki/concepts/推理/PD 分离.md"
+    ],
+    "note": "P:D 配比公式、六环节性能链、Little's Law、512 卡落位规则"
+  },
+  "raw/笔记同步助手/2026-09-07/PD 分离之后，Attention-FFN（AF）分离为什么又火了？.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-PD分离与AF分离.md",
+    "concepts": [
+      "wiki/concepts/推理/AF 分离.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Roofline与Prefill-Decode瓶颈.md",
+    "concepts": [
+      "wiki/concepts/算子/Roofline 模型.md",
+      "wiki/concepts/推理/Prefill 与 Decode.md",
+      "wiki/concepts/训练/计算访存比.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Roofline与Prefill-Decode瓶颈.md",
+    "concepts": [
+      "wiki/concepts/算子/Roofline 模型.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-07/超轻量AI Infra 入门教程02——kv cache(1).md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-KV-Cache显存与实现.md",
+    "concepts": [
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "Qwen3-0.6B 手写 KV Cache 实现、GQA、RoPE 位置、显存公式、3080Ti 实验"
+  },
+  "raw/笔记同步助手/2026-09-02/KV Cache ：显存吃光.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-KV-Cache显存与实现.md",
+    "concepts": [
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "KV 显存公式、GQA/MQA/MLA、PagedAttention、量化/offload"
+  },
+  "raw/笔记同步助手/2026-09-07/写在理解 Mooncake 拓扑感知路由之前：彻底理解 NUMA 和 NUMA 亲和性（每一名AI Infra都应该了解的底层原理）.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-NUMA与NUMA亲和性.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性.md",
+      "wiki/concepts/论文/Mooncake 解耦推理架构.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-02/CUDA编程：规约（Reduce）算子.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-CUDA-Reduce规约算子.md",
+    "concepts": [
+      "wiki/concepts/算子/规约 Reduce 算子.md"
+    ]
+  },
+  "raw/笔记同步助手/2026-09-04/2026 AI Infra 研究方向分析.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-AI-Infra研究方向分析.md",
+    "concepts": [],
+    "note": "NSDI'26/OSDI'26 论文方向聚类综述,作为知识缺口线索"
+  },
+  "raw/笔记同步助手/2026-09-02/同步助手_2026-09-02.md": {
+    "last_ingested": "2026-09-07",
+    "times_ingested": 1,
+    "empty": true,
+    "note": "原文仅有聊天开场消息,无正文内容"
+  },
+  "raw/clippings/zero-to-sglang-第2章-推理入门.md": {
+    "last_ingested": "2026-09-08",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-zero-to-sglang-推理入门.md",
+    "concepts": [
+      "wiki/concepts/推理/Prefill 与 Decode.md",
+      "wiki/concepts/算子/Roofline 模型.md"
+    ],
+    "note": "Datawhale zero-to-sglang 第2章：训练vs推理、Prefill/Decode FLOPs与内存、Roofline、Agent/多轮对话场景；原文图片未下载"
+  },
+  "raw/笔记同步助手/2026-09-08/为什么会有 Grouped GEMM.md": {
+    "last_ingested": "2026-09-08",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Grouped-GEMM.md",
+    "concepts": [
+      "wiki/concepts/算子/Grouped GEMM.md"
+    ],
+    "note": "Batch GEMM padding 浪费、LLM 推理变长分组来源(Prefill/Decode)、A100 MMA vs H20 WGMMA/SwapAB"
+  },
+  "raw/笔记同步助手/2026-09-08/大模型推理面试之卡间互联.md": {
+    "last_ingested": "2026-09-08",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-卡间互联与超节点.md",
+    "concepts": [
+      "wiki/concepts/通信/卡间互联与超节点.md"
+    ],
+    "note": "NVLink/NVSwitch/PCIe 层级、超节点 Scale-up、昇腾 HCCS、集合通信量、TP/EP 通信瓶颈"
+  },
+  "raw/笔记同步助手/2026-09-08/Mooncake 硬件交互：KV Cache 如何在 GPU、DRAM 与 SSD 之间-搬家-.md": {
+    "last_ingested": "2026-09-08",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Mooncake分层存储与硬件交互.md",
+    "concepts": [
+      "wiki/concepts/通信/Mooncake 分层存储与硬件交互.md",
+      "wiki/concepts/论文/Mooncake 解耦推理架构.md",
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "存储器不可能三角、memfd_create+大页、Pinned/io_uring/SPDK、多硬件适配、三原则"
   }
 }

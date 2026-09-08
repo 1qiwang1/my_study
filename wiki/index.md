@@ -19,6 +19,9 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-08：摄入 `raw/笔记同步助手/2026-09-08/`（3 篇）。新建 [[wiki/concepts/算子/Grouped GEMM]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]；更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/通信层次与硬件互联]]
+- 2026-09-08：摄入 [[raw/clippings/zero-to-sglang-第2章-推理入门]]（Datawhale zero-to-sglang 课程），更新 [[wiki/concepts/推理/Prefill 与 Decode]]（步间串行/步内并行、训练 vs 推理成本、Prefill/Decode FLOPs 与内存流量）、[[wiki/concepts/算子/Roofline 模型]]（GEMM AI 推导 + LLaMA-7B@A100 实例），新增 [[wiki/summaries/摘要-zero-to-sglang-推理入门]]
+- 2026-09-07：摄入 `raw/笔记同步助手/`（14 篇,推理并行 TP/PP/DP/EP/CP、PD 分离、AF 分离、KV Cache、NUMA、Roofline、CUDA Reduce、2026 AI Infra 研究方向）。新建 [[wiki/concepts/训练/上下文并行 CP]]、[[wiki/concepts/训练/专家并行 EP]]、[[wiki/concepts/推理/PD 分离]]、[[wiki/concepts/推理/AF 分离]]、[[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]、[[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/算子/规约 Reduce 算子]]；更新 KV Cache、Prefill 与 Decode、计算访存比、MoE 通信、Mooncake
 - 2026-09-03：生成 [[output/单机8卡-AllReduce-从Host到Device完整流程]]（串通 nccl-tests、NCCL Host planner、kernel launch、Ring channel/chunk 数据搬运、AGxLL_R 分支与完成语义）
 - 2026-09-03：摄入 [[raw/clippings/nccl-tests AllReduce 端到端测试流程]]，新增 [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] 与 [[wiki/summaries/摘要-2026-09-03-nccl-tests-AllReduce端到端流程]]
 - 2026-09-03：摄入 [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]]，新增 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] 与 [[wiki/summaries/摘要-2026-09-03-CUDA-Stream与NCCL-Rank映射]]
@@ -51,6 +54,7 @@ tags: [AI-Infra, 索引]
 - [[wiki/concepts/通信/Custom AllReduce (vLLM)]]、[[wiki/concepts/通信/NVLink SHARP (NVLS)]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
 - [[wiki/concepts/通信/PCIe 拓扑与通信性能]]、[[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - [[wiki/concepts/通信/通信层次与硬件互联]]、[[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/NCCL 环境变量与调试]]
+- [[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]
 - [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]、[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]、[[wiki/concepts/通信/NCCL 实验能力前置检查]]
 - [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 - [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
@@ -63,11 +67,13 @@ tags: [AI-Infra, 索引]
 训练:
 
 - [[wiki/concepts/训练/张量并行]]、[[wiki/concepts/训练/序列并行]]、[[wiki/concepts/训练/数据并行]]、[[wiki/concepts/训练/流水线并行]]、[[wiki/concepts/训练/分布式训练进程组]]
+- [[wiki/concepts/训练/上下文并行 CP]]、[[wiki/concepts/训练/专家并行 EP]]
 - [[wiki/concepts/训练/激活重计算]]、[[wiki/concepts/训练/计算访存比]]
 
 推理:
 
 - [[wiki/concepts/推理/LLM 推理延迟指标]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/推理/FlashAttention]]、[[wiki/concepts/推理/Prefill 与 Decode]]、[[wiki/concepts/推理/SGLang 推理框架]]
+- [[wiki/concepts/推理/PD 分离]]、[[wiki/concepts/推理/AF 分离]]
 - [[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]](MoE 设备发起通信)
 
 论文(跨模块视图,卡片归入各主题模块):
@@ -81,6 +87,8 @@ CUDA / 基础:
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
 - [[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
 - [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]]、[[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]、[[wiki/concepts/CUDA与GPU/SIMT 与 SIMD]]
+- [[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]、[[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/算子/规约 Reduce 算子]]
+- [[wiki/concepts/算子/Grouped GEMM]]
 - [[wiki/concepts/Transformer 模型/Transformer 架构]]、[[wiki/concepts/Transformer 模型/模型量化与剪枝]]
 
 ## 标签聚合

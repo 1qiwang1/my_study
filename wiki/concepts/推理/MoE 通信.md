@@ -54,6 +54,7 @@ sources:
 - 原语:[[AllReduce]](RS 是其阶段)、[[集合通信原语]]
 - 场景:[[DeepSeek-V3]](MoE 训练通信)、[[GIN 设备发起网络通信]](DeepEP 集成)
 - 内核实现:[[DeepEP 通信内核]]、[[NCCL EP]](LL/HT 两种算法模式)
+- 并行策略:[[专家并行 EP]](EP 切专家,All-to-All 是其通信瓶颈)
 
 ## 待深挖(知识缺口)
 
