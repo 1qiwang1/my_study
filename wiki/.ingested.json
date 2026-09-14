@@ -771,6 +771,12 @@
       "wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程.md",
       "wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署.md"
     ],
+    "artifacts": [
+      "output/Device-API-LSA与Symmetric-AllReduce-报告.md",
+      "output/nccl-allreduce-model-vs-measured.html",
+      "output/agxll-r-cost-model-fit.html",
+      "output/rsxld-agxst-cost-model-fit.html"
+    ],
     "note": "NCCL 2.30.7 H20 8-rank symmetric AllReduce：原模型、CTA/launch 区分、路径与活跃 Warp 带宽校准、部署模型及五轮 OOP/IP 独立验证"
   }
 }

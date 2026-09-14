@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-14：更新 [[output/Device-API-LSA与Symmetric-AllReduce-报告]]，增补 AGxLL_R/RSxLD_AGxST 有效 Warp 与路径带宽模型、部署验证，并嵌入三份交互式 HTML 图表
 - 2026-09-14：摄入 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]]，新增 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] 与 [[wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new]]；更新 [[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]、[[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]]
 - 2026-09-08：摄入 `raw/笔记同步助手/2026-09-08/`（3 篇）。新建 [[wiki/concepts/算子/Grouped GEMM]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]；更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/通信层次与硬件互联]]
 - 2026-09-08：摄入 [[raw/clippings/zero-to-sglang-第2章-推理入门]]（Datawhale zero-to-sglang 课程），更新 [[wiki/concepts/推理/Prefill 与 Decode]]（步间串行/步内并行、训练 vs 推理成本、Prefill/Decode FLOPs 与内存流量）、[[wiki/concepts/算子/Roofline 模型]]（GEMM AI 推导 + LLaMA-7B@A100 实例），新增 [[wiki/summaries/摘要-zero-to-sglang-推理入门]]

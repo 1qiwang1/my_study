@@ -2,7 +2,7 @@
 title: NCCL Device API 与 LSA —— AllReduce Symmetric Kernel 深度报告
 tags: [AI-Infra, 通信, NCCL, Device-API, LSA, Symmetric-Kernel, AGxLL_R, RSxLD_AGxST, 报告]
 status: active
-last_reviewed: 2026-09-01
+last_reviewed: 2026-09-14
 source_version: NCCL 2.30.7（~/Code/nccl，nccl4py-v0.3.1）
 ---
 
@@ -10,6 +10,7 @@ source_version: NCCL 2.30.7（~/Code/nccl，nccl4py-v0.3.1）
 
 > 基于本机 NCCL 2.30.7 源码只读核对（`src/device/symmetric/all_reduce.cuh`、`src/sym_kernels.cc`、`src/scheduler/symmetric_sched.cc`、`src/include/nccl_device/impl/ll_a2a__funcs.h` 等），与知识库卡片交叉引用。
 > 实测数据部分**预留占位**，待后续提供数据后回填。
+> 2026-09-14 增补：依据 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]] 追加 H20 8-rank 实测、基础/部署模型修正和交互图表；原有正文与历史理论表保留，便于对照。
 
 ---
 
@@ -413,6 +414,39 @@ while (0 < nPacks) {
 | 消息大小扫描（1B~64KB） | 见 4.4 表 | TBD | 待补数据 |
 | rank 数扫描（2/4/8） | TBD | TBD | 待补数据 |
 
+#### 5.3.1 新增：AGxLL_R 实测与通信量修正
+
+新增实测覆盖 4 B–64 MB，不区分 OOP/IP 时取两者算术平均。原模型在 16 KB 以后整体高估，根因不是单独的 `peakBw` 偏差，而是 `9 × nRanks × N` 把随数据量增长的工作量放大过多，并且没有显式表示实际 CTA 分片和有效数据 Warp。
+
+对于 8 rank，按 LL 数据布局与实际发送方向，等效总线通信量改为：
+
+$$
+V_{AG}(N)=2(nRanks-1)N=14N
+$$
+
+这里 2 来自 8 B payload 对应 16 B LL record，`nRanks-1=7` 来自向其余 rank 广播；接收规约侧不能再重复计一次通信量。
+
+单 CTA 受控测试中，数据量和有效 Warp 数同时增加，得到以下总线带宽：
+
+| 数据量/rank | 有效数据 Warp | 总线带宽 |
+| --- | ---: | ---: |
+| 1 KB | 4 | 8.764 GB/s |
+| 2 KB | 8 | 14.420 GB/s |
+| 3 KB | 12 | 18.354 GB/s |
+| 4 KB | 16 | 21.154 GB/s |
+
+因此，21.154 GB/s 只能看作本组测试中“1 CTA、16 个有效数据 Warp”的测点，不能推广成恒定的单 CTA 带宽。基础模型可写成：
+
+$$
+\hat T_{AG}=L_{AG}+\frac{2(nRanks-1)N}{W_{AG,eff}(N,B_{launch},w)}
+$$
+
+交互图可调 `baseLat`、`peakBw` 和通信量系数，用于观察原模型与实测曲线的差异：
+
+[单独打开 AGxLL_R 交互拟合](agxll-r-cost-model-fit.html)
+
+<iframe src="./agxll-r-cost-model-fit.html" title="AGxLL_R Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+
 ---
 
 ## 6. Kernel 二：RSxLD_AGxST（AllReduce_RSxLD_AGxST）
@@ -482,6 +516,39 @@ for r = rank, rank+1, ...（环序）:
 | 消息大小扫描（64KB~512MB） | 见 4.4 表 | TBD | 待补数据 |
 | 与 AGxLL_R 的交叉点（延迟曲线交点） | ≈16~32KB（8 rank） | TBD | 模型切换点 |
 
+#### 6.4.1 新增：RSxLD_AGxST 路径、有效 Warp 与实测偏差
+
+RS 原模型在 16 KB–8 MB 低估耗时。单独降低 `peakBw` 可以改变大消息斜率，却无法同时拟合 16 KB 以下和中间区间，因为实际执行并非一条统一带宽路径：
+
+- `Deep16`：每 Warp 每轮覆盖 `32 × 4 × 16 = 2048 B` 逻辑数据；
+- `Deep4`：每 Warp每轮覆盖 `32 × 4 × 4 = 512 B`；
+- `Ends`：处理对齐前缀、尾部及不能进入 Deep 的剩余数据。
+
+以 16 KB、8 rank、1 CTA 为例，Deep16 的最小完整处理量为 64 KB，因此实际进入 Deep4。全局需要 32 份 Warp 工作，均分到 8 rank 后，每 CTA 只有 4 个 Warp 真正承担数据。启动了 512 线程的 CTA，不代表 16 个 Warp 都能贡献数据带宽。
+
+Ends-only 对照表明路径收益随消息量改变：16 KB、32 KB 全部走 Ends 时分别比正常 Deep4 路径低 17.5%、14.3%；而 1–8 MB 禁用 Deep 后明显变慢。Deep 路径同时存在小消息启动成本和大消息吞吐收益。
+
+受控测试进一步显示带宽是 `(路径, CTA 数, 有效数据 Warp 数)` 的函数。以 1 CTA 为例：
+
+| 有效数据 Warp/CTA | Ends | Deep4 | Deep16 |
+| ---: | ---: | ---: | ---: |
+| 4 | 4.92 GB/s | 6.82 GB/s | 10.11 GB/s |
+| 8 | 9.78 GB/s | 13.55 GB/s | 19.82 GB/s |
+| 16 | 19.19 GB/s | 26.56 GB/s | 37.62 GB/s |
+
+因此基础模型按路径拆分：
+
+$$
+t_{data}=\sum_{p\in\{Deep16,Deep4,Ends\}}\frac{1.75S_p}{W_p(B,w_p)},\qquad
+\hat T_{RS}=7.8+softplus(t_{data}-1,1)
+$$
+
+完整部署模型还会加入 Deep4/Deep16 启动项。交互图保留简单三参数形式，便于直观看到仅调整 `baseLat`、`peakBw` 和数据量系数时仍无法覆盖路径切换：
+
+[单独打开 RSxLD_AGxST 交互拟合](rsxld-agxst-cost-model-fit.html)
+
+<iframe src="./rsxld-agxst-cost-model-fit.html" title="RSxLD_AGxST Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+
 ---
 
 ## 7. AGxLL_R vs RSxLD_AGxST 对比
@@ -496,6 +563,49 @@ for r = rank, rank+1, ...（环序）:
 | 消息适配 | 小消息（baseLat 4.5µs） | 中大消息（baseLat 7.8µs） |
 | buffer 要求 | 注册或 `NCCL_SYM_NOWIN_ENABLE`，`nWorks==1` | 必须 send/recv 都注册 |
 | 归约位置 | 收齐后在本地做 | 在读数据时边读边归约（owner 负责分片） |
+
+### 7.1 新增：全尺寸实测、建模与部署验证
+
+下面的六曲线交互图统一展示自动选择、强制 AGxLL_R、强制 RSxLD_AGxST 三组实测与三组 NCCL 原始建模值。可点击图例任意组合，并切换数据范围和纵轴尺度。
+
+[单独打开实测与理论六曲线图](nccl-allreduce-model-vs-measured.html)
+
+<iframe src="./nccl-allreduce-model-vs-measured.html" title="NCCL AllReduce 实测与理论模型六曲线" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+
+#### 7.1.1 从基础修正到部署模型
+
+部署时不能只替换通信量，还要按 1 KB cell 划分得到实际 CTA、每 CTA 工作量和有效 Warp。AG 用最忙 CTA 的分片 `S_max`；RS 按三条路径计时并加入 Deep 启动项：
+
+$$
+T_{AG}=L_{AG}+softplus\left(\frac{14B S_{max}}{W(B)}-f,1\right)
+$$
+
+$$
+T_{RS}=L_{RS}+a_4I_4+a_{16}I_{16}
++softplus\left(\sum_p\frac{1.75S_p}{W_p(B,w_p)}-1,1\right)
+$$
+
+参数由生产 Kernel 的多尺寸、多 CTA 校准数据联合拟合，冻结后在独立批次验证。这里的带宽、填充修正和启动成本是模型参数，并非独立硬件带宽测量。
+
+#### 7.1.2 独立验证结果
+
+| Kernel | 原模型/原配置 MAPE | 部署模型/相同原配置 | 部署模型/新配置 |
+| --- | ---: | ---: | ---: |
+| AGxLL_R | 45.41% | 3.65% | 6.68% |
+| RSxLD_AGxST | 16.65% | 3.30% | 3.82% |
+
+| 自动选择指标 | OOP | IP |
+| --- | ---: | ---: |
+| 24 个尺寸等权平均配对节省 | 7.40% | 7.24% |
+| 32 KB 配对节省中位数 | 41.31% | 40.17% |
+| 512 KB 配对节省中位数 | 33.09% | 33.38% |
+| 最大配对中位数回退 | 128 B：2.78% | 128 B：2.98% |
+
+- 32 KB：自动选择由 RS/2 CTA 改为 AG/11 CTA，OOP 中位数从 11.051 μs 降至 6.472 μs；收益同时来自 Kernel 和 CTA 选择。
+- 512 KB：两版都选择 RS，但实际 CTA 从 6 增至 16，OOP 中位数从 20.050 μs 降至 13.460 μs；CTA 改变还自然改变了 Deep16/Deep4/Ends 的工作组成。
+- 1 MB：新版 RS 将 CTA 从 7 降至 4，仍从 22.176 μs 降至 19.182 μs，说明 CTA 并非越多越快。
+
+本轮只替换 host 侧时间模型与 CTA 搜索，设备端 Kernel 的 SASS 指令哈希保持一致。验证时间为 nccl-tests 外部摊销完成时间，包含 Kernel 执行及相邻间隔，不能直接等同于 CUPTI kernel duration 或设备内阶段打点。
 
 ---
 
@@ -541,6 +651,14 @@ for r = rank, rank+1, ...（环序）:
   - [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
   - [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]]
   - [[wiki/concepts/通信/NCCL 代价模型]]
+  - [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
+- 新增专题材料：
+  - [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]]
+  - [[wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new]]
+- 配套交互图表：
+  - [NCCL AllReduce 实测与理论六曲线](nccl-allreduce-model-vs-measured.html)
+  - [AGxLL_R Cost Model 交互拟合](agxll-r-cost-model-fit.html)
+  - [RSxLD_AGxST Cost Model 交互拟合](rsxld-agxst-cost-model-fit.html)
 
 ---
 
