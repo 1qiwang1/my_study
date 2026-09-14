@@ -3,11 +3,12 @@ title: AGxLL_R CTA 分片与阶段扩展性
 tags: [AI-Infra, 通信, NCCL, CUDA, AGxLL_R, CTA, 性能分析]
 aliases: [AGxLL_R CTA scaling, AGxLL_R epoch partitioning]
 status: active
-last_reviewed: 2026-08-25
+last_reviewed: 2026-09-14
 sources:
   - Codex 对话：2026-08-25 AGxLL_R 固定 1 CTA 与动态 CTA 对照
   - output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md
   - output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md
+  - raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new.md
 ---
 
 # AGxLL_R CTA 分片与阶段扩展性
@@ -25,6 +26,9 @@ sources:
 - endEpoch普通路径以CTA barrier、epoch递增和slot offset更新为主；计时包含warp到达barrier的偏斜。
 - 64MB下，固定1 CTA与动态7 CTA的block0 epoch比约7.0，各阶段总时间大多相差6–7倍；但这只是block0采样区间，不是整个grid的加速比。
 - 跨主机固定/动态CTA数据只能支持机制分析；严格CTA因果比较应在同一主机、同一二进制和相邻时间窗口内回测。
+- 8-rank AGxLL_R 的等效总线通信量可按 `2(R-1)S=14S` 计：8 B 有效载荷对应 16 B LL record，并发送给其余 7 个 rank；接收规约侧不能再重复乘一次。
+- 1 CTA 受控测试中，有效数据 Warp 为 4/8/12/16 时，总线带宽分别约为 8.764/14.420/18.354/21.154 GB/s。数据量与 Warp 数同时变化，因此这些点只能用于构造有效带宽曲线，不能解释成每 CTA 恒定 21.154 GB/s。
+- 仅替换系数的原模型会高估 AG 的随数据量增长项；更合理的模型需按实际 launch CTA、最忙 CTA 分片 `S_max` 和有效 Warp 数计算工作量。
 
 ## 三类增长来源
 
@@ -45,6 +49,7 @@ sources:
 - 计时边界：[[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
 - 数据流：[[wiki/concepts/通信/AGxLL_R 内核数据流]]
 - polling：[[wiki/concepts/通信/NCCL LL recvReduce polling 计数]]
+- 模型校准：[[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
 - 缓存与显存：[[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
 - P2P可见性：[[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 
@@ -54,4 +59,4 @@ sources:
 - 将trace扩展到所有CTA，确认block0是否等于grid最慢CTA。
 - 用L2 hit rate、NVLink吞吐、LSU stall和warp scheduler指标解释动态CTA下recvReduce单epoch增量。
 - 增加无device printf、CUDA Event计时的未插桩baseline，量化真实whole-kernel收益。
-
+- 独立改变数据量与有效 Warp 数，分离二者对单 CTA 带宽的贡献。

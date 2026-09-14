@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-14：摄入 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]]，新增 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] 与 [[wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new]]；更新 [[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]、[[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]]
 - 2026-09-08：摄入 `raw/笔记同步助手/2026-09-08/`（3 篇）。新建 [[wiki/concepts/算子/Grouped GEMM]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]；更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/通信层次与硬件互联]]
 - 2026-09-08：摄入 [[raw/clippings/zero-to-sglang-第2章-推理入门]]（Datawhale zero-to-sglang 课程），更新 [[wiki/concepts/推理/Prefill 与 Decode]]（步间串行/步内并行、训练 vs 推理成本、Prefill/Decode FLOPs 与内存流量）、[[wiki/concepts/算子/Roofline 模型]]（GEMM AI 推导 + LLaMA-7B@A100 实例），新增 [[wiki/summaries/摘要-zero-to-sglang-推理入门]]
 - 2026-09-07：摄入 `raw/笔记同步助手/`（14 篇,推理并行 TP/PP/DP/EP/CP、PD 分离、AF 分离、KV Cache、NUMA、Roofline、CUDA Reduce、2026 AI Infra 研究方向）。新建 [[wiki/concepts/训练/上下文并行 CP]]、[[wiki/concepts/训练/专家并行 EP]]、[[wiki/concepts/推理/PD 分离]]、[[wiki/concepts/推理/AF 分离]]、[[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]、[[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/算子/规约 Reduce 算子]]；更新 KV Cache、Prefill 与 Decode、计算访存比、MoE 通信、Mooncake
@@ -54,6 +55,7 @@ tags: [AI-Infra, 索引]
 - [[wiki/concepts/通信/Custom AllReduce (vLLM)]]、[[wiki/concepts/通信/NVLink SHARP (NVLS)]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
 - [[wiki/concepts/通信/PCIe 拓扑与通信性能]]、[[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - [[wiki/concepts/通信/通信层次与硬件互联]]、[[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/NCCL 环境变量与调试]]
+- [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
 - [[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]
 - [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]、[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]、[[wiki/concepts/通信/NCCL 实验能力前置检查]]
 - [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
@@ -122,6 +124,7 @@ CUDA / 基础:
 - [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]] — H20 远端 load/store 链路方向与带宽差异实测
 - [[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]] — 固定 vs 动态 CTA 同机回测;未插桩 baseline 量化真实收益
 - [[wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区]] — 同一 CUDA Event 边界复测分区交叉点
+- [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] — 跨 GPU/rank/数据类型泛化；自动回归实际 CTA、活跃 Warp 与路径占比
 
 **推理**
 - [[wiki/concepts/推理/KV Cache]] — PagedAttention 与 RadixAttention 实现细节

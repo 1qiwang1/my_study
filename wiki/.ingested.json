@@ -760,5 +760,17 @@
       "wiki/concepts/推理/KV Cache.md"
     ],
     "note": "存储器不可能三角、memfd_create+大页、Pinned/io_uring/SPDK、多硬件适配、三原则"
+  },
+  "raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new.md": {
+    "last_ingested": "2026-09-14",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL 代价模型.md",
+      "wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性.md",
+      "wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程.md",
+      "wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署.md"
+    ],
+    "note": "NCCL 2.30.7 H20 8-rank symmetric AllReduce：原模型、CTA/launch 区分、路径与活跃 Warp 带宽校准、部署模型及五轮 OOP/IP 独立验证"
   }
 }

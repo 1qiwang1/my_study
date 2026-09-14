@@ -3,12 +3,13 @@ title: NCCL RSxLD_AGxST Kernel 流程
 tags: [AI-Infra, 通信, NCCL, AllReduce, Symmetric Kernel, CUDA]
 aliases: [RSxLD_AGxST, ncclSymkRun_AllReduce_RSxLD_AGxST]
 status: active
-last_reviewed: 2026-08-24
+last_reviewed: 2026-09-14
 sources:
   - Codex 对话：2026-08-24 RSxLD_AGxST 与 AGxLL_R 对照复核
   - 172.31.128.219:weicheng_sccl_test:/workspace/nccl-2.30.7-1/src/device/symmetric/all_reduce.cuh
   - 172.31.128.219:weicheng_sccl_test:/workspace/nccl-2.30.7-1/src/include/nccl_device/impl/lsa_barrier__funcs.h
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
+  - raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new.md
 ---
 
 # NCCL RSxLD_AGxST Kernel 流程
@@ -182,6 +183,14 @@ outPacks += globalWarpCount * tileWidth;
 
 该路径减少向量化要求，保证未对齐和尾部元素正确，但数据流仍是 `RSxLD → AGxST`。
 
+## 路径、有效 Warp 与代价模型
+
+- Deep4 每 Warp 每轮覆盖 `32×4×4=512 B` 逻辑数据，Deep16 为 `32×4×16=2048 B`；这里的展开参数不能直接当成 CTA 实际活跃 Warp 数。
+- 16 KiB、8 rank、1 CTA 且对齐时达不到 Deep16 的最小完整处理量，实际走 Deep4；全局 32 份 Warp 工作均分到 8 rank 后，每 CTA 仅 4 个 Warp 承担数据。
+- 16–128 KiB 的受控对照中，Deep4 有时慢于 Ends-only；但到 1–8 MiB，禁用 Deep 会显著变慢。这说明路径有启动成本，也有大数据吞吐收益，不能用单一固定带宽表示。
+- 受控带宽矩阵表明有效带宽同时依赖 `(路径, CTA 数, 有效数据 Warp 数)`。基础模型可按路径拆分：`t_data=Σ_p 1.75S_p/W_p(B,w_p)`，再叠加固定延迟和平滑项。
+- 部署模型还要加入 Deep4/Deep16 是否启动的固定项，并用实际 cell 分片得到的 CTA 和路径工作量评分；冻结参数是联合拟合量，不是独立硬件测量值。
+
 ## 9. 退出 barrier
 
 所有 work 结束后执行：
@@ -228,6 +237,7 @@ flowchart LR
 - 对照 kernel:[[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
 - 跨卡内存语义:[[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - 计时边界:[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
+- 模型校准：[[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
 
 ## 待深挖(知识缺口)
 
