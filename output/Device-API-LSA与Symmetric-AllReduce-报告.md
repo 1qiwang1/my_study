@@ -9,8 +9,7 @@ source_version: NCCL 2.30.7（~/Code/nccl，nccl4py-v0.3.1）
 # NCCL Device API 与 LSA：AllReduce Symmetric Kernel 深度报告
 
 > 基于本机 NCCL 2.30.7 源码只读核对（`src/device/symmetric/all_reduce.cuh`、`src/sym_kernels.cc`、`src/scheduler/symmetric_sched.cc`、`src/include/nccl_device/impl/ll_a2a__funcs.h` 等），与知识库卡片交叉引用。
-> 实测数据部分**预留占位**，待后续提供数据后回填。
-> 2026-09-14 增补：依据 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]] 追加 H20 8-rank 实测、基础/部署模型修正和交互图表；原有正文与历史理论表保留，便于对照。
+> 实测部分已依据 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]] 补入 H20 8-rank 数据、基础/部署模型修正和交互图表。
 
 ---
 
@@ -384,37 +383,7 @@ while (0 < nPacks) {
 - **endEpoch 只做 CTA 内同步**，慢 rank 不会拖住快 rank；
 - 完成边界：会话结束时 flag 更新为 `epoch−2`，供下次会话作为起点。
 
-### 5.3 理论值 vs 实测值（预留）
-
-> 以下表格待后续提供实测数据后回填。理论值按 cost model（`queryModel_lsa`，Hopper / 8 rank）给出。
-
-**指标定义**（与已有 AGxLL_R 分阶段插桩口径一致，见 [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]）：
-
-- `load_done`：loadPack 完成
-- `bcast_sys_fenced`：bcast 全部发出并 fence
-- `recvReduce_done`：所有 epoch 收齐并归约完成
-- `store_sys_fenced`：storePack 全部落盘并 fence
-- `epoch_sync`：endEpoch 完成
-
-| 指标 | 理论值（cost model，8 rank） | 实测值 | 备注 |
-| --- | --- | --- | --- |
-| 总延迟 @4KB | 5.19µs（AGxLL_R）/ 5.09µs（AGxLLMC_R） | TBD | 含一次会话全部 epoch |
-| 总延迟 @8KB | 5.69 / 5.39µs | TBD | |
-| 总延迟 @16KB | 7.09 / 6.18µs | TBD | |
-| 总延迟 @32KB | 10.54 / 8.24µs | TBD | 32KB 起模型切到 2-Stage |
-| 总延迟 @64KB | 17.57 / 12.93µs | TBD | |
-| loadPack 阶段 | TBD | TBD | |
-| bcast 阶段（含 fence） | TBD | TBD | |
-| recvReduce 阶段（含轮询） | TBD | TBD | |
-| storePack 阶段（含 fence） | TBD | TBD | |
-| endEpoch / epoch_sync | TBD | TBD | |
-| 单 epoch 时间 | TBD | TBD | |
-| polling round 数（recvReduce） | TBD | TBD | 首轮看不齐为正常 |
-| 有效带宽（busBytes/time） | TBD | TBD | busBytes = nRanks×nBytes×9 |
-| 消息大小扫描（1B~64KB） | 见 4.4 表 | TBD | 待补数据 |
-| rank 数扫描（2/4/8） | TBD | TBD | 待补数据 |
-
-#### 5.3.1 新增：AGxLL_R 实测与通信量修正
+### 5.3 理论值、实测值与通信量修正
 
 新增实测覆盖 4 B–64 MB，不区分 OOP/IP 时取两者算术平均。原模型在 16 KB 以后整体高估，根因不是单独的 `peakBw` 偏差，而是 `9 × nRanks × N` 把随数据量增长的工作量放大过多，并且没有显式表示实际 CTA 分片和有效数据 Warp。
 
@@ -498,25 +467,7 @@ for r = rank, rank+1, ...（环序）:
 - **对齐**：按 `nPreBytes`（16B 对齐余量）分主路径 + `allreduceEnds` 处理头尾；
 - **线程交错**：`flattenIx` 把 warp 按 rank 再按 block 全局编号，保证同一时刻各 rank 的线程处理同一分片，load/store 均匀打散到各 peer。
 
-### 6.4 理论值 vs 实测值（预留）
-
-| 指标 | 理论值（cost model，8 rank） | 实测值 | 备注 |
-| --- | --- | --- | --- |
-| 总延迟 @128KB | 8.44µs（RSxLD）/ 8.20µs（LDMC） | TBD | |
-| 总延迟 @512KB | 9.79 / 8.61µs | TBD | |
-| 总延迟 @1MB | 12.28 / 9.45µs | TBD | |
-| 总延迟 @4MB | 28.68 / 15.96µs | TBD | LDMC 4MB 起 2 CTA |
-| 总延迟 @16MB | 94.33 / 43.42µs | TBD | |
-| 总延迟 @64MB | 356.9 / 153.3µs | TBD | |
-| RS 阶段（远端 load + 归约） | TBD | TBD | |
-| AG 阶段（远端 store） | TBD | TBD | |
-| LSA barrier 开销 | TBD | TBD | |
-| 单分片处理时间 | TBD | TBD | |
-| 有效带宽（busBytes/time） | TBD | TBD | busBytes = 2(n−1)/n×N |
-| 消息大小扫描（64KB~512MB） | 见 4.4 表 | TBD | 待补数据 |
-| 与 AGxLL_R 的交叉点（延迟曲线交点） | ≈16~32KB（8 rank） | TBD | 模型切换点 |
-
-#### 6.4.1 新增：RSxLD_AGxST 路径、有效 Warp 与实测偏差
+### 6.4 理论值、实测值与路径偏差
 
 RS 原模型在 16 KB–8 MB 低估耗时。单独降低 `peakBw` 可以改变大消息斜率，却无法同时拟合 16 KB 以下和中间区间，因为实际执行并非一条统一带宽路径：
 
@@ -564,7 +515,7 @@ $$
 | buffer 要求 | 注册或 `NCCL_SYM_NOWIN_ENABLE`，`nWorks==1` | 必须 send/recv 都注册 |
 | 归约位置 | 收齐后在本地做 | 在读数据时边读边归约（owner 负责分片） |
 
-### 7.1 新增：全尺寸实测、建模与部署验证
+### 7.1 全尺寸实测、建模与部署验证
 
 下面的六曲线交互图统一展示自动选择、强制 AGxLL_R、强制 RSxLD_AGxST 三组实测与三组 NCCL 原始建模值。可点击图例任意组合，并切换数据范围和纵轴尺度。
 
@@ -664,8 +615,9 @@ $$
 
 ## 附：待回填清单（实测数据）
 
-- [ ] AGxLL_R：各阶段耗时 / polling round / 消息大小与 rank 数扫描
-- [ ] RSxLD_AGxST：RS/AG 分阶段耗时 / barrier 开销 / 消息大小扫描
-- [ ] 两 kernel 的延迟交叉点（选型切换点）实测
-- [ ] 4.4 算例中模型估计值与实测的偏差（验证 baseLat/smBw/peakBw 标定）
+- [x] AGxLL_R：4 B–64 MB 消息量扫描、原模型偏差与有效 Warp 带宽
+- [ ] AGxLL_R：统一边界下的各阶段耗时、polling round 与 2/4/8 rank 扫描
+- [x] RSxLD_AGxST：4 B–64 MB 消息量扫描、Ends-only 对照与路径/Warp 带宽矩阵
+- [ ] RSxLD_AGxST：统一边界下的 RS/AG 分阶段耗时与 barrier 开销
+- [x] 两 Kernel 的选型切换、原模型偏差及新部署模型独立验证
 - [ ] （可选）AGxLLMC_R / RSxTmaLD_AGxTmaST / RSxLDMC 对照
