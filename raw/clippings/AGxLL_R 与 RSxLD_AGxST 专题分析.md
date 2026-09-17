@@ -8,6 +8,7 @@ created: 2026-09-02
 description: "AGxLL_R 与 RSxLD_AGxST 专题分析"
 tags:
   - "clippings"
+ingested: true
 ---
 本文面向 NCCL 2.30.7 symmetric AllReduce 路径，对 AGxLL\_R 与 RSxLD\_AGxST 两个 Kernel 的设备端执行流程和 cost model 进行拆解。本文中的“建模时间”均指 NCCL 在 Kernel 选择阶段计算的经验估计值，不等同于 CUDA Event、NCU 或 Kernel 内部打点得到的实测时间。
 

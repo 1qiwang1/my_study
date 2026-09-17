@@ -3,11 +3,12 @@ title: KV Cache
 tags: [AI-Infra, 推理]
 aliases: [键值缓存, PagedAttention, GQA, MLA]
 status: active
-last_reviewed: 2026-09-07
+last_reviewed: 2026-09-17
 sources:
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
   - raw/笔记同步助手/2026-09-07/超轻量AI Infra 入门教程02——kv cache(1).md
   - raw/笔记同步助手/2026-09-02/KV Cache ：显存吃光.md
+  - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
 ---
 
 # KV Cache
@@ -27,6 +28,8 @@ sources:
 - **MLA(第二类解法)**:不存 K/V 本身,每 token 只存 512 维压缩向量 + 64 维位置通道(共 576 数×2B),同头数 MHA 的 1/57;恢复 K/V 的投影矩阵被 DeepSeek-V3 用矩阵吸收合并进 Q 侧/输出投影;64 维位置通道因 RoPE 旋转矩阵随位置变、无法合并需单独走一路
 - **系统解法 PagedAttention**:KV 切固定块 + 块表映射,用多少分多少块;省的是"按最大长度预分配的碎片"(老系统真正装 token 只有 2-4 成),不是 KV 总量;副产品是物理块可被多请求共享(前缀缓存,3 请求共享 1K system prompt 省 43% KV 计算)
 - **量化与退路**:K/V FP16→FP8/INT8 减半;K 比 V 娇贵(K 量化误差过 softmax 放大 + 通道离群值,故 K 按 channel、V 按 token 量化);再不够就 offload(换出到 CPU/SSD)、重算(prefill 重跑)、淘汰(保前缀长/共享多的)
+- **架构级压缩的三个乘性维度**(2026-09 补充):条目大小 $d_{entry}$ × 序列 $N/m$ × 层 $L_{eff}$;GQA/MLA 压第一维,CSA/HCA 压第二维,**跨层复用**(CLA/IndexCache/YOIO/HySparse/CSA2)压第三维。DeepSeek-V4.1-Flash 三维修正 + FP4 后全局 KV 约 **890 B/token**,相对 V4-Flash 约 1/3.95——详见 [[长上下文 KV Cache 压缩]]
+- **Agent 负载把 KV 从"显存问题"变成"存储与搬运问题"**:超长上下文下全局 KV 的 $O(N)$ 占用要持久化到 Host 内存/SSD 并占用互联带宽,压缩收益同时体现在 HBM、SSD 与 KV 传输三处
 - 相关:连续批处理(Continuous Batching)、PagedAttention(vLLM)
 
 ## 图示
@@ -39,6 +42,7 @@ sources:
 
 - 调度:[[Mooncake 解耦推理架构]]
 - 压缩:[[DeepSeek-V3]](MLA 压缩 KV 70%)
+- 压缩框架:[[长上下文 KV Cache 压缩]]、[[DeepSeek-V4.1-Flash]]
 - 延迟:[[LLM 推理延迟指标]]
 - 阶段:[[Prefill 与 Decode]]、[[PD 分离]]
 - 硬件:[[NUMA 与 NUMA 亲和性]](vLLM/Mooncake 单机部署)

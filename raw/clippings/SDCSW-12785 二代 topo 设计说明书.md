@@ -8,6 +8,7 @@ created: 2026-08-26
 description: "SDCSW-12785 二代 topo 设计说明书"
 tags:
   - "clippings"
+ingested: true
 ---
 ## 一. NCCL Topo 建立与 MLOPart 特性
 

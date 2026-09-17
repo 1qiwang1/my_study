@@ -19,6 +19,9 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-17：摄入 **DeepSeek-V4 家族与长上下文 KV 压缩** 一批（2 篇笔记同步助手 + 10 篇 arXiv + 3 篇剪藏 + 补录 1 篇 PDF）。新建 [[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/mHC 流形约束超连接]]、[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]、[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/推理/长上下文 KV Cache 压缩]]、[[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]、[[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]；更新 [[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
+- 2026-09-17：摄入 [[raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构]]（CED + CSA2 + FP4 → 890 B/token）与 [[raw/笔记同步助手/2026-09-11/DeepSeek V4.1 也转向了采用YOCO]]；新建 [[wiki/summaries/摘要-DeepSeek-V4.1-Flash-模型结构]]、[[wiki/summaries/摘要-YOCO与跨层稀疏注意力]]、[[wiki/summaries/摘要-DeepSeek-V4家族论文群]]、[[wiki/summaries/摘要-长上下文推理优化-FlashMemory与RedKnot]]、[[wiki/summaries/摘要-SLAI-T-Rex-Ascend后训练]]
+- 2026-09-17：摄入 [[raw/clippings/第91篇 - NCCL Symmetric Kernel （对称内核）深度分析文档]]、[[raw/clippings/SDCSW-12785 二代 topo 设计说明书]]、[[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]]，并补录 [[raw/PDFs/2607.02043v1.pdf]]（Kairos）
 - 2026-09-14：更新 [[output/Device-API-LSA与Symmetric-AllReduce-报告]]，增补 AGxLL_R/RSxLD_AGxST 有效 Warp 与路径带宽模型、部署验证，并嵌入三份交互式 HTML 图表
 - 2026-09-14：摄入 [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]]，新增 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] 与 [[wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new]]；更新 [[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]]、[[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]]
 - 2026-09-08：摄入 `raw/笔记同步助手/2026-09-08/`（3 篇）。新建 [[wiki/concepts/算子/Grouped GEMM]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]；更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/通信层次与硬件互联]]
@@ -58,6 +61,7 @@ tags: [AI-Infra, 索引]
 - [[wiki/concepts/通信/通信层次与硬件互联]]、[[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/NCCL 环境变量与调试]]
 - [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
 - [[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]
+- [[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]
 - [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]、[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]、[[wiki/concepts/通信/NCCL 实验能力前置检查]]
 - [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
 - [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
@@ -77,11 +81,16 @@ tags: [AI-Infra, 索引]
 
 - [[wiki/concepts/推理/LLM 推理延迟指标]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/推理/FlashAttention]]、[[wiki/concepts/推理/Prefill 与 Decode]]、[[wiki/concepts/推理/SGLang 推理框架]]
 - [[wiki/concepts/推理/PD 分离]]、[[wiki/concepts/推理/AF 分离]]
+- [[wiki/concepts/推理/长上下文 KV Cache 压缩]]
 - [[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]](MoE 设备发起通信)
 
 论文(跨模块视图,卡片归入各主题模块):
 
 - [[wiki/concepts/论文/NCCLX 大规模集合通信]]、[[wiki/concepts/论文/GIN 设备发起网络通信]]、[[wiki/concepts/论文/DeepSeek-V3]]、[[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/论文/MLA 多头潜在注意力]]、[[wiki/concepts/论文/MTP 多 token 预测]]、[[wiki/concepts/论文/DualPipe 流水线调度]]、[[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]]
+- **DeepSeek-V4 家族与长上下文(2026-09-17 摄入)**：[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]
+- 架构路线：[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
+- 推理与服务：[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]
+- 训练平台：[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]
 
 CUDA / 基础:
 
@@ -90,6 +99,7 @@ CUDA / 基础:
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
 - [[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
 - [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]]、[[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]、[[wiki/concepts/CUDA与GPU/SIMT 与 SIMD]]
+- [[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]
 - [[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]、[[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/算子/规约 Reduce 算子]]
 - [[wiki/concepts/算子/Grouped GEMM]]
 - [[wiki/concepts/Transformer 模型/Transformer 架构]]、[[wiki/concepts/Transformer 模型/模型量化与剪枝]]
@@ -114,6 +124,11 @@ CUDA / 基础:
 - [ ] GPI 后端能力/依赖矩阵、GDAKI vs GPI 实测对比
 - [ ] 补 ZeRO 数据并行优化概念卡
 - [ ] 每周跑一次 Lint 和复习队列
+- [ ] DeepSeek-V4.1-Flash 的 HSI 后训练损失形式(报告未公开)
+- [ ] Reuse 模式"仅改 Q"的表达缺口在真实任务上的定位
+- [ ] HSI 候选池大小(2048 块 × 8 位置)与质量/成本的敏感度扫描
+- [ ] Ascend 与 NVIDIA 同规模 MoE 后训练的 MFU 横向对比
+- [ ] `NCCL_SYM_KERNEL` / `NCCL_SYM_CTAS` 在 H20 8-rank 的取值扫描
 
 各概念卡「待深挖」缺口汇总(2026-08-29,摄入/归档时持续更新):
 

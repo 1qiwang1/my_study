@@ -120,6 +120,7 @@ ingested: 2026-08-25
 - [[wiki/concepts/通信/AGxLL_R Kernel 阶段完成时间测量]]
 - [[wiki/concepts/通信/NCCL LL recvReduce polling 计数]]
 - [[wiki/concepts/CUDA与GPU/L2 Cache 与 Global Memory]]
-- [[output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md]]
-- [[output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md]]
+- output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md（**已删除**）
+- output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md（**已不在工作区**）
 
+> **证据状态(2026-09-17 更新)**:上述两份实测产物已不在工作区。20260825 目录经用户确认清理,删除记录见提交 `chore: 删除 nccl-agxll-timer-only-8rank-20260825 实测数据`;如需回溯可用该提交的父提交取回文件。本摘要与相关概念卡的结论仍以当时的分析文本为准,但**无法在当前工作区复核原始数据**。

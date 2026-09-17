@@ -8,7 +8,7 @@ created: 2026-08-21
 description: "1. 概述1.1 什么是Symmetric KernelNVIDIA NCCL 中的 Symmetric Memory（对称内存）/Symmetric Kernel（对称内核） 是自 NCCL 2.27 版本起引入的一项核心特性。专为支持对称内存（Symmetric Memory）和LSA（Local …"
 tags:
   - "clippings"
-ingested: false
+ingested: true
 ---
 [收录于 · 大模型训练、推理与AI云平台](https://www.zhihu.com/column/c_1491039346714746880)
 

@@ -16,6 +16,7 @@
 - [[wiki/concepts/CUDA与GPU/SIMT 与 SIMD]]
 - [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]
 - [[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]
+- [[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]
 
 ## 原始资料
 
@@ -25,6 +26,7 @@
 - [[raw/clippings/本机 Codex 工作内容摘录-2026-08-21]](H20、P2P 与计时工作)
 - [[raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射]](device、rank 与 stream 的对应关系)
 - [[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]](分块矩阵乘与 bank 冲突)
+- [[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]]（[[wiki/summaries/摘要-LeetGPU-SharedMemory矩阵乘与转置]]）
 - [[raw/clippings/GPU 算子优化之 Bank Conflict详解]]、[[raw/clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
 - [[raw/笔记同步助手/2026-09-07/写在理解 Mooncake 拓扑感知路由之前：彻底理解 NUMA 和 NUMA 亲和性（每一名AI Infra都应该了解的底层原理）]]
 

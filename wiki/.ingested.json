@@ -778,5 +778,163 @@
       "output/rsxld-agxst-cost-model-fit.html"
     ],
     "note": "NCCL 2.30.7 H20 8-rank symmetric AllReduce：原模型、CTA/launch 区分、路径与活跃 Warp 带宽校准、部署模型及五轮 OOP/IP 独立验证"
+  },
+  "raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepSeek-V4.1-Flash-模型结构.md",
+    "concepts": [
+      "wiki/concepts/论文/DeepSeek-V4.1-Flash.md",
+      "wiki/concepts/推理/长上下文 KV Cache 压缩.md",
+      "wiki/concepts/论文/跨层 KV 复用与索引复用.md"
+    ],
+    "note": "zartbot 对 DeepSeek-V4.1-Flash 技术报告的模型结构精读：CED、CSA2 三模式、HSI 候选池、FP4 main KV、890 B/token 推导，以及体系结构与自由度两套分析视角；raw 未修改"
+  },
+  "raw/笔记同步助手/2026-09-11/DeepSeek V4.1 也转向了采用YOCO.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-YOCO与跨层稀疏注意力.md",
+    "concepts": [
+      "wiki/concepts/论文/YOCO 解码器-解码器架构.md",
+      "wiki/concepts/论文/跨层 KV 复用与索引复用.md"
+    ],
+    "note": "小红书短文（董力）：判断 DeepSeek-V4.1 Flash 采用 YOCO 作为架构灵魂，并给出 Universal YOCO / YOCO-Sparse 线索；正文含评论区噪声"
+  },
+  "raw/PDFs/2606.19348v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepSeek-V4家族论文群.md",
+    "concepts": [
+      "wiki/concepts/论文/DeepSeek-V4.md",
+      "wiki/concepts/推理/长上下文 KV Cache 压缩.md",
+      "wiki/concepts/论文/mHC 流形约束超连接.md"
+    ],
+    "note": "DeepSeek-V4 预览版技术报告（58 页）：Pro 1.6T/激活 49B、Flash 284B/激活 13B、1M 上下文、CSA+HCA、mHC、Muon；正文另有既有产物 output/DeepSeek-V4技术报告-深度分析.md 可对照"
+  },
+  "raw/PDFs/2512.02556v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepSeek-V4家族论文群.md",
+    "concepts": [
+      "wiki/concepts/论文/DeepSeek Sparse Attention (DSA).md"
+    ],
+    "note": "DeepSeek-V3.2（23 页）：DSA 稀疏注意力、可扩展 RL 框架、大规模 Agentic 任务合成管线"
+  },
+  "raw/PDFs/2512.24880v2.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepSeek-V4家族论文群.md",
+    "concepts": [
+      "wiki/concepts/论文/mHC 流形约束超连接.md"
+    ],
+    "note": "mHC 原始论文（19 页）：把 HC 残差连接空间投影到特定流形以恢复恒等映射"
+  },
+  "raw/PDFs/2609.05309v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-DeepSeek-V4家族论文群.md",
+    "concepts": [
+      "wiki/concepts/论文/mHC 流形约束超连接.md"
+    ],
+    "note": "Huawei 对 V4-Flash 四流残差通路的实证（16 页）：有效流数约 2、混合集中在前段、干预实验给出 PPL 变化"
+  },
+  "raw/PDFs/2604.01220v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-YOCO与跨层稀疏注意力.md",
+    "concepts": [
+      "wiki/concepts/论文/YOCO 解码器-解码器架构.md"
+    ],
+    "note": "Universal YOCO（17 页，MSRA）：把递归限制在浅层高效注意力模块内，保留恒定全局 KV 与线性 prefill"
+  },
+  "raw/PDFs/2606.06467v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-YOCO与跨层稀疏注意力.md",
+    "concepts": [
+      "wiki/concepts/论文/YOCO 解码器-解码器架构.md",
+      "wiki/concepts/论文/跨层 KV 复用与索引复用.md"
+    ],
+    "note": "CLSA / You Only Index Once（15 页）：KV 与路由索引跨层共享，128K 解码最高 7.6×加速、吞吐 17.1×"
+  },
+  "raw/PDFs/2606.09079v3.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-长上下文推理优化-FlashMemory与RedKnot.md",
+    "concepts": [
+      "wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力.md"
+    ],
+    "note": "FlashMemory-DeepSeek-V4（12 页，Tencent）：Lookahead Sparse Attention + 去主干解耦训练索引器；KV 占用 13.5%、1M 下 GPU KV −90%；论文声明项目已暂停"
+  },
+  "raw/PDFs/2609.07008v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-长上下文推理优化-FlashMemory与RedKnot.md",
+    "concepts": [
+      "wiki/concepts/论文/RedKnot-MLA 离线在线复用.md"
+    ],
+    "note": "RedKnot-MLA（6 页）：MLA 头级离线/在线复用 + 查询侧 RoPE 重定位；含 preliminary 标注的 QPS 数据需谨慎引用"
+  },
+  "raw/PDFs/2607.20145v3.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-SLAI-T-Rex-Ascend后训练.md",
+    "concepts": [
+      "wiki/concepts/论文/SLAI T-Rex Ascend 后训练.md"
+    ],
+    "note": "SLAI T-Rex（75 页）：DeepSeek-V4 家族在 Ascend SuperPOD 上的全参后训练，V4-Pro MFU 34.22%（2.93×）+ OR 领域特化"
+  },
+  "raw/PDFs/2607.02043v1.pdf": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Kairos-Prefill-Deflection.md",
+    "concepts": [
+      "wiki/concepts/推理/PD 分离.md",
+      "wiki/concepts/推理/Prefill 与 Decode.md"
+    ],
+    "artifacts": [
+      "output/Kairos-Prefill-Deflection-论文深度分析.md"
+    ],
+    "note": "补录：Kairos 负载感知 prefill 偏转（12 页）；此前已有 output 深度分析但未登记摄入记录"
+  },
+  "raw/clippings/第91篇 - NCCL Symmetric Kernel （对称内核）深度分析文档.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-第91篇-NCCL-Symmetric-Kernel深度分析.md",
+    "concepts": [
+      "wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel.md"
+    ],
+    "note": "常平《第91篇》：Symmetric Kernel 的数据结构、内核变体、三段调度器、busBytes 与性能模型常量、LL Factor=9 拆解、CTA 与环境变量；常量需与本机 checkout 核对"
+  },
+  "raw/clippings/SDCSW-12785 二代 topo 设计说明书.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-SDCSW-12785-二代topo设计说明书.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL Topo 模型与 MLOPart.md",
+      "wiki/concepts/通信/NCCL 内部机制与拓扑发现.md"
+    ],
+    "note": "内部设计文档：NCCL topo 三层对象模型、MLOPart split=0/1 对路径与 NVLink 带宽的影响、8GPU 4Die SCCL 两套适配方案"
+  },
+  "raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-LeetGPU-SharedMemory矩阵乘与转置.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化.md",
+      "wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突.md",
+      "wiki/concepts/CUDA与GPU/合并访存 Coalescing.md"
+    ],
+    "note": "入门向 CUDA 练习记录：何时该用 shared memory、分块矩阵乘、转置的跨步写问题；性能数字属题目级基准，不作为规范实测引用"
+  },
+  "raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析.md": {
+    "last_ingested": "2026-09-17",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL 代价模型.md",
+      "wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性.md"
+    ],
+    "note": "补录：本文是 2026-09-14 已摄入的「-new」版本的早期稿（理论值与 cost model 部分），内容已被 -new 覆盖，仅登记避免重复摄入"
   }
 }
