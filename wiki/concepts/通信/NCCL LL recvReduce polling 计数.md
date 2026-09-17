@@ -6,8 +6,8 @@ status: active
 last_reviewed: 2026-08-24
 sources:
   - Codex 对话：2026-08-24 AGxLL_R recvReduce polling 计数设计与实测
-  - output/nccl-agxll-219-build/modified/ll_a2a__funcs.h
-  - output/nccl-agxll-8rank-report/analysis/REPORT.md
+  - 已移除：output/nccl-agxll-219-build/modified/ll_a2a__funcs.h（2026-09-03 从库中移除，提交 fb25167；回溯见其父提交 1e379e9）
+  - 已移除：output/nccl-agxll-8rank-report/analysis/REPORT.md（2026-09-03 从库中移除，提交 fb25167；回溯见其父提交 1e379e9）
 ---
 
 # NCCL LL recvReduce polling 计数

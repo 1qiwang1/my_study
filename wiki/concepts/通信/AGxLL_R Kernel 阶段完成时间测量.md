@@ -7,9 +7,9 @@ last_reviewed: 2026-08-25
 sources:
   - Codex 对话：2026-08-21 AGxLL_R kernel 阶段完成时间测量方案
   - Codex 对话：2026-08-24 AGxLL_R 分阶段插桩、编译与 8-rank 实测
-  - output/nccl-agxll-8rank-report/analysis/REPORT.md
-  - output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md
-  - output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md
+  - 已移除：output/nccl-agxll-8rank-report/analysis/REPORT.md（2026-09-03 从库中移除，提交 fb25167；回溯见其父提交 1e379e9）
+  - 已移除：output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md（2026-09-17 按用户确认清理，提交 ef28733；回溯见其父提交 fd59c6d）
+  - 已移除：output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md（2026-09-03 从库中移除，提交 fb25167；回溯见其父提交 1e379e9）
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
 ---

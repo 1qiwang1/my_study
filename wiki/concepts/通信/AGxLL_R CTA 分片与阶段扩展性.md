@@ -6,8 +6,8 @@ status: active
 last_reviewed: 2026-09-14
 sources:
   - Codex 对话：2026-08-25 AGxLL_R 固定 1 CTA 与动态 CTA 对照
-  - output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md
-  - output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md
+  - 已移除：output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md（2026-09-17 按用户确认清理，提交 ef28733；回溯见其父提交 fd59c6d）
+  - 已移除：output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md（2026-09-03 从库中移除，提交 fb25167；回溯见其父提交 1e379e9）
   - raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new.md
 ---
 

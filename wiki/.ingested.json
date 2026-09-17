@@ -353,7 +353,7 @@
       "output/nccl-agxll-219-build/",
       "output/nccl-agxll-simple-fence/"
     ],
-    "note": "2026-08-24 Codex 对话与 172.31.128.219 实测;含源码快照、编译证据、measured 记录与分析;raw 未修改"
+    "note": "2026-08-24 Codex 对话与 172.31.128.219 实测;含源码快照、编译证据、measured 记录与分析;raw 未修改;artifacts 中的 output/ 目录已于 2026-09-03 从库中移除(提交 fb25167,回溯见其父提交 1e379e9)"
   },
   "raw/clippings/AllReduce-LSAMultimem 性能测试及分析报告.md": {
     "last_ingested": "2026-08-24",
@@ -442,7 +442,7 @@
       "output/nccl-agxll-timer-only-8rank-20260825/analysis/REPORT.md",
       "output/nccl-agxll-timer-only-8rank-211-20260825/analysis/REPORT.md"
     ],
-    "note": "来源为2026-08-25 Codex对话及219固定1 CTA、211动态CTA实测；两主机对照仅用于机制分析；raw未修改"
+    "note": "来源为2026-08-25 Codex对话及219固定1 CTA、211动态CTA实测；两主机对照仅用于机制分析；raw未修改;artifacts 中的两份实测产物已移除:20260825 于 2026-09-17 按用户确认清理(提交 ef28733,回溯见 fd59c6d),211-20260825 于 2026-09-03 随库整理移除(提交 fb25167,回溯见 1e379e9)"
   },
   "codex-conversation/2026-09-01-NCCL-Ring-AllReduce-源码深读": {
     "last_ingested": "2026-09-01",
@@ -722,7 +722,7 @@
     "empty": true,
     "note": "原文仅有聊天开场消息,无正文内容"
   },
-  "raw/clippings/zero-to-sglang-第2章-推理入门.md": {
+  "external/datawhale-zero-to-sglang-第2章-推理入门": {
     "last_ingested": "2026-09-08",
     "times_ingested": 1,
     "summary": "wiki/summaries/摘要-zero-to-sglang-推理入门.md",
@@ -730,7 +730,7 @@
       "wiki/concepts/推理/Prefill 与 Decode.md",
       "wiki/concepts/算子/Roofline 模型.md"
     ],
-    "note": "Datawhale zero-to-sglang 第2章：训练vs推理、Prefill/Decode FLOPs与内存、Roofline、Agent/多轮对话场景；原文图片未下载"
+    "note": "Datawhale zero-to-sglang 第2章：训练vs推理、Prefill/Decode FLOPs与内存、Roofline、Agent/多轮对话场景。原剪藏文件 raw/clippings/zero-to-sglang-第2章-推理入门.md 已丢失且从未提交 git，2026-09-17 改为登记外部原文链接：https://github.com/datawhalechina/zero-to-sglang"
   },
   "raw/笔记同步助手/2026-09-08/为什么会有 Grouped GEMM.md": {
     "last_ingested": "2026-09-08",

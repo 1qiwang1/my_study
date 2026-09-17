@@ -4,7 +4,7 @@ tags: [AI-Infra, 推理, 入门, output]
 created: 2026-09-08
 status: active
 sources:
-  - raw/clippings/datawhalechinazero-to-sglang 面向大模型开发者的 SGLang 系统化开源教程：从推理基础与环境搭建开始，逐步学习模型部署、结构化生成、服务开发和性能优化，   结合实战案例带你从 0 到 1 掌握 SGLa.md
+  - "Datawhale zero-to-sglang 第2章 推理入门 — https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md （原剪藏文件已丢失）"
   - wiki/concepts/推理/Prefill 与 Decode.md
   - wiki/concepts/算子/Roofline 模型.md
   - wiki/concepts/推理/KV Cache.md

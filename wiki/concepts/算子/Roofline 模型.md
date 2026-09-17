@@ -7,7 +7,7 @@ last_reviewed: 2026-09-07
 sources:
   - raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md
   - raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md
-  - raw/clippings/zero-to-sglang-第2章-推理入门.md
+  - "Datawhale zero-to-sglang 第2章 推理入门 — https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md （原剪藏文件已丢失）"
 ---
 
 # Roofline 模型

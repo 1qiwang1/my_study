@@ -1,7 +1,7 @@
 ---
 title: 摘要 — zero-to-sglang 第2章 推理入门
 tags: [AI-Infra, 推理, 摘要]
-source: raw/clippings/zero-to-sglang-第2章-推理入门.md
+source: "Datawhale zero-to-sglang 第2章 推理入门 — https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md （原剪藏 raw/clippings/zero-to-sglang-第2章-推理入门.md 已丢失）"
 ingested: 2026-09-08
 ---
 
