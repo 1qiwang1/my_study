@@ -3,11 +3,12 @@ title: Mooncake 解耦推理架构
 tags: [AI-Infra, 推理, 论文]
 aliases: [KVCache-centric, Prefill/Decode 解耦, Conductor]
 status: active
-last_reviewed: 2026-09-01
+last_reviewed: 2026-09-18
 sources:
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
   - raw/PDFs/2407.00079v4.pdf
   - raw/PDFs/Mooncake.pdf
+  - output/Mooncake-论文精读-2026-09-18.md
 ---
 
 # Mooncake 解耦推理架构
@@ -24,6 +25,8 @@ sources:
 - 缓存调度:按最短 TTFT 选节点;热点 KV 启发式迁移(复制到负载低节点)
 - 过载:基于**预测**(预填充完成时刻的解码负载)的早期拒绝,减少无效预填充,避免反相位负载波动
 - 成果:长上下文吞吐最高 +525%,真实负载多处理 75% 请求;开源首个支持 KV 复用分析的生产 Trace
+- 相关系统对比(§9):Splitwise 是同期先行工作(直接启发 Mooncake);DistServe 按 Goodput 优化各阶段资源与并行策略;TetriInfer = chunked prefill + 两阶段解耦 + 预测式两阶段调度;AttentionStore 是独立分层 KVCache 服务,而 Mooncake 把高效存储与 cache-aware 调度合为一体;当前线上负载复用上限 ~50%(容量与 TTFT 无限时),papers.cool 场景可达 90%
+- 会议版:USENIX FAST 2025 Best Paper(会议版标题 "Trading More Storage for Less Computation...")
 
 ## 图示
 
@@ -42,4 +45,6 @@ sources:
 
 ## 待深挖(知识缺口)
 
-- Splitwise/DistServe 与 Mooncake 的差异细节
+- 系统级过载预测的统一 td 假设与输出长度重尾负载的偏差量化(论文未实现请求级预测)
+- KVCache 复用上限(~50%)随业务形态(多轮会话占比)的漂移
+- 详见 [[output/Mooncake-论文精读-2026-09-18]] 的「知识缺口」(前缀缓存/chunked prefill/continuous batching/传输引擎均无独立概念卡)

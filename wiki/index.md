@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-18：存量论文精读 [[output/Mooncake-论文精读-2026-09-18]]（arXiv:2407.00079v4，FAST'25 Best Paper；新建精读文档与 [[output/论文精读-索引]]，更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]] 补 §9 相关系统对比并清偿其「待深挖」）
 - 2026-09-17：摄入 **DeepSeek-V4 家族与长上下文 KV 压缩** 一批（2 篇笔记同步助手 + 10 篇 arXiv + 3 篇剪藏 + 补录 1 篇 PDF）。新建 [[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/mHC 流形约束超连接]]、[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]、[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/推理/长上下文 KV Cache 压缩]]、[[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]、[[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]；更新 [[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
 - 2026-09-17：摄入 [[raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构]]（CED + CSA2 + FP4 → 890 B/token）与 [[raw/笔记同步助手/2026-09-11/DeepSeek V4.1 也转向了采用YOCO]]；新建 [[wiki/summaries/摘要-DeepSeek-V4.1-Flash-模型结构]]、[[wiki/summaries/摘要-YOCO与跨层稀疏注意力]]、[[wiki/summaries/摘要-DeepSeek-V4家族论文群]]、[[wiki/summaries/摘要-长上下文推理优化-FlashMemory与RedKnot]]、[[wiki/summaries/摘要-SLAI-T-Rex-Ascend后训练]]
 - 2026-09-17：摄入 [[raw/clippings/第91篇 - NCCL Symmetric Kernel （对称内核）深度分析文档]]、[[raw/clippings/SDCSW-12785 二代 topo 设计说明书]]、[[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]]，并补录 [[raw/PDFs/2607.02043v1.pdf]]（Kairos）
