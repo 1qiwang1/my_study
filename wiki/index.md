@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-19：存量论文精读 [[output/DeepSeek-V3.2-论文精读-2026-09-19]]（arXiv:2512.02556v1，DSA + Scaling GRPO + Agentic 任务合成；新建 [[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]，更新 [[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]] 补一手结构/训练配方细节并清偿部分「待深挖」，原文 9 张图存入 Assets/）
 - 2026-09-18：存量论文精读 [[output/Mooncake-论文精读-2026-09-18]]（arXiv:2407.00079v4，FAST'25 Best Paper；新建精读文档与 [[output/论文精读-索引]]，更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]] 补 §9 相关系统对比并清偿其「待深挖」）
 - 2026-09-17：摄入 **DeepSeek-V4 家族与长上下文 KV 压缩** 一批（2 篇笔记同步助手 + 10 篇 arXiv + 3 篇剪藏 + 补录 1 篇 PDF）。新建 [[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/mHC 流形约束超连接]]、[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]、[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/推理/长上下文 KV Cache 压缩]]、[[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]、[[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]；更新 [[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
 - 2026-09-17：摄入 [[raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构]]（CED + CSA2 + FP4 → 890 B/token）与 [[raw/笔记同步助手/2026-09-11/DeepSeek V4.1 也转向了采用YOCO]]；新建 [[wiki/summaries/摘要-DeepSeek-V4.1-Flash-模型结构]]、[[wiki/summaries/摘要-YOCO与跨层稀疏注意力]]、[[wiki/summaries/摘要-DeepSeek-V4家族论文群]]、[[wiki/summaries/摘要-长上下文推理优化-FlashMemory与RedKnot]]、[[wiki/summaries/摘要-SLAI-T-Rex-Ascend后训练]]
@@ -88,7 +89,7 @@ tags: [AI-Infra, 索引]
 论文(跨模块视图,卡片归入各主题模块):
 
 - [[wiki/concepts/论文/NCCLX 大规模集合通信]]、[[wiki/concepts/论文/GIN 设备发起网络通信]]、[[wiki/concepts/论文/DeepSeek-V3]]、[[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/论文/MLA 多头潜在注意力]]、[[wiki/concepts/论文/MTP 多 token 预测]]、[[wiki/concepts/论文/DualPipe 流水线调度]]、[[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]]
-- **DeepSeek-V4 家族与长上下文(2026-09-17 摄入)**：[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]
+- **DeepSeek-V4 家族与长上下文(2026-09-17 摄入)**：[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]
 - 架构路线：[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
 - 推理与服务：[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]
 - 训练平台：[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]
