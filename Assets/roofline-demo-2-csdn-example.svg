@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect width="920" height="620" fill="white"/>
+<line x1="100.0" y1="60" x2="100.0" y2="530" stroke="#ddd"/>
+<text x="100.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-2</tspan></text>
+<line x1="256.0" y1="60" x2="256.0" y2="530" stroke="#ddd"/>
+<text x="256.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="412.0" y1="60" x2="412.0" y2="530" stroke="#ddd"/>
+<text x="412.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="568.0" y1="60" x2="568.0" y2="530" stroke="#ddd"/>
+<text x="568.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="724.0" y1="60" x2="724.0" y2="530" stroke="#ddd"/>
+<text x="724.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="880.0" y1="60" x2="880.0" y2="530" stroke="#ddd"/>
+<text x="880.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="100" y1="530.0" x2="880" y2="530.0" stroke="#ddd"/>
+<text x="90" y="534.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="100" y1="412.5" x2="880" y2="412.5" stroke="#ddd"/>
+<text x="90" y="416.5" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="100" y1="295.0" x2="880" y2="295.0" stroke="#ddd"/>
+<text x="90" y="299.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="100" y1="177.5" x2="880" y2="177.5" stroke="#ddd"/>
+<text x="90" y="181.5" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="100" y1="60.0" x2="880" y2="60.0" stroke="#ddd"/>
+<text x="90" y="64.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="100" y1="530" x2="880" y2="530" stroke="#333" stroke-width="1.5"/>
+<line x1="100" y1="60" x2="100" y2="530" stroke="#333" stroke-width="1.5"/>
+<text x="490.0" y="595" font-size="15" fill="#222" text-anchor="middle">算术强度 I = FLOPs / Bytes（对数轴）</text>
+<text x="28" y="295.0" font-size="15" fill="#222" text-anchor="middle" transform="rotate(-90 28 295.0)">可达性能（GFLOPS，对数轴）</text>
+<polygon points="100.0,494.6 107.8,488.8 115.6,482.9 123.4,477.0 131.2,471.1 139.0,465.3 146.8,459.4 154.6,453.5 162.4,447.6 170.2,441.8 178.0,435.9 185.8,430.0 193.6,424.1 201.4,418.3 209.2,412.4 217.0,406.5 224.8,400.6 232.6,394.8 240.4,388.9 248.2,383.0 256.0,377.1 263.8,371.3 271.6,365.4 279.4,359.5 287.2,353.6 295.0,347.8 302.8,341.9 310.6,336.0 318.4,330.1 326.2,324.3 334.0,318.4 341.8,312.5 349.6,306.6 357.4,300.8 365.2,294.9 373.0,289.0 380.8,283.1 388.6,277.3 396.4,271.4 404.2,265.5 412.0,259.6 419.8,253.8 427.6,247.9 435.4,242.0 443.2,236.1 451.0,230.3 458.8,224.4 466.6,218.5 474.4,212.6 482.2,206.8 490.0,200.9 497.8,195.0 505.6,189.1 513.4,183.3 521.2,177.5 521.0,530.0 100.0,530.0" fill="#a8d8f0" opacity="0.30"/>
+<polygon points="521.0,530.0 521.2,177.5 529.0,177.5 536.8,177.5 544.6,177.5 552.4,177.5 560.2,177.5 568.0,177.5 575.8,177.5 583.6,177.5 591.4,177.5 599.2,177.5 607.0,177.5 614.8,177.5 622.6,177.5 630.4,177.5 638.2,177.5 646.0,177.5 653.8,177.5 661.6,177.5 669.4,177.5 677.2,177.5 685.0,177.5 692.8,177.5 700.6,177.5 708.4,177.5 716.2,177.5 724.0,177.5 731.8,177.5 739.6,177.5 747.4,177.5 755.2,177.5 763.0,177.5 770.8,177.5 778.6,177.5 786.4,177.5 794.2,177.5 802.0,177.5 809.8,177.5 817.6,177.5 825.4,177.5 833.2,177.5 841.0,177.5 848.8,177.5 856.6,177.5 864.4,177.5 872.2,177.5 880.0,177.5 880.0,530.0" fill="#b8e6b8" opacity="0.30"/>
+<line x1="100.0" y1="494.6" x2="595.5" y2="121.4" stroke="#1f77b4" stroke-width="2.5"/>
+<line x1="521.0" y1="177.5" x2="880.0" y2="177.5" stroke="#d62728" stroke-width="2.5"/>
+<text x="872.0" y="167.5" font-size="13" fill="#d62728" text-anchor="end" font-weight="bold">算力上限 Π = 100 GFLOPS</text>
+<text x="106.0" y="482.6" font-size="13" fill="#1f77b4" font-weight="bold">带宽斜线 β·I（β = 20 GB/s）</text>
+<text x="224.8" y="398.4" font-size="15" fill="#226a8c" text-anchor="middle">memory-bound 区</text>
+<text x="224.8" y="420.4" font-size="12" fill="#226a8c" text-anchor="middle">优化：减少访存 / 提高复用 → 右移</text>
+<text x="630.4" y="116.4" font-size="15" fill="#2c7a2c" text-anchor="middle">compute-bound 区</text>
+<text x="630.4" y="138.4" font-size="12" fill="#2c7a2c" text-anchor="middle">优化：填满算力 → 上移</text>
+<circle cx="521.0" cy="177.5" r="5" fill="#333"/>
+<line x1="521.0" y1="177.5" x2="521.0" y2="530" stroke="#888" stroke-dasharray="4 4"/>
+<text x="529.0" y="197.5" font-size="13" fill="#333">脊点 I* = Π/β = 5.0 FLOP/B</text>
+<circle cx="243.4" cy="386.3" r="7" fill="#1f77b4" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="257.4" y="378.3" font-size="12.5" fill="#1f77b4" font-weight="bold">A vector add (I=1/12 → 1.67)</text>
+<circle cx="595.5" cy="177.5" r="7" fill="#2ca02c" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="555.5" y="159.5" font-size="12.5" fill="#2ca02c" font-weight="bold">B 优化 GEMM (I=15 → 100)</text>
+<circle cx="243.4" cy="443.0" r="7" fill="white" stroke="#ff7f0e" stroke-width="2.5"/>
+<text x="257.4" y="449.0" font-size="12.5" fill="#ff7f0e" font-weight="bold">A′ 实现不佳：低于斜线，先优化访存模式</text>
+<circle cx="595.5" cy="226.9" r="7" fill="white" stroke="#d62728" stroke-width="2.5"/>
+<text x="305.5" y="192.9" font-size="12.5" fill="#d62728" font-weight="bold">B′ 未填满算力：低于水平线，循环展开/向量化</text>
+<text x="460.0" y="34" font-size="18" fill="#111" text-anchor="middle" font-weight="bold">演示图 2：合成示例（Π=100 GFLOPS，β=20 GB/s）+ 屋顶之下的 A′/B′ 点</text>
+</svg>

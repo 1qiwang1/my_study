@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect width="920" height="620" fill="white"/>
+<line x1="100.0" y1="60" x2="100.0" y2="530" stroke="#ddd"/>
+<text x="100.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-2</tspan></text>
+<line x1="230.0" y1="60" x2="230.0" y2="530" stroke="#ddd"/>
+<text x="230.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="360.0" y1="60" x2="360.0" y2="530" stroke="#ddd"/>
+<text x="360.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="490.0" y1="60" x2="490.0" y2="530" stroke="#ddd"/>
+<text x="490.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="620.0" y1="60" x2="620.0" y2="530" stroke="#ddd"/>
+<text x="620.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="750.0" y1="60" x2="750.0" y2="530" stroke="#ddd"/>
+<text x="750.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="880.0" y1="60" x2="880.0" y2="530" stroke="#ddd"/>
+<text x="880.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">4</tspan></text>
+<line x1="100" y1="530.0" x2="880" y2="530.0" stroke="#ddd"/>
+<text x="90" y="534.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="100" y1="436.0" x2="880" y2="436.0" stroke="#ddd"/>
+<text x="90" y="440.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="100" y1="342.0" x2="880" y2="342.0" stroke="#ddd"/>
+<text x="90" y="346.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="100" y1="248.0" x2="880" y2="248.0" stroke="#ddd"/>
+<text x="90" y="252.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="100" y1="154.0" x2="880" y2="154.0" stroke="#ddd"/>
+<text x="90" y="158.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">4</tspan></text>
+<line x1="100" y1="60.0" x2="880" y2="60.0" stroke="#ddd"/>
+<text x="90" y="64.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">5</tspan></text>
+<line x1="100" y1="530" x2="880" y2="530" stroke="#333" stroke-width="1.5"/>
+<line x1="100" y1="60" x2="100" y2="530" stroke="#333" stroke-width="1.5"/>
+<text x="490.0" y="595" font-size="15" fill="#222" text-anchor="middle">算术强度 I = FLOPs / Bytes（对数轴）</text>
+<text x="28" y="295.0" font-size="15" fill="#222" text-anchor="middle" transform="rotate(-90 28 295.0)">可达性能（GFLOPS，对数轴）</text>
+<polygon points="100.0,482.5 106.5,477.8 113.0,473.1 119.5,468.4 126.0,463.7 132.5,459.0 139.0,454.3 145.5,449.6 152.0,444.9 158.5,440.2 165.0,435.5 171.5,430.8 178.0,426.1 184.5,421.4 191.0,416.7 197.5,412.0 204.0,407.3 210.5,402.6 217.0,397.9 223.5,393.2 230.0,388.5 236.5,383.8 243.0,379.1 249.5,374.4 256.0,369.7 262.5,365.0 269.0,360.3 275.5,355.6 282.0,350.9 288.5,346.2 295.0,341.5 301.5,336.8 308.0,332.1 314.5,327.4 321.0,322.7 327.5,318.0 334.0,313.3 340.5,308.6 347.0,303.9 353.5,299.2 360.0,294.5 366.5,289.8 373.0,285.1 379.5,280.4 386.0,275.7 392.5,271.0 399.0,266.3 405.5,261.6 412.0,256.9 418.5,252.2 425.0,247.5 431.5,242.8 438.0,238.1 444.5,233.4 451.0,228.7 457.5,224.0 464.0,219.3 470.5,214.6 477.0,209.9 483.5,205.2 490.0,200.5 496.5,195.8 503.0,191.1 509.5,186.4 516.0,181.7 522.5,177.0 529.0,172.3 535.5,167.6 542.0,162.9 542.4,530.0 100.0,530.0" fill="#a8d8f0" opacity="0.30"/>
+<polygon points="542.4,530.0 542.0,162.9 548.5,162.6 555.0,162.6 561.5,162.6 568.0,162.6 574.5,162.6 581.0,162.6 587.5,162.6 594.0,162.6 600.5,162.6 607.0,162.6 613.5,162.6 620.0,162.6 626.5,162.6 633.0,162.6 639.5,162.6 646.0,162.6 652.5,162.6 659.0,162.6 665.5,162.6 672.0,162.6 678.5,162.6 685.0,162.6 691.5,162.6 698.0,162.6 704.5,162.6 711.0,162.6 717.5,162.6 724.0,162.6 730.5,162.6 737.0,162.6 743.5,162.6 750.0,162.6 756.5,162.6 763.0,162.6 769.5,162.6 776.0,162.6 782.5,162.6 789.0,162.6 795.5,162.6 802.0,162.6 808.5,162.6 815.0,162.6 821.5,162.6 828.0,162.6 834.5,162.6 841.0,162.6 847.5,162.6 854.0,162.6 860.5,162.6 867.0,162.6 873.5,162.6 880.0,162.6 880.0,530.0" fill="#b8e6b8" opacity="0.30"/>
+<line x1="100.0" y1="482.5" x2="604.5" y2="117.8" stroke="#1f77b4" stroke-width="2.5"/>
+<line x1="542.4" y1="162.6" x2="880.0" y2="162.6" stroke="#d62728" stroke-width="2.5"/>
+<text x="872.0" y="152.6" font-size="13" fill="#d62728" text-anchor="end" font-weight="bold">算力上限 Π = 8100 GFLOPS</text>
+<text x="106.0" y="470.5" font-size="13" fill="#1f77b4" font-weight="bold">带宽斜线 β·I（β = 320 GB/s）</text>
+<text x="224.8" y="398.4" font-size="15" fill="#226a8c" text-anchor="middle">memory-bound 区</text>
+<text x="224.8" y="420.4" font-size="12" fill="#226a8c" text-anchor="middle">优化：减少访存 / 提高复用 → 右移</text>
+<text x="630.4" y="116.4" font-size="15" fill="#2c7a2c" text-anchor="middle">compute-bound 区</text>
+<text x="630.4" y="138.4" font-size="12" fill="#2c7a2c" text-anchor="middle">优化：填满算力 → 上移</text>
+<circle cx="542.4" cy="162.6" r="5" fill="#333"/>
+<line x1="542.4" y1="162.6" x2="542.4" y2="530" stroke="#888" stroke-dasharray="4 4"/>
+<text x="550.4" y="182.6" font-size="13" fill="#333">脊点 I* = Π/β = 25.3 FLOP/B</text>
+<circle cx="219.5" cy="397.6" r="7" fill="#1f77b4" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="231.5" y="391.6" font-size="12.5" fill="#1f77b4" font-weight="bold">① vector add (I=0.083 → 25.6)</text>
+<circle cx="281.7" cy="351.1" r="7" fill="#9467bd" stroke="#9467bd" stroke-width="2.5"/>
+<text x="293.7" y="345.1" font-size="12.5" fill="#9467bd" font-weight="bold">② reduction (I=0.25 → 80)</text>
+<circle cx="281.7" cy="351.1" r="7" fill="#e377c2" stroke="#e377c2" stroke-width="2.5"/>
+<text x="293.7" y="375.1" font-size="12.5" fill="#e377c2" font-weight="bold">③ 朴素 matmul (I=0.25 → 80)</text>
+<circle cx="555.7" cy="162.6" r="7" fill="#2ca02c" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="539.7" y="198.6" font-size="12.5" fill="#2ca02c" font-weight="bold">④ tiled matmul (I=32 → 8100)</text>
+<text x="460.0" y="34" font-size="18" fill="#111" text-anchor="middle" font-weight="bold">演示图 1：四个 kernel 在 T4 Roofline 上的落点（Π=8100 GFLOPS，β=320 GB/s）</text>
+</svg>

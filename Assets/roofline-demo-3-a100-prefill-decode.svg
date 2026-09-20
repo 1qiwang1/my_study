@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect width="920" height="620" fill="white"/>
+<line x1="100.0" y1="60" x2="100.0" y2="530" stroke="#ddd"/>
+<text x="100.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-2</tspan></text>
+<line x1="230.0" y1="60" x2="230.0" y2="530" stroke="#ddd"/>
+<text x="230.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="360.0" y1="60" x2="360.0" y2="530" stroke="#ddd"/>
+<text x="360.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="490.0" y1="60" x2="490.0" y2="530" stroke="#ddd"/>
+<text x="490.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="620.0" y1="60" x2="620.0" y2="530" stroke="#ddd"/>
+<text x="620.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="750.0" y1="60" x2="750.0" y2="530" stroke="#ddd"/>
+<text x="750.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="880.0" y1="60" x2="880.0" y2="530" stroke="#ddd"/>
+<text x="880.0" y="552" font-size="13" fill="#666" text-anchor="middle">10<tspan dy="-6" font-size="10">4</tspan></text>
+<line x1="100" y1="530.0" x2="880" y2="530.0" stroke="#ddd"/>
+<text x="90" y="534.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="100" y1="436.0" x2="880" y2="436.0" stroke="#ddd"/>
+<text x="90" y="440.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="100" y1="342.0" x2="880" y2="342.0" stroke="#ddd"/>
+<text x="90" y="346.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">1</tspan></text>
+<line x1="100" y1="248.0" x2="880" y2="248.0" stroke="#ddd"/>
+<text x="90" y="252.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">2</tspan></text>
+<line x1="100" y1="154.0" x2="880" y2="154.0" stroke="#ddd"/>
+<text x="90" y="158.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="100" y1="60.0" x2="880" y2="60.0" stroke="#ddd"/>
+<text x="90" y="64.0" font-size="13" fill="#666" text-anchor="end">10<tspan dy="-6" font-size="10">4</tspan></text>
+<line x1="100" y1="530" x2="880" y2="530" stroke="#333" stroke-width="1.5"/>
+<line x1="100" y1="60" x2="100" y2="530" stroke="#333" stroke-width="1.5"/>
+<text x="490.0" y="595" font-size="15" fill="#222" text-anchor="middle">算术强度 I = FLOPs / Bytes（对数轴）</text>
+<text x="28" y="295.0" font-size="15" fill="#222" text-anchor="middle" transform="rotate(-90 28 295.0)">可达性能（TFLOPS，对数轴）</text>
+<polygon points="100.0,594.9 106.5,590.2 113.0,585.5 119.5,580.8 126.0,576.1 132.5,571.4 139.0,566.7 145.5,562.0 152.0,557.3 158.5,552.6 165.0,547.9 171.5,543.2 178.0,538.5 184.5,533.8 191.0,529.1 197.5,524.4 204.0,519.7 210.5,515.0 217.0,510.3 223.5,505.6 230.0,500.9 236.5,496.2 243.0,491.5 249.5,486.8 256.0,482.1 262.5,477.4 269.0,472.7 275.5,468.0 282.0,463.3 288.5,458.6 295.0,453.9 301.5,449.2 308.0,444.5 314.5,439.8 321.0,435.1 327.5,430.4 334.0,425.7 340.5,421.0 347.0,416.3 353.5,411.6 360.0,406.9 366.5,402.2 373.0,397.5 379.5,392.8 386.0,388.1 392.5,383.4 399.0,378.7 405.5,374.0 412.0,369.3 418.5,364.6 425.0,359.9 431.5,355.2 438.0,350.5 444.5,345.8 451.0,341.1 457.5,336.4 464.0,331.7 470.5,327.0 477.0,322.3 483.5,317.6 490.0,312.9 496.5,308.2 503.0,303.5 509.5,298.8 516.0,294.1 522.5,289.4 529.0,284.7 535.5,280.0 542.0,275.3 548.5,270.6 555.0,265.9 561.5,261.2 568.0,256.5 574.5,251.8 581.0,247.1 587.5,242.4 594.0,237.7 600.5,233.0 607.0,228.3 613.5,223.6 620.0,218.9 626.5,214.2 633.0,209.5 639.5,204.8 644.0,530.0 100.0,530.0" fill="#a8d8f0" opacity="0.30"/>
+<polygon points="644.0,530.0 646.0,201.5 652.5,201.5 659.0,201.5 665.5,201.5 672.0,201.5 678.5,201.5 685.0,201.5 691.5,201.5 698.0,201.5 704.5,201.5 711.0,201.5 717.5,201.5 724.0,201.5 730.5,201.5 737.0,201.5 743.5,201.5 750.0,201.5 756.5,201.5 763.0,201.5 769.5,201.5 776.0,201.5 782.5,201.5 789.0,201.5 795.5,201.5 802.0,201.5 808.5,201.5 815.0,201.5 821.5,201.5 828.0,201.5 834.5,201.5 841.0,201.5 847.5,201.5 854.0,201.5 860.5,201.5 867.0,201.5 873.5,201.5 880.0,201.5 880.0,530.0" fill="#b8e6b8" opacity="0.30"/>
+<line x1="100.0" y1="594.9" x2="706.0" y2="156.7" stroke="#1f77b4" stroke-width="2.5"/>
+<line x1="644.0" y1="201.5" x2="880.0" y2="201.5" stroke="#d62728" stroke-width="2.5"/>
+<text x="872.0" y="191.5" font-size="13" fill="#d62728" text-anchor="end" font-weight="bold">算力上限 Π = 312 TFLOPS</text>
+<text x="106.0" y="582.9" font-size="13" fill="#1f77b4" font-weight="bold">带宽斜线 β·I（β = 2.039 GB/s）</text>
+<text x="224.8" y="398.4" font-size="15" fill="#226a8c" text-anchor="middle">memory-bound 区</text>
+<text x="224.8" y="420.4" font-size="12" fill="#226a8c" text-anchor="middle">优化：减少访存 / 提高复用 → 右移</text>
+<text x="630.4" y="116.4" font-size="15" fill="#2c7a2c" text-anchor="middle">compute-bound 区</text>
+<text x="630.4" y="138.4" font-size="12" fill="#2c7a2c" text-anchor="middle">优化：填满算力 → 上移</text>
+<circle cx="644.0" cy="201.5" r="5" fill="#333"/>
+<line x1="644.0" y1="201.5" x2="644.0" y2="530" stroke="#888" stroke-dasharray="4 4"/>
+<text x="652.0" y="221.5" font-size="13" fill="#333">脊点 I* = Π/β = 153.0 FLOP/B</text>
+<circle cx="360.0" cy="406.9" r="7" fill="#d62728" stroke="#d62728" stroke-width="2.5"/>
+<text x="376.0" y="414.9" font-size="12.5" fill="#d62728" font-weight="bold">Decode (I≈1 → 2.0 TFLOPS，严重 memory-bound)</text>
+<circle cx="620.0" cy="218.9" r="7" fill="#2ca02c" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="636.0" y="206.9" font-size="12.5" fill="#2ca02c" font-weight="bold">Prefill (I≈100 → 204 TFLOPS，接近脊点)</text>
+<text x="460.0" y="34" font-size="18" fill="#111" text-anchor="middle" font-weight="bold">演示图 3：LLaMA-7B @ A100 的 Prefill / Decode 落点（FP16：Π=312 TFLOPS，β=2.039 TB/s）</text>
+</svg>
