@@ -3,11 +3,12 @@ title: mHC 流形约束超连接
 tags: [AI-Infra, 训练, 论文]
 aliases: [mHC, Manifold-Constrained Hyper-Connections, 超连接, HC, 残差流]
 status: active
-last_reviewed: 2026-09-17
+last_reviewed: 2026-09-20
 sources:
   - raw/PDFs/2512.24880v2.pdf
   - raw/PDFs/2609.05309v1.pdf
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
+  - output/mHC-论文精读-2026-09-20.md
 ---
 
 # mHC 流形约束超连接
@@ -29,6 +30,14 @@ $$ X_{l+1}=B_lX_l+C_l\mathcal F_l(A_{l-1}X_l),\qquad (A_l,B_l,C_l)=\mathcal H(X_
 - **配置**:V4.1-Flash 取 $n=4$(`hc_mult=4`),每个 token 维持 4 条 5120 维残差流
 - **训练收益**:在规模化训练中给出可测的性能提升与更好的可扩展性,是 V4/V4.1 架构改造三件套之一(另两件是 CSA/HCA 混合注意力与 Muon)
 
+## 原始论文要点(arXiv:2512.24880v2,详见 [[mHC-论文精读-2026-09-20|output/mHC-论文精读-2026-09-20.md]])
+
+- **流形选择**:$\mathcal{H}^{res}$ 投影到 **Birkhoff 多面体**(双随机矩阵),三条性质:谱范数 $\leq 1$(非扩张)、对矩阵乘法封闭(任意深度复合仍稳定)、是置换矩阵凸包(残差混合 = 置换的凸组合);$n=1$ 时退化为标准恒等映射。$\mathcal{H}^{pre}=\sigma(\cdot)\in(0,1)$、$\mathcal{H}^{post}=2\sigma(\cdot)\in(0,2)$ 实现非负约束(论文式 6–8)
+- **不稳定实证(27B)**:HC 复合映射 Amax Gain 峰值约 **3000**,mHC 约束后最大约 **1.6**(降三个数量级);HC 在约 12k 步出现 loss 突增(论文图 2、3、7)
+- **性能(27B,论文表 4)**:mHC 相对 Baseline 最终 loss 降 0.021;相对 HC 在 BBH **+2.1**、DROP **+2.3**,8 项基准中 7 项超 Baseline(MATH 26.0 略低于 HC 26.4)
+- **系统开销(论文 §4.3)**:$n=4$ 时端到端额外训练时间开销 **6.7%**。手段:RMSNorm 除法后移 + kernel fusion(应用 kernel 读 $(3n+1)C\to(n+1)C$、写 $3nC\to nC$)、TileLang 实现、SK 20 次迭代单 kernel 化、选择性重算(最优块 $L_r^{*}\approx\sqrt{nL/(n+2)}$,与 PP stage 边界对齐)、DualPipe 扩展(MLP $\mathcal{F}_{post,res}$ 走高优先级计算流,attention 禁用 persistent kernel 保证通信可抢占)
+- **通信代价(论文 §3.2)**:残差流 ×n 使 PP stage 边界 P2P 通信量变为 **n 倍**;HC/mHC 的单层残差维护访存为 $(5n+1)C+n^2+2n$ 读(标准残差仅 $2C$)
+
 ## 实证:训练后的模型真的用满了 4 条流吗?
 
 Huawei 团队对 DeepSeek-V4-Flash 的四流残差通路做了剖析(有效流数、跨流残差权重、流间余弦相似度):
@@ -46,11 +55,12 @@ Huawei 团队对 DeepSeek-V4-Flash 的四流残差通路做了剖析(有效流�
 
 - 使用方:[[DeepSeek-V4]]、[[DeepSeek-V4.1-Flash]](Single-Pass mHC)
 - 上游背景:[[激活重计算]](同为"用结构换训练稳定性/显存"的思路)、[[分布式训练进程组]]
-- 相关组件:[[MLA 多头潜在注意力]]、[[MTP 多 token 预测]]
+- 相关组件:[[MLA 多头潜在注意力]]、[[MTP 多 token 预测]]、[[DualPipe 流水线调度]](mHC 扩展其调度以重叠 n 倍 PP 通信与重算)
 
 ## 待深挖(知识缺口)
 
-- Res/Pre/Post 三个投影各自约束到哪个流形的完整定义与消融(Sinkhorn 之外是否有更廉价约束)
+- ~~Res/Pre/Post 三个投影各自约束到哪个流形的完整定义与消融~~(已解决:见上「原始论文要点」;仍缺各约束组件的消融数据,论文表 1 只消融了 HC 三映射)
+- Sinkhorn 迭代次数(20)与投影精度/开销的权衡曲线;近似双随机导致的反向增益偏差(单层略偏离 1)对更深模型的影响
 - Single-Pass 挪动系数的近似误差与"融合 kernel 省下的读写"的定量对照
 - 后段残差混合收益小是否随模型规模/数据变化;是否可以把四流收缩为动态 2 流
 - 与 DeepSeek-V4.1-Flash 具体实现的差异(其 n-gram/Engram 侧改动是否影响残差流使用模式)
