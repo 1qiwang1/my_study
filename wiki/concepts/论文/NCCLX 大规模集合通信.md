@@ -3,9 +3,11 @@ title: NCCLX 大规模集合通信
 tags: [AI-Infra, 通信, 论文]
 aliases: [CTran, FTAR, AllToAllvDynamic, DQPLB]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-19
 sources:
   - raw/ai-infra/论文/Collective Communication for 100k+ GPUs.md
+  - raw/PDFs/2510.20171v4.pdf
+  - https://arxiv.org/abs/2510.20171
 ---
 
 # NCCLX 大规模集合通信
@@ -33,7 +35,9 @@ sources:
 
 - 对比基础:[[NCCL]](内核驱动复制式)→ 主机驱动零拷贝
 - 推理 MoE:[[MoE 通信]](AllToAllvDynamic)
+- 全文精读:[[NCCLX-论文精读-2026-09-19]](含 DQPLB 报文格式、FTAR 定参、AllToAllvDynamic 元数据交换顺序、初始化/内存优化逐项数字与 18 张原图)
+- 同类对照:[[VCCL-论文精读-2026-09-19]](VCCL §2.3 将 NCCLX 列为对比基线)
 
 ## 待深挖(知识缺口)
 
-- 容错 AllReduce 与弹性训练的细节
+- 容错 AllReduce 与弹性训练的细节(已于 [[NCCLX-论文精读-2026-09-19]] §3.8 补全 HSDP/FTAR 机制与定参;丢梯度精度影响论文未说明)
