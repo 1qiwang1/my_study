@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-20：生成 [[output/Roofline-性能分析使用指南]]（基于 [[wiki/concepts/算子/Roofline 模型]] 与两份摘要原创整合：公式与脊点、读图三细节、四步实战流程、Prefill/Decode 落点、CPU/GPU 工具链、三误判与速查清单，附来源追溯）
 - 2026-09-20：摄入 [[raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客]]（CPU/HPC 视角通用教程），更新 [[wiki/concepts/算子/Roofline 模型]]（OI 术语对照、CPU 峰值手算、点在屋顶之下的解读、垂直/水平移动策略、多层 roofline、ERT/LIKWID/Intel Advisor 工具链），新增 [[wiki/summaries/摘要-Roofline-CSDN完整介绍与使用指南]]
 - 2026-09-19：存量论文精读 [[output/DeepSeek-V3.2-论文精读-2026-09-19]]（arXiv:2512.02556v1，DSA + Scaling GRPO + Agentic 任务合成；新建 [[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]，更新 [[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]] 补一手结构/训练配方细节并清偿部分「待深挖」，原文 9 张图存入 Assets/）
 - 2026-09-18：存量论文精读 [[output/Mooncake-论文精读-2026-09-18]]（arXiv:2407.00079v4，FAST'25 Best Paper；新建精读文档与 [[output/论文精读-索引]]，更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]] 补 §9 相关系统对比并清偿其「待深挖」）
