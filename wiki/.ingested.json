@@ -936,5 +936,14 @@
       "wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性.md"
     ],
     "note": "补录：本文是 2026-09-14 已摄入的「-new」版本的早期稿（理论值与 cost model 部分），内容已被 -new 覆盖，仅登记避免重复摄入"
+  },
+  "raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客.md": {
+    "last_ingested": "2026-09-20",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-Roofline-CSDN完整介绍与使用指南.md",
+    "concepts": [
+      "wiki/concepts/算子/Roofline 模型.md"
+    ],
+    "note": "CSDN 通用教程（CPU/HPC 视角）：OI 术语对照、CPU 峰值手算、四步用法、点在屋顶之下解读、垂直/水平优化、多层 roofline、ERT/LIKWID/Intel SDE/Intel Advisor 工具链"
   }
 }

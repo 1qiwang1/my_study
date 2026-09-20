@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-20：摄入 [[raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客]]（CPU/HPC 视角通用教程），更新 [[wiki/concepts/算子/Roofline 模型]]（OI 术语对照、CPU 峰值手算、点在屋顶之下的解读、垂直/水平移动策略、多层 roofline、ERT/LIKWID/Intel Advisor 工具链），新增 [[wiki/summaries/摘要-Roofline-CSDN完整介绍与使用指南]]
 - 2026-09-19：存量论文精读 [[output/DeepSeek-V3.2-论文精读-2026-09-19]]（arXiv:2512.02556v1，DSA + Scaling GRPO + Agentic 任务合成；新建 [[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]，更新 [[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]] 补一手结构/训练配方细节并清偿部分「待深挖」，原文 9 张图存入 Assets/）
 - 2026-09-18：存量论文精读 [[output/Mooncake-论文精读-2026-09-18]]（arXiv:2407.00079v4，FAST'25 Best Paper；新建精读文档与 [[output/论文精读-索引]]，更新 [[wiki/concepts/论文/Mooncake 解耦推理架构]] 补 §9 相关系统对比并清偿其「待深挖」）
 - 2026-09-17：摄入 **DeepSeek-V4 家族与长上下文 KV 压缩** 一批（2 篇笔记同步助手 + 10 篇 arXiv + 3 篇剪藏 + 补录 1 篇 PDF）。新建 [[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/mHC 流形约束超连接]]、[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]、[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/推理/长上下文 KV Cache 压缩]]、[[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]、[[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]；更新 [[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]]
@@ -126,6 +127,7 @@ CUDA / 基础:
 - [ ] GPI 后端能力/依赖矩阵、GDAKI vs GPI 实测对比
 - [ ] 补 ZeRO 数据并行优化概念卡
 - [ ] 每周跑一次 Lint 和复习队列
+- [ ] GPU 侧 Roofline 自动化工具(Nsight Compute/ncu)多层 roofline 实测;本机 ERT/LIKWID 经验脊点对照理论值
 - [ ] DeepSeek-V4.1-Flash 的 HSI 后训练损失形式(报告未公开)
 - [ ] Reuse 模式"仅改 Q"的表达缺口在真实任务上的定位
 - [ ] HSI 候选池大小(2048 块 × 8 位置)与质量/成本的敏感度扫描
