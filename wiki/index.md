@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-21：存量论文精读 [[output/mHC残差流剖析-论文精读-2026-09-21]]（arXiv:2609.05309v1，Huawei；对 DeepSeek-V4-Flash 0731 checkpoint 四流 mHC 做真前向剖析：$n_{\mathrm{eff}}$ 读 1.998/写 1.775、主导流按深度重组、层 22–42 混合器 $\delta=0.009$ 近恒等；干预实测后段换 $\bm I_4$ 仅 PPL +1.9% 而浅层 +41.4%、浅层换成 Token mean 仅 +0.2%；新建 [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]，更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 把其「实证」小节从二手转述升级为一手数据并否定「四流可收缩为 2 流」，论文 15 个图元存入 `Assets/`）
 - 2026-09-20：存量论文精读 [[output/mHC-论文精读-2026-09-20]]（arXiv:2512.24880v2，DeepSeek-AI；Birkhoff 双随机流形约束 + Sinkhorn-Knopp 20 迭代 + TileLang kernel 融合 + DualPipe 扩展，n=4 开销 6.7%；更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 补一手公式/消融/系统细节并清偿其「待深挖」首项，原文 8 张图存入 Assets/）
 - 2026-09-20：生成 [[output/Roofline-性能分析使用指南]]（基于 [[wiki/concepts/算子/Roofline 模型]] 与两份摘要原创整合：公式与脊点、读图三细节、四步实战流程、Prefill/Decode 落点、CPU/GPU 工具链、三误判与速查清单，附来源追溯）
 - 2026-09-20：摄入 [[raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客]]（CPU/HPC 视角通用教程），更新 [[wiki/concepts/算子/Roofline 模型]]（OI 术语对照、CPU 峰值手算、点在屋顶之下的解读、垂直/水平移动策略、多层 roofline、ERT/LIKWID/Intel Advisor 工具链），新增 [[wiki/summaries/摘要-Roofline-CSDN完整介绍与使用指南]]
@@ -107,7 +108,7 @@ CUDA / 基础:
 - [[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]]
 - [[wiki/concepts/CUDA与GPU/NUMA 与 NUMA 亲和性]]、[[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/算子/规约 Reduce 算子]]
 - [[wiki/concepts/算子/Grouped GEMM]]
-- [[wiki/concepts/Transformer 模型/Transformer 架构]]、[[wiki/concepts/Transformer 模型/模型量化与剪枝]]
+- [[wiki/concepts/Transformer 模型/Transformer 架构]]、[[wiki/concepts/Transformer 模型/模型量化与剪枝]]、[[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]
 
 ## 标签聚合
 
@@ -135,6 +136,11 @@ CUDA / 基础:
 - [ ] HSI 候选池大小(2048 块 × 8 位置)与质量/成本的敏感度扫描
 - [ ] Ascend 与 NVIDIA 同规模 MoE 后训练的 MFU 横向对比
 - [ ] `NCCL_SYM_KERNEL` / `NCCL_SYM_CTAS` 在 H20 8-rank 的取值扫描
+- [ ] 补 Sinkhorn–Knopp 归一化概念卡(算法/收敛性/Jacobian 结构/GPU kernel 化;mHC 与残差流剖析两篇都依赖)
+- [ ] 补 Birkhoff 多面体与双随机矩阵概念卡(谱范数 1、对乘法封闭、置换矩阵凸包三条性质)
+- [ ] 补 Hyper-Connections(HC, arXiv:2409.19606)本体概念卡(静态+动态分量组合、Res/Pre/Post 原始参数化)
+- [ ] 获取并精读 stream collapse 分析(arXiv:2606.03483, 120M/360M nanoGPT HC 模型)——arXiv:2609.05309v1 的直接对话对象,库内无 PDF
+- [ ] 残差流利用率:后段混合器可省的结论能否从推理侧外推到训练侧(需训练时 routing margins 与 mixer 轨迹)
 
 各概念卡「待深挖」缺口汇总(2026-08-29,摄入/归档时持续更新):
 
@@ -171,6 +177,10 @@ CUDA / 基础:
 - [[wiki/concepts/论文/DeepEP 通信内核]] — normal(HT) warp pipeline;NVSHMEM/IBGDA vs GIN 性能矩阵
 - [[wiki/concepts/论文/GIN 设备发起网络通信]] — GIN window 寻址与流控;GPI 部署矩阵
 - [[wiki/concepts/论文/Mooncake 解耦推理架构]] — Splitwise/DistServe 与 Mooncake 的差异
+
+**模型 / Transformer**
+- [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]] — 训练侧外推;$n=3$ 重训练对照;Token mean 的跨语料鲁棒性;层 22 attention 侧尖峰的成因
+- [[wiki/concepts/论文/mHC 流形约束超连接]] — Sinkhorn 迭代次数与投影精度/开销权衡曲线;Single-Pass 近似误差 vs 融合 kernel 收益的定量对照;与 V4.1-Flash 实现的差异
 
 ## 复习队列
 
