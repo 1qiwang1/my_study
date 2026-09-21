@@ -3,9 +3,10 @@ title: NCCL EP
 tags: [AI-Infra, 通信, 推理, 论文]
 aliases: [Expert Parallelism, ncclEpDispatch, ncclEpCombine]
 status: active
-last_reviewed: 2026-08-23
+last_reviewed: 2026-09-21
 sources:
   - raw/clippings/NCCL EP Towards a Unified Expert Parallel Communication API for NCCL.md
+  - raw/PDFs/2603.13606v3.pdf
   - https://arxiv.org/abs/2603.13606
 ---
 
@@ -45,6 +46,7 @@ sources:
 - 阶段划分:[[Prefill 与 Decode]](LL↔decode、HT↔prefill)
 - 模型场景:[[DeepSeek-V3]](DeepEP 优化对象与 7168 hidden 示例)
 - 生态对比:[[NCCLX 大规模集合通信]](NCCL 替代品 vs NCCL 扩展)
+- 全文精读:[[NCCL-EP-论文精读-2026-09-21]](2026-09-21 全文精读,含论文原图 8 张、表 7 个、公式 3 个)
 
 ## 应用/示例
 
