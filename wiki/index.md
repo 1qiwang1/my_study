@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-22：存量论文精读 [[output/YOCO-U-论文精读-2026-09-22]]（arXiv:2604.01220v1，Microsoft Research + 清华；YOCO decoder-decoder + 浅层 Self-Decoder 递归（USD，默认 $T=3$/$2\times$ FLOPs）：全局 KV Cache $O(ND)$ 与 $T$ 无关、prefill 线性；等 FLOPs 下游平均 +4.45、省 62% tokens、数学 Thinking SFT +24.4%；H100+Nano-vLLM 实测 prefill ~$10\times$ Transformer/~$20\times$ RINS、KV 显存相对 RINS 省 ~$38\times$、decode 仅让 5%；更新 [[wiki/concepts/论文/YOCO 解码器-解码器架构]] 补一手公式/实验/消融并部分清偿其「递归步数最优点」待深挖，原文 10 张图存入 `Assets/`）
 - 2026-09-21：存量论文精读 [[output/mHC残差流剖析-论文精读-2026-09-21]]（arXiv:2609.05309v1，Huawei；对 DeepSeek-V4-Flash 0731 checkpoint 四流 mHC 做真前向剖析：$n_{\mathrm{eff}}$ 读 1.998/写 1.775、主导流按深度重组、层 22–42 混合器 $\delta=0.009$ 近恒等；干预实测后段换 $\bm I_4$ 仅 PPL +1.9% 而浅层 +41.4%、浅层换成 Token mean 仅 +0.2%；新建 [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]，更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 把其「实证」小节从二手转述升级为一手数据并否定「四流可收缩为 2 流」，论文 15 个图元存入 `Assets/`）
 - 2026-09-20：存量论文精读 [[output/mHC-论文精读-2026-09-20]]（arXiv:2512.24880v2，DeepSeek-AI；Birkhoff 双随机流形约束 + Sinkhorn-Knopp 20 迭代 + TileLang kernel 融合 + DualPipe 扩展，n=4 开销 6.7%；更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 补一手公式/消融/系统细节并清偿其「待深挖」首项，原文 8 张图存入 Assets/）
 - 2026-09-20：生成 [[output/Roofline-性能分析使用指南]]（基于 [[wiki/concepts/算子/Roofline 模型]] 与两份摘要原创整合：公式与脊点、读图三细节、四步实战流程、Prefill/Decode 落点、CPU/GPU 工具链、三误判与速查清单，附来源追溯）
