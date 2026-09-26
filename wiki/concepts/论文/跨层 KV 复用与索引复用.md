@@ -3,11 +3,12 @@ title: 跨层 KV 复用与索引复用
 tags: [AI-Infra, 推理, 论文]
 aliases: [CLA, Cross-Layer Attention, IndexCache, CLSA, HySparse, HISA, CSA2, 跨层注意力]
 status: active
-last_reviewed: 2026-09-17
+last_reviewed: 2026-09-26
 sources:
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - raw/PDFs/2606.06467v1.pdf
   - raw/PDFs/2606.19348v1.pdf
+  - output/CLSA-论文精读-2026-09-26.md
 ---
 
 # 跨层 KV 复用与索引复用
@@ -22,7 +23,7 @@ sources:
 | --- | --- | --- | --- |
 | Cross-Layer Attention (CLA) | 部分注意力层直接读前面层产生的 KV | KV 存储 | 各层仍算自己的注意力,**算力不省** |
 | IndexCache | 层间复用 Top-K 索引 | Indexer 运行次数 | 主 KV 仍按层保存,**存储不省** |
-| YOIO / CLSA | 复用 YOCO 结构 + 全网只算一次稀疏路由 | 一半 KV + 路由开销 | 多层共用一次选出的 Top-K,对性能有影响 |
+| YOIO / CLSA | 复用 YOCO 结构 + 全网只算一次稀疏路由 | 一半 KV + 路由开销(解码路由项从逐层 $\eta LN$ → 全局一次 $\eta N$) | 多层共用一次选出的 Top-K 对质量的影响:一手实测(4B/128K,$W_2=2048$)近无损(CE 差 ≤0.006),合法性系于跨层打分经验相似性 + 蒸馏共识;但 WinoGrande 唯一明显回落(0.616<0.630,论文未解释),且固定预算无任务自适应。详见 [[CLSA 跨层稀疏注意力]] |
 | HySparse | 稀疏层复用稠密层 KV | 稀疏层的 KV | 仍需完整注意力层(算力与显存代价) |
 | HISA | 块级粗筛 + token 级精筛两级索引 | Indexer 打分次数 | 每层都要重做块池化打分 |
 | **CSA2**(DeepSeek-V4.1) | 跨层共享 main KV 与 Indexer K + 复用 Top-K,并把"缓存共享"与"索引复用"**解耦** | 三个维度同时压 | 需要训练感知的约束(HSI) |
@@ -46,6 +47,7 @@ sources:
 
 - 采用者:[[DeepSeek-V4.1-Flash]](CSA2 + HSI)、[[DeepSeek-V4]](CSA/HCA)
 - 架构血脉:[[YOCO 解码器-解码器架构]]
+- 一手精读的共享索引方案:[[CLSA 跨层稀疏注意力]](arXiv:2606.06467)
 - 框架:[[长上下文 KV Cache 压缩]]、[[KV Cache]]
 - 稀疏检索:[[DeepSeek Sparse Attention (DSA)]]
 

@@ -3,13 +3,14 @@ title: YOCO 解码器-解码器架构
 tags: [AI-Infra, 推理, 论文]
 aliases: [YOCO, You Only Cache Once, YOCO-U, Universal YOCO, Decoder-Decoder, KV-Mirror]
 status: active
-last_reviewed: 2026-09-22
+last_reviewed: 2026-09-26
 sources:
   - raw/PDFs/2604.01220v1.pdf
   - raw/PDFs/2606.06467v1.pdf
   - raw/笔记同步助手/2026-09-11/DeepSeek V4.1 也转向了采用YOCO.md
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - output/YOCO-U-论文精读-2026-09-22.md
+  - output/CLSA-论文精读-2026-09-26.md
 ---
 
 # YOCO 解码器-解码器架构
@@ -32,7 +33,7 @@ sources:
   - **推理效率(H100+Nano-vLLM,表 8/9/10)**:prefill 相对 vanilla Transformer 约 $10\times$、相对 RINS 约 $20\times$(256K);decode 相对非递归 YOCO 仅牺牲 5%;单序列 KV 显存相对 RINS 省约 $38\times$(256K:542 MB vs 20480 MB)
   - **消融(表 5)**:浅层(Self-Decoder)循环 > 深层(Cross-Decoder)循环;**共享 KV 是关键**(去掉后平均 47.34→46.41);性能与宽深布局几乎无关
   - **表示分析(图 8)**:USD 内各循环角距离模式一致(稳定),但平均距离递减→表示趋近**不动点**(边际递减);Self/Cross-Decoder 交界处角距离尖增→功能分工(前者精炼、后者检索解码)
-- **CLSA / YOIO(Cross-Layer Sparse Attention, arXiv 2606.06467)**:在 YOCO 的 KV 共享之上**再共享路由索引**——单个 Indexer 只做一次 token 级 Top-K,结果跨所有 cross-decoder 层复用,保留 token 稀疏的细粒度选择力,同时把路由开销摊薄。128K 上下文报告最高 **7.6× 解码加速、17.1× 端到端吞吐提升**,且注意力模式分析显示"共享一份索引"对行为影响很小
+- **CLSA / YOIO(Cross-Layer Sparse Attention, arXiv 2606.06467)**:在 YOCO 的 KV 共享之上**再共享路由索引**——单个 Indexer 只做一次 token 级 Top-K,结果跨所有 cross-decoder 层复用,保留 token 稀疏的细粒度选择力,同时把路由开销摊薄。一手细节见 [[wiki/concepts/论文/CLSA 跨层稀疏注意力]] 与 [[output/CLSA-论文精读-2026-09-26]]:解码复杂度路由项从 DSA 的逐层 $\eta LN$ 降为全局一次 $\eta N$;两阶段蒸馏训练(共识目标 $\bar A$ + $\lambda=0.1$);4B/B200 实测 $W_2=2048$(1:16)覆盖约 80% 注意力打分、CE 差 ≤0.006 近无损,128K 解码 **7.6×**、端到端 **17.1×**;注意力模式分析显示"共享一份索引"对行为影响很小(合法性来自跨层打分的经验相似性,非块结构)
 - **对 DeepSeek 的影响**:DeepSeek-V4.1-Flash 的 CED(Causal Encoder-Decoder)直接借鉴 YoCo,并把 Self/Cross-Decoder 换个视角称为 Causal-Encoder / Decoder;差别在 CED 的前半段后 18 层用 CSA2(带压缩的稀疏注意力 + SWA)而不是 ESA,并对 Decoder 的局部 KV 做 Bounded Replay
 
 ## 家族对照
@@ -56,4 +57,4 @@ sources:
 - 第 $L/2$ 层作为全局记忆来源的取舍:更浅/更深取 KV 对质量与成本的影响
 - ~~YOCO-U 的递归步数与 FLOP 预算的最优点~~ **已部分清偿(2026-09-22,YOCO-U 精读)**:默认 $T=3$($2\times$ FLOPs),循环扩展到 $T=5$($3\times$ FLOPs)仍持续提升,但图 8 角距离显示表示趋近不动点、边际递减;**闭合的最优 $T$ 随规模/任务的变化规律论文仍未给出**
 - YOCO-U 的 MoE 与被循环 Self-Decoder 的交互:若 MoE FFN 在循环块内,EP all-to-all 是否随 $T$ 倍增(论文未拆解,与通信栈最相关的缺口)
-- CLSA 的"全网共享一份索引"在层的极端分工(浅层语义 vs 深层语法)下是否会成为瓶颈
+- CLSA 的"全网共享一份索引"在层的极端分工(浅层语义 vs 深层语法)下是否会成为瓶颈 —— **部分回应(2026-09-26,CLSA 精读)**:论文以跨层注意力打分的经验相似性 + 多层蒸馏共识目标 $\bar A$ 论证共享合法性,4B/128K 近无损;但 WinoGrande 上 CLSA 0.616<稠密 YOCO 0.630 是唯一明显回落项,提示层分工强时可能仍有代价(论文未解释)

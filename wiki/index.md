@@ -19,6 +19,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-09-26：存量论文精读 [[output/CLSA-论文精读-2026-09-26]]（arXiv:2606.06467v1，Microsoft Research + 清华；YOIO/CLSA：在 YOCO 的 KV 共享之上把共享延伸到路由——单个 indexer 全网只算一次 token 级 top-$k$、16 个 cross-decoder 层复用，解码路由项从 DSA 的逐层 $\eta LN$ 降为全局一次 $\eta N$；两阶段蒸馏（共识目标 $\bar A$、$\lambda=0.1$）；4B/B200+vLLM 实测 $W_2=2048$（1:16）覆盖约 80% 注意力打分、CE 差 ≤0.006 近无损，128K 解码 7.6×、端到端 17.1×、逐层延迟 2.28→0.31ms；新建 [[wiki/concepts/论文/CLSA 跨层稀疏注意力]]，更新 [[wiki/concepts/论文/YOCO 解码器-解码器架构]] 与 [[wiki/concepts/论文/跨层 KV 复用与索引复用]] 补一手数据并部分回应「共享索引是否成瓶颈」，原文 7 张图存入 `Assets/`）
 - 2026-09-22：存量论文精读 [[output/YOCO-U-论文精读-2026-09-22]]（arXiv:2604.01220v1，Microsoft Research + 清华；YOCO decoder-decoder + 浅层 Self-Decoder 递归（USD，默认 $T=3$/$2\times$ FLOPs）：全局 KV Cache $O(ND)$ 与 $T$ 无关、prefill 线性；等 FLOPs 下游平均 +4.45、省 62% tokens、数学 Thinking SFT +24.4%；H100+Nano-vLLM 实测 prefill ~$10\times$ Transformer/~$20\times$ RINS、KV 显存相对 RINS 省 ~$38\times$、decode 仅让 5%；更新 [[wiki/concepts/论文/YOCO 解码器-解码器架构]] 补一手公式/实验/消融并部分清偿其「递归步数最优点」待深挖，原文 10 张图存入 `Assets/`）
 - 2026-09-21：存量论文精读 [[output/mHC残差流剖析-论文精读-2026-09-21]]（arXiv:2609.05309v1，Huawei；对 DeepSeek-V4-Flash 0731 checkpoint 四流 mHC 做真前向剖析：$n_{\mathrm{eff}}$ 读 1.998/写 1.775、主导流按深度重组、层 22–42 混合器 $\delta=0.009$ 近恒等；干预实测后段换 $\bm I_4$ 仅 PPL +1.9% 而浅层 +41.4%、浅层换成 Token mean 仅 +0.2%；新建 [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]，更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 把其「实证」小节从二手转述升级为一手数据并否定「四流可收缩为 2 流」，论文 15 个图元存入 `Assets/`）
 - 2026-09-20：存量论文精读 [[output/mHC-论文精读-2026-09-20]]（arXiv:2512.24880v2，DeepSeek-AI；Birkhoff 双随机流形约束 + Sinkhorn-Knopp 20 迭代 + TileLang kernel 融合 + DualPipe 扩展，n=4 开销 6.7%；更新 [[wiki/concepts/论文/mHC 流形约束超连接]] 补一手公式/消融/系统细节并清偿其「待深挖」首项，原文 8 张图存入 Assets/）
@@ -95,7 +96,7 @@ tags: [AI-Infra, 索引]
 
 - [[wiki/concepts/论文/NCCLX 大规模集合通信]]、[[wiki/concepts/论文/GIN 设备发起网络通信]]、[[wiki/concepts/论文/DeepSeek-V3]]、[[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/论文/MLA 多头潜在注意力]]、[[wiki/concepts/论文/MTP 多 token 预测]]、[[wiki/concepts/论文/DualPipe 流水线调度]]、[[wiki/concepts/论文/NCCL EP]]、[[wiki/concepts/论文/DeepEP 通信内核]]
 - **DeepSeek-V4 家族与长上下文(2026-09-17 摄入)**：[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]
-- 架构路线：[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
+- 架构路线：[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/CLSA 跨层稀疏注意力]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
 - 推理与服务：[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]
 - 训练平台：[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]
 
