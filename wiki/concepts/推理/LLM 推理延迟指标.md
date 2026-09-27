@@ -3,9 +3,10 @@ title: LLM 推理延迟指标
 tags: [AI-Infra, 推理]
 aliases: [TTFT, TPOT, ITL]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-09-27
 sources:
   - raw/ai-infra/推理框架/基本概念.md
+  - raw/clippings/zero-to-sglang-第5章-Benchmark入门.md
 ---
 
 # LLM 推理延迟指标
@@ -32,4 +33,4 @@ sources:
 
 ## 待深挖(知识缺口)
 
-- TTFT/TPOT 的量化测量方法
+- [x] TTFT/TPOT 的量化测量方法(2026-09-27 清偿:[[output/LLM推理Benchmark实战指南]] §2 给出 E2E 算例与 TPOT 带宽下限估算,§3-4 给出分位数报告、预热/种子固定与 SGLang 四层工具的测量边界)
