@@ -3,12 +3,13 @@ title: KV Cache
 tags: [AI-Infra, 推理]
 aliases: [键值缓存, PagedAttention, GQA, MLA]
 status: active
-last_reviewed: 2026-09-17
+last_reviewed: 2026-09-27
 sources:
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
   - raw/笔记同步助手/2026-09-07/超轻量AI Infra 入门教程02——kv cache(1).md
   - raw/笔记同步助手/2026-09-02/KV Cache ：显存吃光.md
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
+  - raw/clippings/zero-to-sglang-第4章-推理的核心数据结构入门.md
 ---
 
 # KV Cache

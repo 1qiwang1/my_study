@@ -954,5 +954,14 @@
       "wiki/concepts/推理/LLM 推理延迟指标.md"
     ],
     "note": "zero-to-sglang 第5章 Benchmark 入门：两类 benchmark 区分、TTFT/TPOT/ITL/E2E 与 Throughput/Goodput、SGLang 四层工具与请求集、可复现参数清单、九误区；增强 Roofline 物理来源与交叉验证"
+  },
+  "raw/clippings/zero-to-sglang-第4章-推理的核心数据结构入门.md": {
+    "last_ingested": "2026-09-27",
+    "times_ingested": 1,
+    "summary": "output/推理的核心数据结构入门-KVCache.md",
+    "concepts": [
+      "wiki/concepts/推理/KV Cache.md"
+    ],
+    "note": "zero-to-sglang 第4章：KV Cache 来源与生命周期（Prefill 写入/Decode 追加）、naive 显存公式 B×T×L×2×n_kv×d_h×s 与 Qwen3-4B 算例、多请求连续分配四问题；output 复刻版在计算处附参数逐符号讲解"
   }
 }
