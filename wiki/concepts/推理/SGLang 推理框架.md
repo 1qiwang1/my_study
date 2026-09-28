@@ -3,9 +3,10 @@ title: SGLang 推理框架
 tags: [AI-Infra, 推理, SGLang]
 aliases: [SGLang Runtime, RadixCache]
 status: active
-last_reviewed: 2026-09-01
+last_reviewed: 2026-09-28
 sources:
   - raw/PDFs/SGLang.pdf
+  - raw/clippings/zero-to-sglang-part2第1章-mini-sglang推理引擎长什么样.md
 ---
 
 # SGLang 推理框架

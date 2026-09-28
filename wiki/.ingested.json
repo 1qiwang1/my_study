@@ -963,5 +963,14 @@
       "wiki/concepts/推理/KV Cache.md"
     ],
     "note": "zero-to-sglang 第4章：KV Cache 来源与生命周期（Prefill 写入/Decode 追加）、naive 显存公式 B×T×L×2×n_kv×d_h×s 与 Qwen3-4B 算例、多请求连续分配四问题；output 复刻版在计算处附参数逐符号讲解"
+  },
+  "raw/clippings/zero-to-sglang-part2第1章-mini-sglang推理引擎长什么样.md": {
+    "last_ingested": "2026-09-28",
+    "times_ingested": 1,
+    "summary": "output/mini-sglang-推理引擎长什么样.md",
+    "concepts": [
+      "wiki/concepts/推理/SGLang 推理框架.md"
+    ],
+    "note": "part2 第1章：模型调用 vs 推理引擎、四项核心职责、四层逻辑架构与进程视图、控制/数据路径、WAITING→PREFILL→DECODE→FINISHED 状态机、core.py 的 SamplingParams/Req/Batch/Context、Part II 问题驱动实现路线"
   }
 }
