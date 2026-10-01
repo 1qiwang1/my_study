@@ -19,6 +19,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-10-01：论文精读 [[output/HOCCL-论文精读-2026-10-01]]（arXiv:2609.34334v1，中科大 + 中国移动苏州 + 鹏城实验室，15 页，已投稿 IEEE；**把集合通信从 SM 上摘下来**——用 CPU 驱动的 DMA/copy engine 承载跨节点通信，实现零 SM。**问题侧新账本**：式 (1) 定义争用率 $I_{\text{sum}}$，实测 32×H800 上 PP+DP 平均占 11.2 个 SM ≈ 全卡 10%（表 1），$I_{\text{sum}}\approx10\%$ 时前向慢 8.5%、反向慢 7.7%（图 2b），TP/EP 争用率为 0（属前台流量不与计算重叠）。**方法**：Stream Manager 用 `cuStreamWriteValue32/WaitValue32` + flag pool + 三态状态机（idle→DMA copying→RNIC）重建 stream 顺序语义；P2P 执行器把 staging buffer 放在**同 PCIe switch、到 RNIC 等距的对称 GPU** 上，配 chunk 流水与多 QP 掩盖 5× DMA 启动延迟；调度器把用户集合 $C$ 按式 (2) 放大成 $T$（RDMA 流诱发 NVLink 转发流量）再做 Birkhoff-like 阶段分解（式 6–11）。**结果**：节点内 1 GB P2P 192.2 GB/s（比 NCCL-8SM 高 23%），跨节点 48.8 GB/s ≈ CX-5 线速；端到端 6.7B +2.4%、32B +5.1%，VCCL 因注册抖动（尖峰 20–30 ms）反而比 NCCL 慢 9.0%；**All-to-All 16 GPU 上 NCCL-8SM 仍快 17%**，适用条件是「SM 越稀缺越值钱」。归约类算子（AllReduce/ReduceScatter）明确出界、回退 NCCL。原文 12 图 2 表全部截取入 `Assets/`，11 条公式 + Listing 1 落实；新建 [[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]]，登记进 [[output/论文精读-索引]]
+- 2026-10-01：补录 [[output/NCCLZ-论文精读-2026-09-23]]（arXiv:2605.12396v2，Stevens Institute of Technology，12 页）——该精读 2026-09-23 已写完，但**既未登记 `output/论文精读-索引.md`、也未提交 git**，会导致按索引去重时被误判为未读，本轮补齐状态：索引新增一行、把原先只用文字指针的图 5（第 V-D 节视觉质量对比）与图 7（第 V-E 节 AllToAll）改为真实嵌入（`Assets/` 内 10 张原图现全部入文），并新增图文核验记录一节。核心内容：量化放 NCCL 接口边界、无损熵编码放设备原语内，REA 以式 (1) 的暴露关键路径时间 $\widehat{T}_c$ 在 Raw/FixedLen/GPU Huffman 间做 break-even 选择，8-slot（4 MiB）批帧对齐 Simple 协议 slot 账本且不改主机 proxy；压缩率 QMCPack 3.05→4.63→8.25×、CESM-ATM 至 9.65×（表 I），端到端 AllReduce 最高 3.13×、跨 8–32 节点最高 6.56×（正文口径，图 7 标注 6.93×）
 - 2026-09-30：生成 [[output/CUDA-RDC与Unity编译流程说明]]（用两张 Mermaid 流程图区分 RDC 分离编译与 Unity 非分离编译，明确 CUDA 编译单元、`nvlink` Device Link、Host Link、`-rdc=true` 与 `-fPIC` 的边界，并补充 `.so` 构建、常见错误和 NCCL Unity Build 判定清单）
 - 2026-09-28：存量论文精读 [[output/SLAI-T-Rex-论文精读-2026-09-28]]（arXiv:2607.20145v3，SLAI 深圳循环区研究院 65 位作者，75 页；昇腾 CloudMatrix384 + 910C(64 GB) 上对 DeepSeek-V4 家族做全参后训练。**通信侧**：表 1 把单步通信(占总设备时间 52.2%/40.76 s)按并行维度归因——TP+DP 归约 48.4% > PP P2P 36.7%(多为接收侧阻塞) > **EP AllToAllV 仅 14.5%**，与本库「A2A 是 MoE 瓶颈」的推理侧叙事方向相反，差异是「消息尺寸 × 原语频次 × 拓扑域」的场景函数；延迟分解 $T_{\text{step}}=T_{\text{comp}}+T^{\text{non-overlapped}}_{\text{comm}}+T_{\text{bubble}}+T_{\text{idle}}$ 实测 41/38/7/15%，Parallel Folding 让 ETP 的 AG/RS **从拓扑上消失**(图 4 题注)，共享专家前移遮蔽 393 µs 阻塞 D2H 同步(图 5)；**放弃 DualPipeV 改 VPP** 的两条理由(峰值显存已 51.7–54.6 GB + 目标重叠对象只占通信 14.5%)给出 [[wiki/concepts/论文/DualPipe 流水线调度]] 的反例条件；MFU 阶梯 11.67→25.80→27.00→34.22%(+14.13 pp 来自并行编排 > +7.22 pp kernel，**口径论文未定义**)。**算子侧**：稀疏注意力族约占非通信 kernel 时间 1/4，MatMulV3 是操作数加载受限(MTE2 96.3% ≫ MAC 52.5%)；AuraKernel 用 $\min_p\max\{T_{\text{MTE1..scalar}}\}$(式 1) 做 tiling 初值 + K-Search 树 + 技能蒸馏，1.09–11.90×，反直觉发现「静态知识库在非 CUDA 平台限制探索空间」；mHC/SwiGLU/RoPE 融合(表 8，最高 8.86×)靠「哪些张量被物化、哪条边界对 autograd 可见、哪种 dtype 跨全局内存」而非更快算术。原文 11 张图存入 `Assets/`，18 表 16 公式全部落实；新建 [[wiki/concepts/通信/MoE 训练通信瓶颈归因]]、[[wiki/concepts/论文/AuraKernel 运筹引导算子优化]]，更新 [[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/论文/DualPipe 流水线调度]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
 - 2026-09-28：存量论文精读 [[output/RedKnot-MLA-论文精读-2026-09-28]]（arXiv:2609.07008v1，小红书 + 北大 + 华为云 + 上交 + 北京通明湖；RedKnot-MLA 把 head-aware 复用落到 MLA 上：**packed latent 永不切分**，改在逻辑头输出贡献上分解——因 $W_a$ 无偏置且头通道不交叉可切片，$z=z_{\text{off}}+z_{\text{online}}$ 在 $W_b$ 前精确可加(式 1–4)；文档离线在**规范位置 0** 建带证书(含 **TP 几何**)的代际原子 artifact，须**所有 TP rank 验证书后才进任何 reuse 专用集合通信**否则回退；在线靠 RoPE 正交性把查询旋转 $-\Delta_i$(式 5)+ 受保护行集合 $A=Q\cup N\cup D\cup B_{128}\cup I_{\text{top}}\cup T_{32K}$(式 6)+ 自适应 MoE fanout(式 7–8)；Flash-0731 3F–37R–3F、56/8 头上界 75.29%，Pro-0813 3F–55R–3F、112/16 为 78.89%；8×H200 TP8 实测热 artifact TTFT 2.91/3.20/2.02/3.84×，256K 三数据集配对 F1 0.5723→0.6047、EM 0.4167→0.4583、物理 token 行省 78.3%，MultiFieldQA-en **−0.0281**；≈2.0× QPS 为作者报告初步证据(无并发 trace)，冷启动/算力曲线/质量保留三组数字分别是模型投影、解析外推与设计目标；**四个不可互换账本**(逻辑头行/物理 token 行/主算子/实测 wall-clock)与其对 TP barrier 消除的诉求直接对接 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]；更新 [[wiki/concepts/论文/RedKnot-MLA 离线在线复用]] 把摘要级转述升级为一手公式/算法/逐数据集表格并部分清偿其「Local/Global 划分如何确定」待深挖，原文 5 张图存入 `Assets/`)
@@ -135,7 +137,7 @@ CUDA / 基础:
 
 - [x] 摄入 AI Infra 26 篇文档(含 8 篇空壳占位,已标记)
 - [x] 补 NCCL Device API 概念卡
-- [ ] 补 NCCL Copy Engine collectives 概念卡
+- [x] 补 NCCL Copy Engine collectives 概念卡（→ [[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]]）
 - [ ] NCCL EP HT 模式性能数据补充(论文发布时未公开,等后续版本)
 - [ ] GPI 后端能力/依赖矩阵、GDAKI vs GPI 实测对比
 - [ ] 补 ZeRO 数据并行优化概念卡
@@ -157,7 +159,8 @@ CUDA / 基础:
 **通信 / NCCL**
 - [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] — 补当前 checkout 的 harness 行号、blocking/nonblocking 与 `agg_iters` 计时差异
 - [[wiki/concepts/通信/NCCL Device API]] — GIN backend 的 CPU progress 与硬件依赖矩阵;GPI vs GDAKI 能力对比
-- [[wiki/concepts/通信/NCCL]] — 多机 GIN / PXN 细节;NCCL 2.28 Copy Engine collectives
+- [[wiki/concepts/通信/NCCL]] — 多机 GIN / PXN 细节
+- [[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]] — 单卡 DMA 引擎数量与并发度、`cudaMemcpyAsync` 何时派发到 CE 而非 SM kernel、跨 NVLink 的 CE 实测带宽曲线
 - [[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]] — 多机 GIN 路径的 symmetric kernel
 - [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]] — H20 远端 load/store 链路方向与带宽差异实测
 - [[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]] — 固定 vs 动态 CTA 同机回测;未插桩 baseline 量化真实收益
