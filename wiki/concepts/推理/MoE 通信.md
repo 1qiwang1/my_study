@@ -3,11 +3,12 @@ title: MoE 通信
 tags: [AI-Infra, 推理, 通信]
 aliases: [Expert Parallelism, All-to-All, dispatch, combine]
 status: active
-last_reviewed: 2026-08-24
+last_reviewed: 2026-09-28
 sources:
   - raw/ai-infra/推理框架/DeepEP 推理框架.md
   - raw/clippings/MoE推理的真正瓶颈：不是计算，而是All-to-All通信.md
   - raw/clippings/DeepEP 背景调研.md
+  - raw/PDFs/2607.20145v3.pdf
 ---
 
 # MoE 通信(All-to-All vs AG/RS)
@@ -30,6 +31,7 @@ sources:
 - 设备发起路线:GPU 直接发 RDMA 的专用内核([[NCCL EP]])比 CPU 编排的 AllToAll dispatcher 更低延迟;内核细节见 [[DeepEP 通信内核]]
 
 - V2 工程路径见 [[wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径]]，token 布局和 channel 调度见 [[wiki/concepts/通信/DeepEP Token Layout 与 Warp Scheduling]]
+- **适用边界(重要)**:本卡的「MoE 瓶颈 = All-to-All」主线是**推理/Decode 侧**结论(小包、延迟受限、跨节点、EP 组内热点)。在**全参训练**侧,昇腾万亿 MoE 的实测归因排序相反:TP+DP 归约类占通信 48.4% > PP 点对点 36.7% > **EP AllToAllV 仅 14.5%**(SLAI T-Rex 表 1)。差异是「并行度组合 × 消息尺寸 × 拓扑域」的联合函数,不是模型属性 → 见 [[wiki/concepts/通信/MoE 训练通信瓶颈归因]]
 
 ## 图示
 
@@ -54,7 +56,7 @@ sources:
 - 原语:[[AllReduce]](RS 是其阶段)、[[集合通信原语]]
 - 场景:[[DeepSeek-V3]](MoE 训练通信)、[[GIN 设备发起网络通信]](DeepEP 集成)
 - 内核实现:[[DeepEP 通信内核]]、[[NCCL EP]](LL/HT 两种算法模式)
-- 并行策略:[[专家并行 EP]](EP 切专家,All-to-All 是其通信瓶颈)
+- 并行策略:[[专家并行 EP]](EP 切专家,All-to-All 是其通信瓶颈——**仅限推理侧**)、[[wiki/concepts/通信/MoE 训练通信瓶颈归因]](训练侧对照)、[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]](万亿 MoE 全参训练的通信与 kernel 一手实测)
 
 ## 待深挖(知识缺口)
 

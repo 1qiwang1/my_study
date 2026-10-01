@@ -20,6 +20,7 @@ tags: [AI-Infra, 索引]
 ## 最新摄入
 
 - 2026-09-30：生成 [[output/CUDA-RDC与Unity编译流程说明]]（用两张 Mermaid 流程图区分 RDC 分离编译与 Unity 非分离编译，明确 CUDA 编译单元、`nvlink` Device Link、Host Link、`-rdc=true` 与 `-fPIC` 的边界，并补充 `.so` 构建、常见错误和 NCCL Unity Build 判定清单）
+- 2026-09-28：存量论文精读 [[output/SLAI-T-Rex-论文精读-2026-09-28]]（arXiv:2607.20145v3，SLAI 深圳循环区研究院 65 位作者，75 页；昇腾 CloudMatrix384 + 910C(64 GB) 上对 DeepSeek-V4 家族做全参后训练。**通信侧**：表 1 把单步通信(占总设备时间 52.2%/40.76 s)按并行维度归因——TP+DP 归约 48.4% > PP P2P 36.7%(多为接收侧阻塞) > **EP AllToAllV 仅 14.5%**，与本库「A2A 是 MoE 瓶颈」的推理侧叙事方向相反，差异是「消息尺寸 × 原语频次 × 拓扑域」的场景函数；延迟分解 $T_{\text{step}}=T_{\text{comp}}+T^{\text{non-overlapped}}_{\text{comm}}+T_{\text{bubble}}+T_{\text{idle}}$ 实测 41/38/7/15%，Parallel Folding 让 ETP 的 AG/RS **从拓扑上消失**(图 4 题注)，共享专家前移遮蔽 393 µs 阻塞 D2H 同步(图 5)；**放弃 DualPipeV 改 VPP** 的两条理由(峰值显存已 51.7–54.6 GB + 目标重叠对象只占通信 14.5%)给出 [[wiki/concepts/论文/DualPipe 流水线调度]] 的反例条件；MFU 阶梯 11.67→25.80→27.00→34.22%(+14.13 pp 来自并行编排 > +7.22 pp kernel，**口径论文未定义**)。**算子侧**：稀疏注意力族约占非通信 kernel 时间 1/4，MatMulV3 是操作数加载受限(MTE2 96.3% ≫ MAC 52.5%)；AuraKernel 用 $\min_p\max\{T_{\text{MTE1..scalar}}\}$(式 1) 做 tiling 初值 + K-Search 树 + 技能蒸馏，1.09–11.90×，反直觉发现「静态知识库在非 CUDA 平台限制探索空间」；mHC/SwiGLU/RoPE 融合(表 8，最高 8.86×)靠「哪些张量被物化、哪条边界对 autograd 可见、哪种 dtype 跨全局内存」而非更快算术。原文 11 张图存入 `Assets/`，18 表 16 公式全部落实；新建 [[wiki/concepts/通信/MoE 训练通信瓶颈归因]]、[[wiki/concepts/论文/AuraKernel 运筹引导算子优化]]，更新 [[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/论文/DualPipe 流水线调度]]、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
 - 2026-09-28：存量论文精读 [[output/RedKnot-MLA-论文精读-2026-09-28]]（arXiv:2609.07008v1，小红书 + 北大 + 华为云 + 上交 + 北京通明湖；RedKnot-MLA 把 head-aware 复用落到 MLA 上：**packed latent 永不切分**，改在逻辑头输出贡献上分解——因 $W_a$ 无偏置且头通道不交叉可切片，$z=z_{\text{off}}+z_{\text{online}}$ 在 $W_b$ 前精确可加(式 1–4)；文档离线在**规范位置 0** 建带证书(含 **TP 几何**)的代际原子 artifact，须**所有 TP rank 验证书后才进任何 reuse 专用集合通信**否则回退；在线靠 RoPE 正交性把查询旋转 $-\Delta_i$(式 5)+ 受保护行集合 $A=Q\cup N\cup D\cup B_{128}\cup I_{\text{top}}\cup T_{32K}$(式 6)+ 自适应 MoE fanout(式 7–8)；Flash-0731 3F–37R–3F、56/8 头上界 75.29%，Pro-0813 3F–55R–3F、112/16 为 78.89%；8×H200 TP8 实测热 artifact TTFT 2.91/3.20/2.02/3.84×，256K 三数据集配对 F1 0.5723→0.6047、EM 0.4167→0.4583、物理 token 行省 78.3%，MultiFieldQA-en **−0.0281**；≈2.0× QPS 为作者报告初步证据(无并发 trace)，冷启动/算力曲线/质量保留三组数字分别是模型投影、解析外推与设计目标；**四个不可互换账本**(逻辑头行/物理 token 行/主算子/实测 wall-clock)与其对 TP barrier 消除的诉求直接对接 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]；更新 [[wiki/concepts/论文/RedKnot-MLA 离线在线复用]] 把摘要级转述升级为一手公式/算法/逐数据集表格并部分清偿其「Local/Global 划分如何确定」待深挖，原文 5 张图存入 `Assets/`)
 - 2026-09-28：原文复刻 zero-to-sglang part2 第 1 章《mini-sglang：推理引擎长什么样》至 [[output/mini-sglang-推理引擎长什么样]]（逐字节保留正文/代码块/图片引用，原文 4 张插图下载至 `output/images/`；原文存档 [[raw/clippings/zero-to-sglang-part2第1章-mini-sglang推理引擎长什么样]]，更新 [[wiki/concepts/推理/SGLang 推理框架]] 来源）
 - 2026-09-27：原文复刻 zero-to-sglang 第 4 章《推理的核心数据结构：KV Cache》至 [[output/推理的核心数据结构入门-KVCache]]（正文/公式/图片引用逐行保留，原文 3 张插图下载至 `output/images/`；在 §2.2/§3.1/§3.2/§4 的 Prefill-Decode 计算处插入「讲解·参数说明」块逐符号解释 $B,T,l,L,n_{kv},d_h,s$ 与公式因子；原文存档 [[raw/clippings/zero-to-sglang-第4章-推理的核心数据结构入门]]，更新 [[wiki/concepts/推理/KV Cache]] 来源）
@@ -75,6 +76,7 @@ tags: [AI-Infra, 索引]
 - [[wiki/concepts/通信/通信层次与硬件互联]]、[[wiki/concepts/通信/NCCL 代价模型]]、[[wiki/concepts/通信/NCCL 环境变量与调试]]
 - [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]
 - [[wiki/concepts/通信/卡间互联与超节点]]、[[wiki/concepts/通信/Mooncake 分层存储与硬件交互]]
+- [[wiki/concepts/通信/MoE 训练通信瓶颈归因]]
 - [[wiki/concepts/通信/NCCL Topo 模型与 MLOPart]]
 - [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]、[[wiki/concepts/通信/nccl-tests D0-D4 Device API 路径]]、[[wiki/concepts/通信/NCCL 实验能力前置检查]]
 - [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]]
@@ -104,7 +106,7 @@ tags: [AI-Infra, 索引]
 - **DeepSeek-V4 家族与长上下文(2026-09-17 摄入)**：[[wiki/concepts/论文/DeepSeek-V4]]、[[wiki/concepts/论文/DeepSeek-V4.1-Flash]]、[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]]、[[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]]
 - 架构路线：[[wiki/concepts/论文/YOCO 解码器-解码器架构]]、[[wiki/concepts/论文/CLSA 跨层稀疏注意力]]、[[wiki/concepts/论文/跨层 KV 复用与索引复用]]、[[wiki/concepts/论文/mHC 流形约束超连接]]
 - 推理与服务：[[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]]、[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]]
-- 训练平台：[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]
+- 训练平台：[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、[[wiki/concepts/论文/AuraKernel 运筹引导算子优化]]
 
 CUDA / 基础:
 

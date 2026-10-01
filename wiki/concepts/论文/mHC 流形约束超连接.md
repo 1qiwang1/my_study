@@ -3,9 +3,10 @@ title: mHC 流形约束超连接
 tags: [AI-Infra, 训练, 论文]
 aliases: [mHC, Manifold-Constrained Hyper-Connections, 超连接, HC, 残差流]
 status: active
-last_reviewed: 2026-09-21
+last_reviewed: 2026-09-28
 sources:
   - raw/PDFs/2512.24880v2.pdf
+  - raw/PDFs/2607.20145v3.pdf
   - raw/PDFs/2609.05309v1.pdf
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - output/mHC-论文精读-2026-09-20.md
@@ -72,12 +73,27 @@ arXiv:2609.05309v1（Huawei，2026-09-04）对 **DeepSeek-V4-Flash 0731 checkpoi
 - 43 层中后 21 层（约一半深度）的 **SK 20 次迭代在推理侧近乎免费可删** → 这是把 $n=4$ 的 **6.7%** 端到端开销往下压的一条有实测支撑的路径,并给 [[wiki/concepts/论文/DualPipe 流水线调度|DualPipe]] 的通信-计算重叠腾出 SM。**训练侧是否同样成立论文未说明。**
 - **PP stage 边界的 $n$ 倍 P2P 无法靠静态降流数削减**:top-2 会显著掉点,且最低负载流**随位点变化**（附录 A.2、图 8:四条流都曾是某位点的最弱者）→ 不存在可全网删除的固定流。
 
+## 昇腾侧的 kernel 化代价与收益(SLAI T-Rex §2.3.3 / §4.2,一手)
+
+mHC 论文自报「$n=4$ 时端到端额外训练时间开销 **6.7%**」是在 CUDA/TileLang 路线上测的。SLAI T-Rex 首次在**非 CUDA(SIMD)平台**上把 mHC 路径 kernel 化,给出四条互补证据:
+
+**① mHC 不是单个融合算子,而是一组 stage 边界。** 论文表 3 列出五个 AscendC kernel 及各自保持的数学契约:`WindMhcPostPart`(post 加权展开 $y^{\text{post}}[t,n,d]=x[t,d]h^{\text{post}}[t,n]+b_2[t,n,d]$)、`wind_rms_norm_without_weight`(前向/反向)、`WindHcPreBmmForward/Backward`(pre-BMM 收缩 $y[t,d]=\sum_{n=0}^{N-1}h^{\text{pre}}[t,n]x[t,n,d]$,$N=4$)。共同硬件契约是**二维 $T$–$D$ tiling**($T=BS$ 行跨核切分,$D$ 切成 **512 B 对齐块**界定 UB 驻留与 MTE 粒度)+ Brcb 广播权重 + MTE2/VEC/MTE3 三相流水 ping-pong。**$N=4$ 与 DeepSeek 侧 `hc_mult=4` 一致,pre-projection 含 Sinkhorn 步也一致**——两处独立实现互相印证了结构描述。
+
+**② 实测模块级加速(表 8,GBS=1024)**:pre-projection **3.03×**(1.287→0.425 s,trace 记录 14336→8064)、pre-BMM 反向 1.88×(1.913→1.019 s)、post-projection **2.74×**(1.710→0.624 s,WindMhcPostPart 是单一最大贡献者,合计 0.313 s)。**post-projection 反向本轮未融合,明确留作 future work。**
+
+**③ 基底切换的净贡献(表 9,单算子级)**:weight-free RMSNorm 与 pre-BMM 收缩原本是**通用 Triton kernel**,重写进 AscendC 后前向 2307→309 µs(**7.48×**)、后向 3318→439 µs(**7.55×**)——主因是 block 数从 4096 降到 48(每核处理多行);pre-BMM 前向 160→76 µs(2.10×)、后向 510→270 µs(1.89×),而 **AIV vector-compute ratio 从 0.17→0.86、0.14→0.47**,即从搬运受限转为向量计算受限。这组数字与 AuraKernel 进一步调优后的 11.90×/3.42× **是不同 shape、不同基线,论文自己警告不可叠加**。
+
+**④ 一条与 6.7% 相对的负面证据**:SLAI T-Rex §2.1 把昇腾上的**碎片化 kernel 长尾直接归因于 V4 引入的新架构组件(点名 mHC 超连接)**——「These kernels have very short execution times, where the fixed costs of kernel launch and scheduling can no longer be effectively amortized」。mHC pre-projection stage 每步被调用 **896 forward + 448 backward** 次,其 Python 实现里过早的 `x.float()` 造成全 stage FP32 往返,而该 stage 是 MTE2 受限(vector ratio ≈0.06 vs MTE2 ≈0.87),把整链提到 FP32 **恰好翻倍了界定它的量**;改为按 BF16 穿越全局内存后,Cast 前向 241→8 ms、反向 172→6 ms(合并约移除 **400 ms** cast 流量)。
+
+**解读【推断】**:6.7% 这个开销数字**高度依赖平台的 kernel 融合能力与前端 dtype 卫生**。在 CUDA 上有成熟融合生态时它看起来温和;在 kernel launch 与调度固定成本更高、且模型侧 Python 实现容易留下全 stage dtype 提升的平台,同样的 $n\times d$ 多流结构会放大成显著的长尾。这意味着 mHC 的开销评估应当**按平台分别报告**,而不是引用单一百分比。
+
 ## 与其他概念的关系
 
 - 使用方:[[DeepSeek-V4]]、[[DeepSeek-V4.1-Flash]](Single-Pass mHC)
 - 上游背景:[[激活重计算]](同为"用结构换训练稳定性/显存"的思路)、[[分布式训练进程组]]
 - 相关组件:[[MLA 多头潜在注意力]]、[[MTP 多 token 预测]]、[[DualPipe 流水线调度]](mHC 扩展其调度以重叠 n 倍 PP 通信与重算)
 - 分析方法:[[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]](剖析本架构的容量兑现率)
+- 昇腾 kernel 化:[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]]、精读 [[output/SLAI-T-Rex-论文精读-2026-09-28]]、[[wiki/concepts/论文/AuraKernel 运筹引导算子优化]]
 
 ## 待深挖(知识缺口)
 
