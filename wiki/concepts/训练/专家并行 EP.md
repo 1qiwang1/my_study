@@ -3,11 +3,12 @@ title: 专家并行（EP）
 tags: [AI-Infra, 推理, 训练, MoE]
 aliases: [Expert Parallelism, EP, 专家并行]
 status: active
-last_reviewed: 2026-09-07
+last_reviewed: 2026-10-09
 sources:
   - raw/笔记同步助手/2026-09-07/从切 8 个 KV Heads 讲透 TP、DP 和 EP.md
   - raw/笔记同步助手/2026-09-06/大模型推理并行到底怎么分？一文讲清 TP、PP、DP、EP、CP.md
   - raw/笔记同步助手/2026-09-07/一文讲透大模型并行推理架构.md
+  - raw/笔记同步助手/2026-10-03/拆开 DeepSeek V4：大模型是怎么切到多卡的.md
 ---
 
 # 专家并行（EP）
@@ -23,6 +24,8 @@ sources:
 - **通信瓶颈是 All-to-All 而非 AllReduce**:dispatch(送 token)+ combine(收回结果);流量不规则、专家负载不均时出现最慢 rank 拖累全局
 - **数据流向**:EP 跨 rank 传的是**当前层 token hidden states + 路由信息**;KV cache 属于 Attention 状态,稳态留在请求所属 TP 组,只有 PD 角色交接才跨节点传
 - **代价**:专家负载均衡、热门专家拥塞、每专家 token 量、Grouped GEMM 效率、跨节点网络能力;batch 过小时每专家 token 太少,GPU 计算效率反而下降
+- **均衡与藏等待**:EPLB 统计每 expert 的 token 数、给热专家加副本再重排到各卡;DBO 把一个 batch 拆两半,一半等 dispatch/combine 时另一半做计算;token 分发上 vLLM 默认广播全部 token、各卡只算本地 expert 部分,DeepEP 只发往需要的卡
+- **逐层同步的反对意见**:TensorRT-LLM 指出序列长度波动 20% 时等最慢卡的同步开销约 10%;其 DWDP 让 token 留在原地、按需拉远端 expert 权重计算,卡间不再需要同步
 
 ## 与其他概念的关系
 

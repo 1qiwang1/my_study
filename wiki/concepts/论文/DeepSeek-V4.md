@@ -3,11 +3,12 @@ title: DeepSeek-V4
 tags: [AI-Infra, 推理, 训练, 论文]
 aliases: [DeepSeek-V4-Pro, DeepSeek-V4-Flash, CSA, HCA, Muon]
 status: active
-last_reviewed: 2026-09-17
+last_reviewed: 2026-10-09
 sources:
   - raw/PDFs/2606.19348v1.pdf
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - output/DeepSeek-V4技术报告-深度分析.md
+  - raw/笔记同步助手/2026-10-03/拆开 DeepSeek V4：大模型是怎么切到多卡的.md
 ---
 
 # DeepSeek-V4
@@ -26,6 +27,7 @@ sources:
   - $B_{4\text{-Flash}} = 21\times\frac{584+68}{4} + 20\times\frac{584}{128} \approx 3514$ B/token(CSA 占 97.4%)
 - **被 V4.1 改进的地方**:V4 是"SWA 为骨架 + CSA/HCA 增强",V4.1 放弃 HCA 式分块高压缩、转向 CSA2 做跨层复用,并用 FP4 压 main KV(见 [[DeepSeek-V4.1-Flash]])
 - **生态**:V4 家族成为外部工作的基准负载——Ascend 全参后训练([[SLAI T-Rex Ascend 后训练]])、MLA 离线在线复用([[RedKnot-MLA 离线在线复用]])、稀疏索引推理([[FlashMemory LSA 前瞻稀疏注意力]])都直接以 V4/V4-Flash 为对象
+- **部署视图**(SGLang cookbook / vLLM v0.30,8×B200=1440GB):865GB 权重 = 836GB expert(FP4 约 35MB/颗、每层 384 颗)+ 29GB attention 等;TP8 每卡 108GB 权重 + 72GB KV 但 8 卡存同一份(KV head=1 切不开);DP attention + EP 每卡 133GB 权重 + 约 47GB KV、8 卡不重复合计约 372GB ≈ TP 的 5 倍(1M 上下文请求 12 → 64 个);低延迟配置 `--tp 8`,高吞吐配置 `--tp 8 --dp 8 --enable-dp-attention`(详见 [[张量并行]]、[[专家并行 EP]]、[[PD 分离]])
 
 ## 与其他概念的关系
 

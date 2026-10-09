@@ -3,9 +3,10 @@ title: GPU 性能计时与证据边界
 tags: [AI-Infra, CUDA, 性能分析]
 aliases: [CUDA timing boundary, measurement evidence]
 status: active
-last_reviewed: 2026-08-21
+last_reviewed: 2026-10-09
 sources:
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
+  - raw/笔记同步助手/2026-09-28/CUDA Stream 和 Event：怎样组织异步计算、数据传输与计时.md
 ---
 
 # GPU 性能计时与证据边界
@@ -20,6 +21,7 @@ sources:
 - Nsight Compute：看选定 kernel 的硬件 counters；replay、cache save/restore 与序列化使其 duration 不能代表正常运行时。
 - load-to-use 要用串行依赖链；store 计时必须区分 issue、fence visibility、flag observation 或 round-trip。
 - “源码模型输出”“直接 benchmark”“同架构代理”“工程估计”“待验证计划”必须分别标记。
+- 反面教材（实测）：不同步就用 CPU 墙钟量异步 kernel 会低估约 93 倍（量到的是 launch 开销）；跨多流计时时两个计时 Event 必须同流，或用第三个 Event 把另一流的完成 wait 进计时流；把计时 Event 记在默认流的前提是记录时刻默认流为空，否则被测区间混入无关工作（23.98ms → 37.93ms）。
 
 ## 与其他概念的关系
 

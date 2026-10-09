@@ -8,6 +8,7 @@
 - [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]
 - [[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
 - [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
+- [[wiki/concepts/CUDA与GPU/CUDA Stream 与 Event 异步组织]]
 - [[wiki/concepts/通信/PCIe 拓扑与通信性能]](多卡拓扑)
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]
 - [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]
@@ -29,6 +30,7 @@
 - [[raw/clippings/【LeetGPU-day3】Shared Memory 优化矩阵乘法和转置]]（[[wiki/summaries/摘要-LeetGPU-SharedMemory矩阵乘与转置]]）
 - [[raw/clippings/GPU 算子优化之 Bank Conflict详解]]、[[raw/clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
 - [[raw/笔记同步助手/2026-09-07/写在理解 Mooncake 拓扑感知路由之前：彻底理解 NUMA 和 NUMA 亲和性（每一名AI Infra都应该了解的底层原理）]]
+- [[raw/笔记同步助手/2026-09-28/CUDA Stream 和 Event：怎样组织异步计算、数据传输与计时]]（[[wiki/summaries/摘要-2026-10-09-CUDA-Stream与Event异步组织]]）
 
 ## 待深挖
 

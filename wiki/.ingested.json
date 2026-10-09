@@ -972,5 +972,52 @@
       "wiki/concepts/推理/SGLang 推理框架.md"
     ],
     "note": "part2 第1章：模型调用 vs 推理引擎、四项核心职责、四层逻辑架构与进程视图、控制/数据路径、WAITING→PREFILL→DECODE→FINISHED 状态机、core.py 的 SamplingParams/Req/Batch/Context、Part II 问题驱动实现路线"
+  },
+  "raw/笔记同步助手/2026-10-03/AIInfra训练篇07-异步H2D.md": {
+    "last_ingested": "2026-10-09",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-10-09-异步H2D预取与双缓冲.md",
+    "concepts": [
+      "wiki/concepts/训练/异步 H2D 预取与双缓冲.md"
+    ],
+    "note": "跨 Step 错拍预取：Pinned Memory+独立拷贝流+完成事件双缓冲；实测设备端等待 0.879→0.005ms 但端到端零收益（数据侧仅 0.44%）"
+  },
+  "raw/笔记同步助手/2026-10-03/拆开 DeepSeek V4：大模型是怎么切到多卡的.md": {
+    "last_ingested": "2026-10-09",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-10-09-DeepSeekV4多卡并行选型.md",
+    "concepts": [
+      "wiki/concepts/训练/张量并行.md",
+      "wiki/concepts/训练/专家并行 EP.md",
+      "wiki/concepts/推理/PD 分离.md",
+      "wiki/concepts/论文/DeepSeek-V4.md"
+    ],
+    "note": "V4-Pro 8×B200 部署：TP vs DP attention+EP（KV 容量 5 倍）vs PD 分离；EPLB/DBO/NIXL connector"
+  },
+  "raw/笔记同步助手/2026-10-02/mKernel- 把计算、NVLink与跨节点RDMA融进一个内核.md": {
+    "last_ingested": "2026-10-09",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-10-09-mKernel融合计算与两级通信.md",
+    "concepts": [
+      "wiki/concepts/通信/mKernel 融合计算与两级通信.md"
+    ],
+    "note": "持久内核内 tile 级融合计算+NVLink+RDMA；自适应 SM 划分；IBGDA 无明显收益的反直觉实测"
+  },
+  "raw/笔记同步助手/2026-09-28/CUDA Stream 和 Event：怎样组织异步计算、数据传输与计时.md": {
+    "last_ingested": "2026-10-09",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-2026-10-09-CUDA-Stream与Event异步组织.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/CUDA Stream 与 Event 异步组织.md",
+      "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md"
+    ],
+    "note": "流内有序/流间无序、Event 双职责、锁页前提、切块数饱和、默认流隐式同步与 NonBlocking"
+  },
+  "raw/clippings/datawhalechinazero-to-sglang Official SGLang x Datawhale course on LLM inference understand inference, build a mini-s.md": {
+    "last_ingested": "2026-10-09",
+    "times_ingested": 1,
+    "summary": "（重复存档，见 2026-09-27 第5章摄入）",
+    "concepts": [],
+    "note": "重复剪藏：zero-to-sglang 第5章 GitHub 页快照，内容与 2026-09-27 已摄入的第5章原文一致，仅标记登记不新建卡"
   }
 }
