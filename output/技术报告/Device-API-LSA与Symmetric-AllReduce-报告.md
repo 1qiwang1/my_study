@@ -412,9 +412,9 @@ $$
 
 交互图可调 `baseLat`、`peakBw` 和通信量系数，用于观察原模型与实测曲线的差异：
 
-[单独打开 AGxLL_R 交互拟合](agxll-r-cost-model-fit.html)
+[单独打开 AGxLL_R 交互拟合](../charts/agxll-r-cost-model-fit.html)
 
-<iframe src="./agxll-r-cost-model-fit.html" title="AGxLL_R Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+<iframe src="../charts/agxll-r-cost-model-fit.html" title="AGxLL_R Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
 
 ---
 
@@ -496,9 +496,9 @@ $$
 
 完整部署模型还会加入 Deep4/Deep16 启动项。交互图保留简单三参数形式，便于直观看到仅调整 `baseLat`、`peakBw` 和数据量系数时仍无法覆盖路径切换：
 
-[单独打开 RSxLD_AGxST 交互拟合](rsxld-agxst-cost-model-fit.html)
+[单独打开 RSxLD_AGxST 交互拟合](../charts/rsxld-agxst-cost-model-fit.html)
 
-<iframe src="./rsxld-agxst-cost-model-fit.html" title="RSxLD_AGxST Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+<iframe src="../charts/rsxld-agxst-cost-model-fit.html" title="RSxLD_AGxST Cost Model 交互拟合" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
 
 ---
 
@@ -519,9 +519,9 @@ $$
 
 下面的六曲线交互图统一展示自动选择、强制 AGxLL_R、强制 RSxLD_AGxST 三组实测与三组 NCCL 原始建模值。可点击图例任意组合，并切换数据范围和纵轴尺度。
 
-[单独打开实测与理论六曲线图](nccl-allreduce-model-vs-measured.html)
+[单独打开实测与理论六曲线图](../charts/nccl-allreduce-model-vs-measured.html)
 
-<iframe src="./nccl-allreduce-model-vs-measured.html" title="NCCL AllReduce 实测与理论模型六曲线" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
+<iframe src="../charts/nccl-allreduce-model-vs-measured.html" title="NCCL AllReduce 实测与理论模型六曲线" width="100%" height="900" loading="lazy" style="border:1px solid #d0d7de;border-radius:8px"></iframe>
 
 #### 7.1.1 从基础修正到部署模型
 
@@ -607,9 +607,9 @@ $$
   - [[raw/clippings/AGxLL_R 与 RSxLD_AGxST 专题分析-new]]
   - [[wiki/summaries/摘要-AGxLL_R与RSxLD_AGxST专题分析-new]]
 - 配套交互图表：
-  - [NCCL AllReduce 实测与理论六曲线](nccl-allreduce-model-vs-measured.html)
-  - [AGxLL_R Cost Model 交互拟合](agxll-r-cost-model-fit.html)
-  - [RSxLD_AGxST Cost Model 交互拟合](rsxld-agxst-cost-model-fit.html)
+  - [NCCL AllReduce 实测与理论六曲线](../charts/nccl-allreduce-model-vs-measured.html)
+  - [AGxLL_R Cost Model 交互拟合](../charts/agxll-r-cost-model-fit.html)
+  - [RSxLD_AGxST Cost Model 交互拟合](../charts/rsxld-agxst-cost-model-fit.html)
 
 ---
 

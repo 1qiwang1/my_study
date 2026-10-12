@@ -2,7 +2,7 @@
 title: 摘要 — Kairos:面向分离式服务的负载感知 Prefill 偏转
 tags: [AI-Infra, 推理, 论文, 摘要]
 source: raw/PDFs/2607.02043v1.pdf
-artifact: output/Kairos-Prefill-Deflection-论文深度分析.md
+artifact: output/论文精读/Kairos-Prefill-Deflection-论文深度分析.md
 ingested: 2026-09-17
 ---
 
@@ -21,7 +21,7 @@ PD 分离之后出现新的不对称:突发负载下 prefill 节点饱和、deco
 
 ## 产出概念卡
 
-- 详见先前产物:[[output/Kairos-Prefill-Deflection-论文深度分析]]
+- 详见先前产物:[[output/论文精读/Kairos-Prefill-Deflection-论文深度分析]]
 - 相关:[[PD 分离]]、[[Prefill 与 Decode]]、[[KV Cache]]、[[LLM 推理延迟指标]]
 
 ## 待深挖

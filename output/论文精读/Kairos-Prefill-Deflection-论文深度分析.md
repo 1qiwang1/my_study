@@ -8,7 +8,7 @@ sources:
   - wiki/concepts/推理/PD 分离.md
   - wiki/concepts/推理/Prefill 与 Decode.md
   - wiki/concepts/推理/KV Cache.md
-  - output/PD分离-Prefill-Decode-Disaggregation-技术文档.md
+  - output/技术报告/PD分离-Prefill-Decode-Disaggregation-技术文档.md
 ---
 
 # Kairos（Prefill Deflection）论文深度分析

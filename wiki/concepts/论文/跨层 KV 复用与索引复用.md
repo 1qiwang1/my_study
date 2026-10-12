@@ -8,7 +8,7 @@ sources:
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - raw/PDFs/2606.06467v1.pdf
   - raw/PDFs/2606.19348v1.pdf
-  - output/CLSA-论文精读-2026-09-26.md
+  - output/论文精读/CLSA-论文精读-2026-09-26.md
 ---
 
 # 跨层 KV 复用与索引复用

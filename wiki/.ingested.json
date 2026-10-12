@@ -772,7 +772,7 @@
       "wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署.md"
     ],
     "artifacts": [
-      "output/Device-API-LSA与Symmetric-AllReduce-报告.md",
+      "output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告.md",
       "output/nccl-allreduce-model-vs-measured.html",
       "output/agxll-r-cost-model-fit.html",
       "output/rsxld-agxst-cost-model-fit.html"
@@ -809,7 +809,7 @@
       "wiki/concepts/推理/长上下文 KV Cache 压缩.md",
       "wiki/concepts/论文/mHC 流形约束超连接.md"
     ],
-    "note": "DeepSeek-V4 预览版技术报告（58 页）：Pro 1.6T/激活 49B、Flash 284B/激活 13B、1M 上下文、CSA+HCA、mHC、Muon；正文另有既有产物 output/DeepSeek-V4技术报告-深度分析.md 可对照"
+    "note": "DeepSeek-V4 预览版技术报告（58 页）：Pro 1.6T/激活 49B、Flash 284B/激活 13B、1M 上下文、CSA+HCA、mHC、Muon；正文另有既有产物 output/技术报告/DeepSeek-V4技术报告-深度分析.md 可对照"
   },
   "raw/PDFs/2512.02556v1.pdf": {
     "last_ingested": "2026-09-17",
@@ -893,7 +893,7 @@
       "wiki/concepts/推理/Prefill 与 Decode.md"
     ],
     "artifacts": [
-      "output/Kairos-Prefill-Deflection-论文深度分析.md"
+      "output/论文精读/Kairos-Prefill-Deflection-论文深度分析.md"
     ],
     "note": "补录：Kairos 负载感知 prefill 偏转（12 页）；此前已有 output 深度分析但未登记摄入记录"
   },
@@ -949,7 +949,7 @@
   "raw/clippings/zero-to-sglang-第5章-Benchmark入门.md": {
     "last_ingested": "2026-09-27",
     "times_ingested": 1,
-    "summary": "output/LLM推理Benchmark实战指南.md",
+    "summary": "output/教程指南/LLM推理Benchmark实战指南.md",
     "concepts": [
       "wiki/concepts/推理/LLM 推理延迟指标.md"
     ],
@@ -958,7 +958,7 @@
   "raw/clippings/zero-to-sglang-第4章-推理的核心数据结构入门.md": {
     "last_ingested": "2026-09-27",
     "times_ingested": 1,
-    "summary": "output/推理的核心数据结构入门-KVCache.md",
+    "summary": "output/教程指南/推理的核心数据结构入门-KVCache.md",
     "concepts": [
       "wiki/concepts/推理/KV Cache.md"
     ],
@@ -967,7 +967,7 @@
   "raw/clippings/zero-to-sglang-part2第1章-mini-sglang推理引擎长什么样.md": {
     "last_ingested": "2026-09-28",
     "times_ingested": 1,
-    "summary": "output/mini-sglang-推理引擎长什么样.md",
+    "summary": "output/教程指南/mini-sglang-推理引擎长什么样.md",
     "concepts": [
       "wiki/concepts/推理/SGLang 推理框架.md"
     ],

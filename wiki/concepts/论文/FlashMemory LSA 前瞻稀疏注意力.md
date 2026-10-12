@@ -7,7 +7,7 @@ last_reviewed: 2026-09-26
 sources:
   - raw/PDFs/2606.09079v3.pdf
   - https://arxiv.org/abs/2606.09079
-  - output/FlashMemory-DeepSeek-V4-论文精读-2026-09-26.md
+  - output/论文精读/FlashMemory-DeepSeek-V4-论文精读-2026-09-26.md
 ---
 
 # FlashMemory LSA 前瞻稀疏注意力
@@ -34,11 +34,11 @@ sources:
 - 同类稀疏检索:[[DeepSeek Sparse Attention (DSA)]]、[[跨层 KV 复用与索引复用]](HSI 也是"索引减少打分范围"的思路,LSA 则直接预测未来需求)
 - 系统场景:[[PD 分离]]、[[KV Cache]]、[[Mooncake 分层存储与硬件交互]]
 - 对照:[[RedKnot-MLA 离线在线复用]](离线复用 vs 在线前瞻稀疏)
-- 第一手精读与全部图表/公式复现:[[output/FlashMemory-DeepSeek-V4-论文精读-2026-09-26]]
+- 第一手精读与全部图表/公式复现:[[output/论文精读/FlashMemory-DeepSeek-V4-论文精读-2026-09-26]]
 
 ## 待深挖(知识缺口)
 
-- ✅已由精读回答([[output/FlashMemory-DeepSeek-V4-论文精读-2026-09-26]]):训练数据构成(约 1 万篇 16K–512K 长文档,golden label 跨层多数投票)、负采样(随机负采样 3:1;强负例挖掘被 500 次扫描证伪)、失败模式(无上下文不 O(1)、MRCR 稠密依赖崩盘、2× 长度泛化天花板)
+- ✅已由精读回答([[output/论文精读/FlashMemory-DeepSeek-V4-论文精读-2026-09-26]]):训练数据构成(约 1 万篇 16K–512K 长文档,golden label 跨层多数投票)、负采样(随机负采样 3:1;强负例挖掘被 500 次扫描证伪)、失败模式(无上下文不 O(1)、MRCR 稠密依赖崩盘、2× 长度泛化天花板)
 - 索引器本身的召回率/精确率未公布——论文只给最终任务分;预测漏召在后续 τ 步内如何被 HCA 底座吸收,无误差累积分析
 - 13.5% KV 占用与精度的完整 trade-off 曲线(不同 τ、阈值、层数档位)未扫;项目停摆前只做过架构/损失层面的 Pareto 扫描
 - 若补 Late-Interaction(ColBERT 式)与联合微调,索引器不再"1 GPU 小时",解耦训练卖点与召回上界如何权衡,论文列为路线图但未评估代价

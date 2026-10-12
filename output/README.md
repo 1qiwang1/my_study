@@ -9,4 +9,4 @@
 
 ## 文档
 
-- [[output/单机8卡-AllReduce-从Host到Device完整流程]] — 从 nccl-tests、communicator 初始化、Host planner 到 Device Ring/AGxLL_R 数据搬运与完成语义
+- [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]] — 从 nccl-tests、communicator 初始化、Host planner 到 Device Ring/AGxLL_R 数据搬运与完成语义

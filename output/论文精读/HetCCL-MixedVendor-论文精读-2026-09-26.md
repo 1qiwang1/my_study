@@ -13,7 +13,7 @@ sources:
 
 **HetCCL** 属于优先级 **2：与 NCCL 同层的 GPU 集合通信库与算法**。它解决 NVIDIA、AMD 及其他加速器混合集群无法共享 NCCL/RCCL 通信域的问题，提供跨厂商的设备缓冲区 RDMA、规约机制与分层 collective，和 [[NCCL]]、[[集合通信原语]]、[[通信层次与硬件互联]] 直接相关。
 
-去重时比对了 `raw/PDFs/`、`output/` 和 `output/论文精读-索引.md`，未发现 arXiv:2605.31000 或完整标题。历史任务提到过另一篇 arXiv:2601.22585 的同名 HetCCL；本篇作者、arXiv ID 和技术路线均不同，因此不是重复版本。本篇突出“host 控制 + device 数据路径”、border communicator 和 cluster-to-cluster 分解。
+去重时比对了 `raw/PDFs/`、`output/` 和 `output/论文精读/论文精读-索引.md`，未发现 arXiv:2605.31000 或完整标题。历史任务提到过另一篇 arXiv:2601.22585 的同名 HetCCL；本篇作者、arXiv ID 和技术路线均不同，因此不是重复版本。本篇突出“host 控制 + device 数据路径”、border communicator 和 cluster-to-cluster 分解。
 
 **全文获取说明**：已完整阅读 arXiv HTML 的引言、第 2–5 节设计与实现、第 6 节评测、第 8 节讨论及附录。PDF 从 `arxiv.org` 与 `export.arxiv.org` 各尝试一次，均因连接持续超时只得到残缺内容，残缺文件未入库。本次依据可获得的完整 HTML 主文完成精读。
 

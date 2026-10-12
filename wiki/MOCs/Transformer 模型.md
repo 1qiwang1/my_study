@@ -14,7 +14,7 @@
 
 - [[raw/ai-infra/大模型基础知识/Transformer 架构]]
 - [[raw/ai-infra/大模型基础知识/模型层]]
-- [[raw/PDFs/2609.05309v1.pdf]] — How Does mHC Use Its Residual Streams?（精读:[[output/mHC残差流剖析-论文精读-2026-09-21]]）
+- [[raw/PDFs/2609.05309v1.pdf]] — How Does mHC Use Its Residual Streams?（精读:[[output/论文精读/mHC残差流剖析-论文精读-2026-09-21]]）
 
 ## 待深挖
 

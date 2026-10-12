@@ -22,7 +22,7 @@ sources:
 
 ## 与其他概念的关系
 
-- 出处:[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]] 同篇论文(DeepSeek-V3.2),精读见 [[output/DeepSeek-V3.2-论文精读-2026-09-19]]
+- 出处:[[wiki/concepts/论文/DeepSeek Sparse Attention (DSA)]] 同篇论文(DeepSeek-V3.2),精读见 [[output/论文精读/DeepSeek-V3.2-论文精读-2026-09-19]]
 - 相关:[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/训练/专家并行 EP]](Keep Routing 的路由即 EP dispatch 路由)
 - 训推不一致的系统根源:[[wiki/concepts/通信/AllReduce]](浮点归约顺序)、[[wiki/concepts/推理/SGLang 推理框架]]
 

@@ -26,7 +26,7 @@ sources:
 
 - 前代:[[DeepSeek-V3]]
 - 后继:[[DeepSeek-V4]]、[[DeepSeek-V4.1-Flash]]
-- 同篇论文:[[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]];全文精读:[[output/DeepSeek-V3.2-论文精读-2026-09-19]]
+- 同篇论文:[[wiki/concepts/论文/GRPO 大规模 RL 稳定性技术]];全文精读:[[output/论文精读/DeepSeek-V3.2-论文精读-2026-09-19]]
 - 同类方法:[[FlashAttention]](稠密 IO 优化,非稀疏选择)
 - 框架:[[长上下文 KV Cache 压缩]]
 

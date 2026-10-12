@@ -7,7 +7,7 @@ last_reviewed: 2026-10-09
 sources:
   - raw/PDFs/2606.19348v1.pdf
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
-  - output/DeepSeek-V4技术报告-深度分析.md
+  - output/技术报告/DeepSeek-V4技术报告-深度分析.md
   - raw/笔记同步助手/2026-10-03/拆开 DeepSeek V4：大模型是怎么切到多卡的.md
 ---
 

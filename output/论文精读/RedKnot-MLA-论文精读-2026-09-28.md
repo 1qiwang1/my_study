@@ -19,7 +19,7 @@ sources:
 
 本篇属于**存量论文精读队列优先级 8**（RedKnot-MLA）。它不改动 [[wiki/concepts/通信/NCCL|NCCL]] 内核，而是把「注意力头粒度的 KV 复用」这一 [[wiki/concepts/论文/MLA 多头潜在注意力|MLA]] 特有的结构性问题落到 DeepSeek-V4 的服务栈上：如何在**不切分 packed latent** 的前提下，把文档级可复用部分离线固化、把请求相关部分留在在线路径。
 
-去重时已比对 `raw/PDFs/`、`output/` 与 `output/论文精读-索引.md`：索引中未登记 2609.07008v1（[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]] 概念卡来自 2026-09-17 的批量摄入，仅基于摘要与 6 页概览，未做过完整精读），本次为**首次全文精读**。
+去重时已比对 `raw/PDFs/`、`output/` 与 `output/论文精读/论文精读-索引.md`：索引中未登记 2609.07008v1（[[wiki/concepts/论文/RedKnot-MLA 离线在线复用]] 概念卡来自 2026-09-17 的批量摄入，仅基于摘要与 6 页概览，未做过完整精读），本次为**首次全文精读**。
 
 # 1. 论文标题、作者与发布信息
 
@@ -271,7 +271,7 @@ cd RedKnot/test/srt/redknot
    【推断】这是 TP 场景下正确性协议的典型形状：如果先发起集合通信再发现某 rank 要回退，回退臂与复用臂的 kernel 序列不同，会直接造成集合通信不匹配或死锁。等价于 [[wiki/concepts/通信/NCCL 内部机制与拓扑发现|NCCL]] 里「所有 rank 必须以相同顺序调用相同集合操作」这条基本契约在应用层的重现。
 
 2. **融合的目标之一是消除 TP barrier。** §3.2 明确把「额外的 TP barriers」与 HBM 物化、scatter/gather kernel 并列为会「抹掉算术收益」的三类开销。
-   【推断】在 79% 量级的解析算力省略之后，临界路径几乎必然从计算转移到通信与同步——这与 LL-NCCL（Every µs Matters，[[output/LL-NCCL-论文精读-2026-09-26|LL-NCCL 精读]]，以及 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]）关注的「小消息延迟主导」是同一个物理趋势：**算力省得越多，µs 级的集合通信与 kernel 启动越显眼**。
+   【推断】在 79% 量级的解析算力省略之后，临界路径几乎必然从计算转移到通信与同步——这与 LL-NCCL（Every µs Matters，[[output/论文精读/LL-NCCL-论文精读-2026-09-26|LL-NCCL 精读]]，以及 [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]]）关注的「小消息延迟主导」是同一个物理趋势：**算力省得越多，µs 级的集合通信与 kernel 启动越显眼**。
 
 3. **预取用 device event 而非 host 轮询保护。** §3.2 用专用 CUDA stream 预取未来层组的 tile，并以 device events 守护消费点。
    【推断】这与 [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]] 所代表的方向同源：把调度与依赖判定下沉到设备侧，避免 host 往返成为长上下文流水的节拍器。
@@ -307,7 +307,7 @@ cd RedKnot/test/srt/redknot
 
 **主要保留意见在实验规模。** 每数据集 n=10、EM 步长 0.125 的配对评估，撑不起「跨数据集泛化」这种表述（图 3-B 标题就是 "256K generalized paired evaluation"）；四个 TTFT 点混杂了 session 与 raw zoff-only 两种单位，实际使跨长度比较失去意义。此外冷 artifact 完全没有实测，而生产环境中「首次构建」恰恰是最常见的路径。
 
-**适合吸收进本知识库的两点**：其一，把「四个不可互换的命名空间」（逻辑头行 / 物理 token 行 / 主算子算术 / 实测 wall-clock）当作自己写 benchmark 报告时的强制字段——这与 [[output/LLM推理Benchmark实战指南]] 的诉求直接呼应；其二，「所有 TP rank 先验证书、再进集合通信」的顺序约束，是应用层正确性协议如何反向影响 NCCL 调用序列的好例子，值得记入 [[wiki/concepts/推理/PD 分离]] 与 [[wiki/concepts/通信/NCCL 内部机制与拓扑发现]] 的关联思考。
+**适合吸收进本知识库的两点**：其一，把「四个不可互换的命名空间」（逻辑头行 / 物理 token 行 / 主算子算术 / 实测 wall-clock）当作自己写 benchmark 报告时的强制字段——这与 [[output/教程指南/LLM推理Benchmark实战指南]] 的诉求直接呼应；其二，「所有 TP rank 先验证书、再进集合通信」的顺序约束，是应用层正确性协议如何反向影响 NCCL 调用序列的好例子，值得记入 [[wiki/concepts/推理/PD 分离]] 与 [[wiki/concepts/通信/NCCL 内部机制与拓扑发现]] 的关联思考。
 
 # 知识缺口与概念卡联动
 

@@ -47,7 +47,7 @@ $$\text{DualPipe 类双向重叠的收益} \;\approx\; \underbrace{\frac{T_{\tex
 - 基础:[[wiki/concepts/训练/流水线并行]]
 - 通信模式:[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/通信/MoE 训练通信瓶颈归因]](「A2A 占通信 14.5%」这条反例数据的来源方法)
 - 宿主模型:[[wiki/concepts/论文/DeepSeek-V3]]
-- 反例来源:[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]](§2.2 选 VPP 弃 DualPipeV)、精读 [[output/SLAI-T-Rex-论文精读-2026-09-28]]
+- 反例来源:[[wiki/concepts/论文/SLAI T-Rex Ascend 后训练]](§2.2 选 VPP 弃 DualPipeV)、精读 [[output/论文精读/SLAI-T-Rex-论文精读-2026-09-28]]
 - 相关调度:Zero-Bubble PP(在 SLAI T-Rex 图 3 中与 VPP / DualPipe / ETP 并列为可选并行执行策略)
 
 ## 待深挖(知识缺口)

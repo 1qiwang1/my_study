@@ -225,4 +225,4 @@ DeepSeek-V3 的跨节点 all-to-all 是"**用 SM 手动当通信协处理器**"�
 
 **演进逻辑**：V3 里"用 SM 转发、Tensor Core 空转"的痛点，正是它 Section 3.5 呼吁"通信卸载到协处理器（类 SHARP）、统一 IB/NVLink 寻址"的原因；GIN 把单边网络发起做成了通用 API，DeepEP/NCCL EP 再把 MoE 通信包装成可移植库。从"论文里的手工内核"到"设备发起 API + 专用库"，是这条技术路线的主轴。
 
-> 延伸阅读：GIN 的完整架构、双后端与 DeepEP 集成细节见 [[output/GIN-设备发起网络通信-深度分析]]。
+> 延伸阅读：GIN 的完整架构、双后端与 DeepEP 集成细节见 [[output/技术报告/GIN-设备发起网络通信-深度分析]]。

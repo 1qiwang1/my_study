@@ -8,7 +8,7 @@ sources:
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
   - raw/PDFs/2407.00079v4.pdf
   - raw/PDFs/Mooncake.pdf
-  - output/Mooncake-论文精读-2026-09-18.md
+  - output/论文精读/Mooncake-论文精读-2026-09-18.md
 ---
 
 # Mooncake 解耦推理架构
@@ -47,4 +47,4 @@ sources:
 
 - 系统级过载预测的统一 td 假设与输出长度重尾负载的偏差量化(论文未实现请求级预测)
 - KVCache 复用上限(~50%)随业务形态(多轮会话占比)的漂移
-- 详见 [[output/Mooncake-论文精读-2026-09-18]] 的「知识缺口」(前缀缓存/chunked prefill/continuous batching/传输引擎均无独立概念卡)
+- 详见 [[output/论文精读/Mooncake-论文精读-2026-09-18]] 的「知识缺口」(前缀缓存/chunked prefill/continuous batching/传输引擎均无独立概念卡)
