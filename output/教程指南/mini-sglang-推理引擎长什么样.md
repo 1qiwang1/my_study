@@ -71,7 +71,7 @@ output = tokenizer.decode(input_ids)
 上一节明确了推理引擎需要承担的职责。为了进一步理解这些职责如何组成一个完整系统，我们先从逻辑上把 mini-sglang 划分为四层：
 
 <div align="center">
-  <img src="./images/1-1-mini_sglang的总体架构.png"  width="800">
+  <img src="../images/1-1-mini_sglang的总体架构.png"  width="800">
   <p><em>图 1.1 mini-sglang 的教学分层</em></p>
 </div>
 
@@ -87,7 +87,7 @@ output = tokenizer.decode(input_ids)
 逻辑分层说明了各类职责之间的关系，但并不直接反映系统运行时的组织方式。如果把视角从“模块负责什么”切换到“由哪些进程执行”，官方 mini-sglang 的结构会更接近下面的形式：
 
 <div align="center">
-  <img src="./images/1-2-mini_sglang进程视图.png"  width="800">
+  <img src="../images/1-2-mini_sglang进程视图.png"  width="800">
   <p><em>图 1.2 mini-sglang 的进程视图</em></p>
 </div>
 
@@ -100,7 +100,7 @@ output = tokenizer.decode(input_ids)
 一个请求进入系统后，既会触发请求状态的变化，也会带动模型数据在不同模块之间传递。为了区分这两类信息，可以将请求的流转过程分为控制路径和数据路径：
 
 <div align="center">
-  <img src="./images/1-3-数据流.png"  width="800">
+  <img src="../images/1-3-数据流.png"  width="800">
   <p><em>图 1.3 mini-sglang 的控制路径与数据路径</em></p>
 </div>
 
@@ -115,7 +115,7 @@ output = tokenizer.decode(input_ids)
 控制路径记录了请求当前处于哪个处理阶段。为了描述请求从进入系统到生成结束的过程，下面用一个简化的状态机表示其主要状态：
 
 <div align="center">
-  <img src="./images/1-4-简化状态机.png" width="800">
+  <img src="../images/1-4-简化状态机.png" width="800">
   <p><em>图 1.4 请求的简化状态机</em></p>
 </div>
 

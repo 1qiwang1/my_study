@@ -18,7 +18,7 @@
 当你打开任何一个大语言模型（LLM）的评测网站或论文时，你首先看到的是什么？
 
 <div align="center">
-   <img src="./images/5-1-Deepseek-R1的基准性能.png" width="800"/>
+   <img src="../images/5-1-Deepseek-R1的基准性能.png" width="800"/>
    <p>图5.1 Deepseek-R1的基准性能</p>
  </div>
 
@@ -27,14 +27,14 @@
 当然，评估不能只看能力，成本和推理速度也是评价的关键维度。另外一个例子是来自于 [Artificial Analysis](https://artificialanalysis.ai/) 网站，从智能、推理速度、价格三个角度测评了不同模型：
 
 <div align="center">
-   <img src="./images/5-2-前沿模型在Artificial_Analysis上的性能对比.png" width="800"/>
+   <img src="../images/5-2-前沿模型在Artificial_Analysis上的性能对比.png" width="800"/>
    <p>图5.2 不同模型在 Artificial Analysis 网站上的性能排行榜</p>
  </div>
 
 像 Artificial Analysis 这样的网站，就将模型的性能与每 token 的成本结合起来，绘制出帕累托前沿（Pareto Frontier）。这揭示了一个现实：一些前沿智能模型虽然强大，但价格昂贵；而一些排名稍后的模型，可能在性能和成本之间取得了更好的平衡。
 
 <div align="center">
-   <img src="./images/5-3-前沿模型在Artificial_Analysis上的Pareto性能对比.png" width="800"/>
+   <img src="../images/5-3-前沿模型在Artificial_Analysis上的Pareto性能对比.png" width="800"/>
    <p>图5.3 不同模型在 Artificial Analysis 网站上的性能 vs 成本对比</p>
  </div>
 
@@ -65,7 +65,7 @@ benchmark 是一组可复现、可对比的测试，其作用体现在三个方�
 延迟指标有四个，它们在一次请求中所处的位置如下：
 
 <div align="center">
-  <img src="./images/5-4-request-timeline.png" alt="5-4-request-timeline.png" width="800">
+  <img src="../images/5-4-request-timeline.png" alt="5-4-request-timeline.png" width="800">
   <p><em>图 5.4 一次请求的时间轴</em></p>
 </div>
 
@@ -96,7 +96,7 @@ $$\text{E2E} = \text{TTFT} + \text{剩余生成时间} = 250 + 4975 = 5225 \text
 延迟与吞吐存在此消彼长的关系：并发越高、batch 越大，GPU 利用率越高、吞吐越大，但每请求排队更久、TTFT 更差。因此二者必须同时观察。
 
 <div align="center">
-  <img src="./images/5-5-latency-throughput.jpg" alt="5-5-latency-throughput.jpg" width="800">
+  <img src="../images/5-5-latency-throughput.jpg" alt="5-5-latency-throughput.jpg" width="800">
   <p><em>图 5.5 吞吐与 TTFT 随并发的变化（数据为构造示例）</em></p>
 </div>
 
@@ -124,7 +124,7 @@ $$\text{E2E} = \text{TTFT} + \text{剩余生成时间} = 250 + 4975 = 5225 \text
 实际场景中，应先明确是在评测模型能力，还是在评测推理服务的工程性能，再根据评测对象选择对应的 benchmark：
 
 <div align="center">
-  <img src="./images/5-6-llm_benchmarks_taxonomy.png" width="800">
+  <img src="../images/5-6-llm_benchmarks_taxonomy.png" width="800">
   <p><em>图 5.6 LLM 的代表性基准分类</em></p>
 </div>
 
@@ -133,7 +133,7 @@ $$\text{E2E} = \text{TTFT} + \text{剩余生成时间} = 250 + 4975 = 5225 \text
 SGLang 官方也提供四个不同层次的 benchmark 工具，其覆盖范围对应引擎的不同层次：
 
 <div align="center">
-  <img src="./images/5-7-benchmark-tools.png" alt="5-7-benchmark-tools.png" width="800">
+  <img src="../images/5-7-benchmark-tools.png" alt="5-7-benchmark-tools.png" width="800">
   <p><em>图 5.7 引擎分层与 benchmark 工具的覆盖范围</em></p>
 </div>
 
@@ -172,7 +172,7 @@ benchmark 跑完之后，通常会得到一张结果表，解读 benchmark 结�
 报告这些延迟指标时，均值无法反映分布的尾部。下图示意一批请求的 TTFT 分布，横轴为延迟、纵轴为请求数量：
 
 <div align="center">
-  <img src="./images/5-8-percentiles.png" alt="5-8-percentiles.png" width="800">
+  <img src="../images/5-8-percentiles.png" alt="5-8-percentiles.png" width="800">
   <p><em>图 5.8 TTFT 分布与百分位数</em></p>
 </div>
 

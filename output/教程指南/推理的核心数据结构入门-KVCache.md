@@ -27,14 +27,14 @@ Attention 计算前，token的隐藏状态经线性投影得到 Query（Q）、K
 **KV Cache 来源分析**：
 
 <div align="center">
-  <img src="./images/4-1-KVCache的来源Prefill.png" alt="4-1-4-1-KVCache的来源Prefill.png" width="800">
+  <img src="../images/4-1-KVCache的来源Prefill.png" alt="4-1-4-1-KVCache的来源Prefill.png" width="800">
   <p><em>图 1. KV Cache 的创建</em></p>
 </div>
 
 **1.Prefill 阶段**中，对整个输入序列做一次前向计算：文本经 tokenizer 转为 token IDs，再经 embedding 进入 transformer 层。每一层根据隐藏状态计算全部 token 的 Q、K、V 并执行因果 Attention，随后保存各层的 K 和 V，形成初始 KV Cache。其中，**Q 无需缓存，因其仅用于当前一次的 Attention 计算，后续 Decode 不会复用**。
 
 <div align="center">
-  <img src="./images/4-2-KVCache的来源Decode.png" alt="4-2-KVCache的来源Decode.png" width="800">
+  <img src="../images/4-2-KVCache的来源Decode.png" alt="4-2-KVCache的来源Decode.png" width="800">
   <p><em>图 2. KV Cache 的追加</em></p>
 </div>
 
@@ -399,7 +399,7 @@ $$
 将上述结果置于不同场景下即设置不同的Prefill长度，可以得到更直观的对比。以下计算均取 $B=1$ ，采用理论稠密显存占用进行测算：
 
 <div align="center">
-  <img src="./images/4-2-单请求中不同Prompt中KVCache占比.png" alt="4-2-单请求中不同Prompt中KVCache占比.png" width="800">
+  <img src="../images/4-2-单请求中不同Prompt中KVCache占比.png" alt="4-2-单请求中不同Prompt中KVCache占比.png" width="800">
   <p><em>图 3. 单请求不同场景 KV Cache 的占比</em></p>
 </div>
 
