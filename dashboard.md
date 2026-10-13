@@ -20,18 +20,14 @@ columns:
 id: card-mtk94o5f
 type: task
 width: 295
-- [ ] 设定定时任务找论文并产出分析报告
 - [ ] 之前做的 nccl 源码解析需要导入到知识库里摄入
-- [ ] 了解 合并访存
-- [ ] All Reduce 串通输出
-- [ ] device api 总结产出
 - [ ] Matrix Transpose kernel
-- [ ] 论文分析产出
 
 ### 处理中
 id: card-mtk95zpz
 type: task
 width: 274
+- [ ] 论文分析产出
 - [ ] 《认知驱动》
 - [ ] CUDA C编程指南
     - [ ] 第四章 全局内存
@@ -42,3 +38,7 @@ width: 274
 ### 已完成
 id: card-mtk961ov
 type: task
+- [x] All Reduce 串通输出
+- [x] 了解 合并访存/bank 冲突
+- [x] 设定定时任务找论文并产出分析报告
+- [x] device api 总结产出
