@@ -9,5 +9,5 @@
 
 ## 文档
 
-- [[output/技术报告/H100与B200单机8卡互联拓扑对比]] — H100 与 B200 单机 8 卡 NVLink/NVSwitch/PCIe 拓扑对比，附两张可交互拓扑图
+- [[output/技术报告/H100与B200单机8卡互联拓扑对比]] — H100 与 B200 单机 8 卡 NVLink/NVSwitch/PCIe 拓扑对比，报告内嵌 [[output/charts/dgx-h100-interactive-topology.html|H100 交互图]] 与 [[output/charts/dgx-b200-interactive-topology.html|B200 交互图]]
 - [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]] — 从 nccl-tests、communicator 初始化、Host planner 到 Device Ring/AGxLL_R 数据搬运与完成语义
