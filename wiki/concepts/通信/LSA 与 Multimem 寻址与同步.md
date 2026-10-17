@@ -1,7 +1,7 @@
 ---
 title: LSA 与 Multimem 寻址与同步
 tags: [AI-Infra, 通信, NCCL, Device-API, CUDA]
-aliases: [LSA, Load/Store Accessible, Multimem, symmetric VA, lsaFlatBase]
+aliases: [NCCL LSA, Load/Store Accessible, Multimem, symmetric VA, lsaFlatBase]
 status: active
 last_reviewed: 2026-08-23
 sources:

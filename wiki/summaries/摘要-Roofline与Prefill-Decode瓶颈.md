@@ -3,6 +3,7 @@ title: 摘要 — Roofline 与 Prefill/Decode 瓶颈
 tags: [AI-Infra, 算子, 推理, 摘要]
 source: raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md + raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md
 ingested: 2026-09-07
+last_verified: 2026-10-17
 ---
 
 # 摘要:Roofline 与 Prefill/Decode 瓶颈
@@ -13,9 +14,9 @@ Roofline 用 `P = min(峰值算力, 带宽×算术强度)` 判 compute-bound vs 
 
 ## 核心要点
 
-- **算术强度** `I = FLOPs/Bytes`:vector add≈0.17、reduction≈0.25、朴素 matmul≈0.25(缺复用仍 memory-bound)、tiled matmul≈32
-- **脊点** `I* = 峰值算力/带宽`:T4=25.3、A100=12.5、H100=15.2;FP16+TC 脊点更低
-- **Prefill** 大矩阵权重复用高→compute-bound;**Decode** 每步 1 token 读全套权重+历史 KV→memory-bound
+- **算术强度校订**:FP32向量加1/12≈0.083 FLOP/B；求和忽略输出约0.25；无缓存复用的朴素FP32 GEMM约0.25；T×T shared-memory分块简化模型AI≈T/4，T=32约8，不保证跨脊点
+- **脊点校订**:I*=Π/β，带宽相同时算力越高脊点越高。A100 80GB SXM稠密FP16/BF16 Tensor Core：312TFLOP/s÷2.039TB/s≈153.02 FLOP/B；详见[[Roofline 模型]]
+- **阶段瓶颈**:大token批Prefill GEMM常偏计算，小batch Dense Decode常偏访存，需按模型、形状、精度、缓存和通信核验
 - **量化对 Decode 更对症**:权重减半直接减搬运;对 compute-bound 的 Prefill 收益要看低精度算力是否真被利用
 - **三误判**:参数字节≠实际 HBM 流量;整机峰值不能直接预测延迟;端到端不能放单卡 Roofline
 
@@ -27,3 +28,5 @@ Roofline 用 `P = min(峰值算力, 带宽×算术强度)` 判 compute-bound vs 
 ## 待深挖
 
 - H20 FP16/TC 脊点精确计算与实测带宽
+
+> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。

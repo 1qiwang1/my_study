@@ -11,6 +11,7 @@ sources:
   - wiki/summaries/摘要-PD分离与AF分离.md
   - raw/笔记同步助手/2026-09-07/PD分离（Prefill‑Decode Disaggregation）技术详细分析.md
   - raw/笔记同步助手/2026-09-07/从 1-3 到 3-1：PD 分离配比选型逻辑分析.md
+last_verified: 2026-10-17
 ---
 
 # PD 分离（Prefill-Decode Disaggregation）技术文档
@@ -34,10 +35,10 @@ sources:
 
 用算术强度（Arithmetic Intensity，`AI = FLOPs / 搬运字节数`）可以一句话说清两者的区别（详见 [[Roofline 模型]]、[[Prefill 与 Decode]]）：
 
-- **Prefill 更偏 compute-bound**：输入有大量 token，同一份权重被多行 token 复用，形成大 GEMM，算术强度高，GPU 计算单元拉满。
-- **Decode 更偏 memory-bound**：每步只推进 1 个 token，同一份权重这一轮被复用的次数很少，却要读一遍整套权重 + 全部历史 KV，算术强度极低，算力大量闲置、带宽跑满。
+- **Prefill 更偏 compute-bound**：输入有大量 token，同一份权重被多行 token 复用，形成大 GEMM，算术强度高，较易提高计算利用率，短输入或小形状不保证达到屋顶。
+- **Decode 更偏 memory-bound**：每步只推进 1 个 token，同一份权重这一轮被复用的次数很少，却要读一遍整套权重 + 全部历史 KV，算术强度极低，常偏访存，须由计数器验证，不能外推所有batch/精度。
 
-一个量级估算：70B 模型 FP16 权重约 140GB，H100 HBM 带宽约 3.35TB/s，单请求 Decode 每生成一个 token 至少要读一遍权重 ≈ 140GB ÷ 3.35TB/s ≈ 42ms，吐字速度上限约 24 token/s。batch 可以摊薄成本、提高吞吐，但改变不了单请求的延迟。
+一个量级估算：70B 模型 FP16 权重约 140GB，H100 HBM 带宽约 3.35TB/s，单请求 Decode 每生成一个 token 至少要读一遍权重 ≈ 140GB ÷ 3.35TB/s ≈ 42ms，吐字速度上限约 24 token/s。此估算仅对整份权重逐步从HBM读取的Dense场景成立，还须检查显存容量；TP/MoE/量化另算。batch影响摊销、step时间和排队，不保证单请求延迟不变。
 
 ### 2.2 混合部署的四大痛点
 
@@ -55,10 +56,10 @@ sources:
 | 每轮新增 token | 一段 Prompt 的许多 token | 每请求通常 1 个 |
 | 典型矩阵形状 | 宽而高的大 GEMM | 窄 GEMM / 矩阵-向量 |
 | 权重复用 | 高 | 小批时低，batch 增大后改善 |
-| 主瓶颈 | 算力（compute-bound） | 显存容量 + 带宽（memory-bound） |
-| 状态 | 无状态，干完就丢 | 有状态，KV 随生成累积 |
+| 常见瓶颈 | 大token批GEMM常偏算力，短输入也可受访存/启动影响 | 小batch常偏权重/KV流量，量化、大batch或通信可改变瓶颈 |
+| 状态 | 产生KV，交接/缓存完成前管理生命周期 | 消费和追加KV，管理容量与会话生命周期 |
 | 核心指标 | TTFT、吞吐 req/s | TPOT、并发数 |
-| 扩缩容 | 可弹性（Deployment + HPA） | 不可弹性（StatefulSet 固定） |
+| 扩缩容 | 取决于队列、模型装载、KV交接和调度 | 可以扩缩，需会话路由、KV迁移或排空，并非天生固定 |
 
 > 一句话收束：**D 池决定最大并发，P 池决定上车速度**。
 
@@ -285,3 +286,5 @@ PD 分离本质是**负载感知的推理系统架构创新**，不是模型算�
 **原始资料**：`raw/笔记同步助手/2026-09-07/PD分离（Prefill‑Decode Disaggregation）技术详细分析.md`、`raw/笔记同步助手/2026-09-07/从 1-3 到 3-1：PD 分离配比选型逻辑分析.md`、`raw/笔记同步助手/2026-09-07/一文讲透大模型并行推理架构.md`。
 
 **网络来源**：DistServe（OSDI 2024）、Splitwise（2024）、Mooncake（FAST 2025）、NVIDIA Dynamo 文档（SGLang Disaggregation / NIXL）、Kairos（arXiv:2607.02043，2026）、DOPD（2026）、Revisiting Disaggregated LLM Serving（2026）。
+
+> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。

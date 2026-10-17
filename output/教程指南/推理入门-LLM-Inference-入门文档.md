@@ -9,6 +9,10 @@ sources:
   - wiki/concepts/算子/Roofline 模型.md
   - wiki/concepts/推理/KV Cache.md
 ---
+
+> [!note] 2026-10-17校订边界
+> 本文正文为原课程复刻，保留原始表述。Prefill偏算力/Decode偏带宽仅是特定模型、batch和精度下的常见情况；A100的312TFLOP/s须标为稠密FP16/BF16 Tensor Core，不能当作FP32峰值。当前知识口径以 [[wiki/concepts/算子/Roofline 模型]]、[[wiki/concepts/推理/Prefill 与 Decode]] 为准。
+
 新一代 AI 开发工具，比如 Claude Code、Codex 等。虽然可以接入不同的 LLM API，但实际体验仍存在明显差异。更强的模型通常具有更高的任务完成率、更稳定的推理能力和更好的代码质量，而响应速度、吞吐量和成本同样会影响开发效率。
 
   理解 LLM 的 inference 过程，不仅有助于认识模型如何生成输出，也能进一步分析影响推理质量、速度、吞吐量和成本的关键因素，为推理优化提供基础。

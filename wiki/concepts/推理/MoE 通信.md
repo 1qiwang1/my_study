@@ -1,7 +1,7 @@
 ---
 title: MoE 通信
 tags: [AI-Infra, 推理, 通信]
-aliases: [Expert Parallelism, All-to-All, dispatch, combine]
+aliases: [MoE Dispatch/Combine, All-to-All, dispatch, combine]
 status: active
 last_reviewed: 2026-09-28
 sources:

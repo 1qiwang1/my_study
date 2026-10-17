@@ -1,7 +1,7 @@
 ---
 title: MLA 多头潜在注意力
 tags: [AI-Infra, 推理, 论文]
-aliases: [Multi-head Latent Attention, 低秩 KV 压缩]
+aliases: [MLA, Multi-head Latent Attention, 低秩 KV 压缩]
 status: active
 last_reviewed: 2026-08-21
 sources:

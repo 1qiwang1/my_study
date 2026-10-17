@@ -1016,7 +1016,8 @@
   "raw/clippings/datawhalechinazero-to-sglang Official SGLang x Datawhale course on LLM inference understand inference, build a mini-s.md": {
     "last_ingested": "2026-10-09",
     "times_ingested": 1,
-    "summary": "（重复存档，见 2026-09-27 第5章摄入）",
+    "summary": "output/教程指南/LLM推理Benchmark实战指南.md",
+    "duplicate_of": "raw/clippings/zero-to-sglang-第5章-Benchmark入门.md",
     "concepts": [],
     "note": "重复剪藏：zero-to-sglang 第5章 GitHub 页快照，内容与 2026-09-27 已摄入的第5章原文一致，仅标记登记不新建卡"
   }

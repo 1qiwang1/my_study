@@ -1,7 +1,7 @@
 ---
 title: CUDA 编程要点
 tags: [AI-Infra, CUDA]
-aliases: [内存合并, Bank 冲突, Pinned Memory]
+aliases: [Pinned Memory]
 status: active
 last_reviewed: 2026-09-03
 sources:

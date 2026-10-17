@@ -1,7 +1,7 @@
 ---
 title: GPGPU 编程模型与架构
 tags: [AI-Infra, CUDA]
-aliases: [SIMT, Warp, SM, 存储层次]
+aliases: [SM, 存储层次]
 status: active
 last_reviewed: 2026-08-21
 sources:

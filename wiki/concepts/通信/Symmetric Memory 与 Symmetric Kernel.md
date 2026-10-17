@@ -1,7 +1,7 @@
 ---
 title: Symmetric Memory 与 Symmetric Kernel
 tags: [AI-Infra, 通信, NCCL]
-aliases: [Symmetric Memory, Symmetric Kernel, LL 协议, one-shot, two-shot]
+aliases: [Symmetric Memory, Symmetric Kernel, NCCL symmetric LL, NCCL symmetric one-shot, NCCL symmetric two-shot]
 status: active
 last_reviewed: 2026-09-17
 sources:

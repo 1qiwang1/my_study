@@ -1,7 +1,7 @@
 ---
 title: NVLink SHARP (NVLS)
 tags: [AI-Infra, 通信, 硬件]
-aliases: [NVLS, 在网归约, multimem]
+aliases: [NVLS, 在网归约]
 status: active
 last_reviewed: 2026-08-21
 sources:

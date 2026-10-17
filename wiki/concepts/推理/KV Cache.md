@@ -1,7 +1,7 @@
 ---
 title: KV Cache
 tags: [AI-Infra, 推理]
-aliases: [键值缓存, PagedAttention, GQA, MLA]
+aliases: [键值缓存, PagedAttention, GQA]
 status: active
 last_reviewed: 2026-09-27
 sources:
@@ -10,6 +10,7 @@ sources:
   - raw/笔记同步助手/2026-09-02/KV Cache ：显存吃光.md
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
   - raw/clippings/zero-to-sglang-第4章-推理的核心数据结构入门.md
+last_verified: 2026-10-17
 ---
 
 # KV Cache
@@ -21,7 +22,7 @@ sources:
 - 自回归 decode 逐 token 生成,历史 token 的 K/V 可复用 → 用缓存换算力
 - **为什么只缓存 K/V 不缓存 Q**:第 t 步只需当前 token 的 Q 去查所有历史 K/V;历史 Q 用完即弃,没有缓存价值
 - **显存公式**:`KV = 2 × 层数 × 序列长度 × KV头数 × head_dim × 每元素字节`(2 是 K、V 各一份);Qwen3-0.6B 每 token 112KiB、LLaMA-2-70B 每 token 320KB、LLaMA-2-7B(MHA 32 KV头)每 token 512KB——**决定 KV 大小的是层数/KV头数,不是总参数量**
-- **显存比算力先耗尽**:权重固定、激活不大,弹性全在 KV;decode 本就带宽受限,能服务多少并发 ≈ 剩余显存 ÷ 每请求 KV(4K 上下文 8×A100 塞 370 条,128K 只剩 11 条)
+- **容量与带宽分别约束**:权重、workspace、激活和KV共同占显存；KV随上下文与并发增长。容量上限粗估为可用KV显存÷每请求KV，实际并发还受SLO、调度与计算约束；370/11请求等原文数字仅对其配置成立
 - **Key 写入时机**:完成 Q/K RMSNorm 与 RoPE **之后**写入 Cache(历史 Key 自带位置);RoPE 前缓存会迫使读历史时再旋转,错误地用当前 token 位置旋转全部历史 Key 会明显偏离 baseline
 - **GQA 展开不写回 Cache**:Qwen3-0.6B 16 Q头/8 KV头,只存 8 组原始 KV,attention 前 repeat×2 展开到 16;若把展开结果写回 Cache,显存无意义翻倍
 - 缓存复用:相同前缀(prefix)的请求可共享 KV(前缀哈希、分页块)
@@ -54,3 +55,5 @@ sources:
 - PagedAttention 与 RadixAttention 细节
 - MLA 压缩向量恢复 K/V 的矩阵吸收在推理 kernel 里的具体开销
 - KV Cache 量化(FP8/INT8)对 TTFT/TPOT 的实测影响
+
+> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。

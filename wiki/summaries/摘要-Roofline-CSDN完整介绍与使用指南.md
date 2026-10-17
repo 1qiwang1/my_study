@@ -3,6 +3,7 @@ title: 摘要 — Roofline CSDN 完整介绍与使用指南
 tags: [AI-Infra, 算子, 性能, 摘要]
 source: raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客.md
 ingested: 2026-09-20
+last_verified: 2026-10-17
 ---
 
 # 摘要:Roofline 性能分析模型(CSDN 完整介绍与使用指南)
@@ -15,7 +16,7 @@ CPU/HPC 视角的 Roofline 通用教程:测 OI → 查硬件峰值 → 画 `min(
 
 - **同义术语**:Operational Intensity(OI)= 算术强度 AI,FLOPs/Byte,跨 CPU/GPU 通用
 - **合成示例**:100 GFLOPS / 20 GB/s 平台脊点 = 5;vector add OI=1/12≈0.083(memory-bound)、tiling 后 GEMM OI=15(compute-bound)
-- **CPU 峰值手算**:核心数 ×(SIMD 位宽/32)× FMA × 频率(i5-8259U ≈486 GFLOPS);带宽按 DDR 通道规格推导
+- **CPU峰值校订**:物理核心数×向量元素数×每周期向量FMA指令数×2×持续频率；不沿用未核验的i5约486GFLOPS例子，不能把逻辑线程当物理核心
 - **四步用法**:测 OI(算法 FLOPs ÷ 读写字节)→ 查峰值算力/带宽 → 画斜线+水平线 → kernel 落点;点远低于屋顶 = 另有瓶颈(调度/访存模式/分支/同步/pipeline stall)
 - **点移动策略**:垂直优化(向量化/多线程/提频)不改算法榨算力;水平优化(loop tiling/数据复用/减少冗余访存)提高 OI;目标都是向右上
 - **多层 Roofline**:L1/L2/L3/DRAM 各有一条带宽斜线,形成多级天花板
@@ -30,3 +31,5 @@ CPU/HPC 视角的 Roofline 通用教程:测 OI → 查硬件峰值 → 画 `min(
 
 - GPU 侧对应工具(Nsight Compute/ncu)的多层 roofline 实测
 - 本机用 ERT/LIKWID 跑一次经验 roofline,真实脊点对照理论值
+
+> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。

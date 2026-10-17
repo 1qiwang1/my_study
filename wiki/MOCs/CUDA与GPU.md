@@ -2,6 +2,10 @@
 
 > CUDA 编程、GPU 架构、P2P 与内存同步
 
+所属方向：[[wiki/MOCs/CUDA算子开发]]。先修顺序：执行模型 → 内存层次/合并访存 → 共享内存与同步 → Stream/Event → 测量与归因。
+
+出现竞态先看 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]；性能计时异常先看 [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]；通信kernel案例见 [[wiki/MOCs/通信]]。
+
 ## 概念卡
 
 - [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
@@ -34,5 +38,4 @@
 
 ## 待深挖
 
-- volatile 与 acquire-release 的官方语义边界
-- 对照当前 nccl-tests 源码补齐 stream 创建和 Event 完成路径的行号
+本页任务统一由 [[wiki/维护/知识缺口台账]] 的K01、K05、K06管理；volatile不提供同步的基础误述已修正，具体协议核验仍未完成。

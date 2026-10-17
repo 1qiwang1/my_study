@@ -4,7 +4,10 @@ tags: [AI-Infra, CUDA, 通信]
 aliases: [Peer Access, IPC, VMM, acquire-release]
 status: active
 last_reviewed: 2026-08-21
+last_verified: 2026-10-17
 sources:
+  - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-support.html
+  - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html
   - raw/clippings/以vLLM Custom AllReduce 为基础，理解多卡通信与拓扑优化.md
 ---
 
@@ -19,9 +22,9 @@ sources:
   2. **多进程 IPC**:`cudaIpcGetMemHandle` 获取句柄 → MPI 广播 → `cudaIpcOpenMemHandle`(+`cudaIpcMemLazyEnablePeerAccess`);vLLM Custom AR 用此方式
   3. **VMM(虚拟内存管理)**:物理/虚拟地址分离;NCCL 内部主要采用
 - 同步语义:
-  - `volatile` 只保证绕过 L1 + 防止编译器重排,**不保证跨 GPU 的数据可见性顺序**
-  - 需要严格可见性时用 **release-acquire**:写 flag 前数据必须已可见;读到 flag 后才允许读数据
-- 典型场景:vLLM 2-Stage 中间同步(release-acquire 配对);1-Stage 的入口/出口 barrier 不需要
+  - CUDA C++ `volatile` 不保证原子性、内存顺序或线程间同步，不能概括为“保证绕过 L1、防止重排”。具体缓存行为需看指令和 cache modifier
+  - 发布/消费协议用匹配的 **release-acquire** 及作用域：生产者写数据再 release 发布 flag，消费者 acquire 观察相应 flag 后读数据。跨 GPU 还需确认 system scope、内存/原子访问能力及 CUDA 平台约束；fence 本身不是参与者 barrier
+- 典型场景:vLLM 2-Stage 中间的 producer/consumer 需要发布与消费顺序；入口/出口是否需要额外排序取决于具体实现、buffer 生命周期及调用间依赖，不能仅凭“1-Stage”名称断言不需要
 
 ## 图示
 

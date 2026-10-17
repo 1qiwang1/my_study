@@ -1,7 +1,7 @@
 ---
 title: FlashMemory LSA 前瞻稀疏注意力
 tags: [AI-Infra, 推理, 论文]
-aliases: [FlashMemory, FM-DS-V4, LSA, Lookahead Sparse Attention, Neural Memory Indexer]
+aliases: [FlashMemory, FM-DS-V4, FlashMemory LSA, Lookahead Sparse Attention, Neural Memory Indexer]
 status: active
 last_reviewed: 2026-09-26
 sources:

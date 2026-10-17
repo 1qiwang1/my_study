@@ -7,17 +7,19 @@ tags: [AI-Infra, 索引]
 
 这是知识库的导航地图:先按主题进 MOC,再深入概念卡;溯源时回到 raw 原始资料。
 
-## 主题地图(MOC)
+## 三个学习方向
 
-- [[wiki/MOCs/通信]] — NCCL、AllReduce、拓扑优化
-- [[wiki/MOCs/训练]] — Megatron、TP/SP/DP
-- [[wiki/MOCs/推理]] — KV Cache、DeepEP、Mooncake、低延迟通信
-- [[wiki/MOCs/算子]] — 计算算子、通信算子
-- [[wiki/MOCs/CUDA与GPU]] — CUDA 编程、GPU 架构、P2P 与同步
-- [[wiki/MOCs/论文]] — 论文精读
-- [[wiki/MOCs/Transformer 模型]] — Transformer 架构、模型压缩
+1. [[wiki/MOCs/CUDA算子开发]] — CUDA基础、计算算子、单机通信算子、测量与融合；计算/通信统归算子开发。
+2. [[wiki/MOCs/推理]] — 请求生命周期、KV与调度、执行与并行、SLO与性能归因。
+3. [[wiki/MOCs/训练]] — 前反向与状态、数据/模型并行、重计算、数据流水线与恢复。
+
+机间通信暂缓；原有目录保留，专题入口仍可使用：[[wiki/MOCs/CUDA与GPU]]、[[wiki/MOCs/算子]]、[[wiki/MOCs/通信]]、[[wiki/MOCs/Transformer 模型]]、[[wiki/MOCs/论文]]。
+
+维护入口：[[wiki/维护/知识缺口台账]]（任务状态唯一入口）、[[wiki/维护/术语消歧]]、[[知识库迭代机制方案]]。
 
 ## 最新摄入
+
+- 2026-10-17：完成基础事实与重复引用纠错；建立三个学习方向入口、统一缺口台账与术语消歧；摄入状态以 `.ingested.json` 为准，内容核验与人工复习分开。变更范围与核验见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]。
 
 - 2026-10-13：生成 [[output/技术报告/H100与B200单机8卡互联拓扑对比]]，附 H100/B200 交互式拓扑图；依据 NVIDIA Fabric Manager 官方拓扑表更正 [[wiki/concepts/通信/卡间互联与超节点]] 中 H100 的链路数、`4+5+5+4` 分组、GPU pair 带宽误解，并补充 B200 `9+9`、NVLink 4/5 单链路带宽与 PCIe Gen5 x16 口径
 - 2026-10-09：摄入 `raw/笔记同步助手/` 4 篇（异步 H2D 预取、DeepSeek V4 多卡并行选型、mKernel 融合内核、CUDA Stream 与 Event）+ 1 篇重复剪藏（zero-to-sglang 第 5 章 GitHub 页快照，与 09-27 已摄入内容重复，仅标记登记）。新建 [[wiki/concepts/训练/异步 H2D 预取与双缓冲]]、[[wiki/concepts/通信/mKernel 融合计算与两级通信]]、[[wiki/concepts/CUDA与GPU/CUDA Stream 与 Event 异步组织]] 与 4 篇摘要；更新 [[wiki/concepts/训练/张量并行]]（KV head=1 切不开、推理侧 all-reduce 数据量）、[[wiki/concepts/训练/专家并行 EP]]（EPLB/DBO/DWDP）、[[wiki/concepts/推理/PD 分离]]（vLLM connector 与传输量）、[[wiki/concepts/论文/DeepSeek-V4]]（8×B200 部署视图）、[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]（计时陷阱补例）
@@ -138,66 +140,12 @@ CUDA / 基础:
 
 ## 待办与知识缺口
 
-- [x] 摄入 AI Infra 26 篇文档(含 8 篇空壳占位,已标记)
-- [x] 补 NCCL Device API 概念卡
-- [x] 补 NCCL Copy Engine collectives 概念卡（→ [[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]]）
-- [ ] NCCL EP HT 模式性能数据补充(论文发布时未公开,等后续版本)
-- [ ] GPI 后端能力/依赖矩阵、GDAKI vs GPI 实测对比
-- [ ] 补 ZeRO 数据并行优化概念卡
-- [ ] 每周跑一次 Lint 和复习队列
-- [ ] GPU 侧 Roofline 自动化工具(Nsight Compute/ncu)多层 roofline 实测;本机 ERT/LIKWID 经验脊点对照理论值
-- [ ] DeepSeek-V4.1-Flash 的 HSI 后训练损失形式(报告未公开)
-- [ ] Reuse 模式"仅改 Q"的表达缺口在真实任务上的定位
-- [ ] HSI 候选池大小(2048 块 × 8 位置)与质量/成本的敏感度扫描
-- [ ] Ascend 与 NVIDIA 同规模 MoE 后训练的 MFU 横向对比
-- [ ] `NCCL_SYM_KERNEL` / `NCCL_SYM_CTAS` 在 H20 8-rank 的取值扫描
-- [ ] 补 Sinkhorn–Knopp 归一化概念卡(算法/收敛性/Jacobian 结构/GPU kernel 化;mHC 与残差流剖析两篇都依赖)
-- [ ] 补 Birkhoff 多面体与双随机矩阵概念卡(谱范数 1、对乘法封闭、置换矩阵凸包三条性质)
-- [ ] 补 Hyper-Connections(HC, arXiv:2409.19606)本体概念卡(静态+动态分量组合、Res/Pre/Post 原始参数化)
-- [ ] 获取并精读 stream collapse 分析(arXiv:2606.03483, 120M/360M nanoGPT HC 模型)——arXiv:2609.05309v1 的直接对话对象,库内无 PDF
-- [ ] 残差流利用率:后段混合器可省的结论能否从推理侧外推到训练侧(需训练时 routing margins 与 mixer 轨迹)
+统一查 [[wiki/维护/知识缺口台账]]：K系列=CUDA算子开发，I系列=推理，T系列=训练，D系列=暂缓的机间/非主线事项，C系列=已有产物清偿的旧待办。本页不再复制任务状态。
 
-各概念卡「待深挖」缺口汇总(2026-08-29,摄入/归档时持续更新):
-
-**通信 / NCCL**
-- [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] — 补当前 checkout 的 harness 行号、blocking/nonblocking 与 `agg_iters` 计时差异
-- [[wiki/concepts/通信/NCCL Device API]] — GIN backend 的 CPU progress 与硬件依赖矩阵;GPI vs GDAKI 能力对比
-- [[wiki/concepts/通信/NCCL]] — 多机 GIN / PXN 细节
-- [[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]] — 单卡 DMA 引擎数量与并发度、`cudaMemcpyAsync` 何时派发到 CE 而非 SM kernel、跨 NVLink 的 CE 实测带宽曲线
-- [[wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel]] — 多机 GIN 路径的 symmetric kernel
-- [[wiki/concepts/通信/NCCL RSxLD_AGxST Kernel 流程]] — H20 远端 load/store 链路方向与带宽差异实测
-- [[wiki/concepts/通信/AGxLL_R CTA 分片与阶段扩展性]] — 固定 vs 动态 CTA 同机回测;未插桩 baseline 量化真实收益
-- [[wiki/concepts/通信/AllReduce LSA 与 Multimem 性能分区]] — 同一 CUDA Event 边界复测分区交叉点
-- [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] — 跨 GPU/rank/数据类型泛化；自动回归实际 CTA、活跃 Warp 与路径占比
-
-**推理**
-- [[wiki/concepts/推理/KV Cache]] — PagedAttention 与 RadixAttention 实现细节
-- [[wiki/concepts/推理/MoE 通信]] — EP + Prefill/Decode 分离后的通信预算实测
-- [[wiki/concepts/推理/FlashAttention]] — FlashAttention-2/3 与分页注意力差异
-- [[wiki/concepts/推理/LLM 推理延迟指标]] — TTFT/TPOT 的量化测量方法
-
-**训练**
-- [[wiki/concepts/训练/流水线并行]] — 1F1B、ZB1P、virtual PP 调度细节
-- [[wiki/concepts/训练/数据并行]] — ZeRO 1/2/3 与 DP 的关系
-- [[wiki/concepts/训练/计算访存比]] — Roofline 模型在具体 GPU 上的量化应用
-
-**CUDA / GPU**
-- [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]] — 对照当前 nccl-tests checkout 补 stream 创建、`startColl/completeColl` 与 Event 行号
-- [[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]] — H20 上 8B/16B 访问的 bank 行为实测;padding/swizzle 取舍
-- [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]] — H20 扇区/缓存行粒度事务合并实测
-- [[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]] — H20 P2P 确认与 pointer-chasing 实测
-- [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]] — 统一报告模板(event boundary、warmup、iterations)
-
-**论文**
-- [[wiki/concepts/论文/NCCL EP]] — HT 模式多节点性能;LL combine 落后 DeepEP 5-12% 的原因
-- [[wiki/concepts/论文/DeepEP 通信内核]] — normal(HT) warp pipeline;NVSHMEM/IBGDA vs GIN 性能矩阵
-- [[wiki/concepts/论文/GIN 设备发起网络通信]] — GIN window 寻址与流控;GPI 部署矩阵
-- [[wiki/concepts/论文/Mooncake 解耦推理架构]] — Splitwise/DistServe 与 Mooncake 的差异
-
-**模型 / Transformer**
-- [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]] — 训练侧外推;$n=3$ 重训练对照;Token mean 的跨语料鲁棒性;层 22 attention 侧尖峰的成因
-- [[wiki/concepts/论文/mHC 流形约束超连接]] — Sinkhorn 迭代次数与投影精度/开销权衡曲线;Single-Pass 近似误差 vs 融合 kernel 收益的定量对照;与 V4.1-Flash 实现的差异
+TTFT/TPOT测量方法已有 [[output/教程指南/LLM推理Benchmark实战指南]]；真实负载下的验证仍待进行，不能把“方法已写”与“实验完成”混同。
 
 ## 复习队列
 
-> 由 Review 操作生成,按 `last_reviewed` 最久优先。
+Review按 `human_reviewed_at` 生成：有效日期超过30天为到期；缺失/null为人工复习记录未知。AI编辑只记录 `last_verified`，历史 `last_reviewed` 不自动视为人工复习证据。
+
+2026-10-17迁移口径：94张历史卡的人工复习记录均未知；旧 `last_reviewed` 中58张超过30天，仅是历史内容日期统计，不等于58张已确认遗忘。人工复习和掌握程度待用户逐项确认。

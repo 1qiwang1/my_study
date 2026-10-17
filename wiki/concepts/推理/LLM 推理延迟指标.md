@@ -7,6 +7,7 @@ last_reviewed: 2026-09-27
 sources:
   - raw/ai-infra/推理框架/基本概念.md
   - raw/clippings/zero-to-sglang-第5章-Benchmark入门.md
+last_verified: 2026-10-17
 ---
 
 # LLM 推理延迟指标
@@ -29,8 +30,10 @@ sources:
 
 ## 与其他概念的关系
 
-- 决定因素:[[计算访存比]](decode 带宽受限)、[[KV Cache]]
+- 决定因素:[[计算访存比]](小batch Decode常见访存限制)、[[KV Cache]]
 
 ## 待深挖(知识缺口)
 
 - [x] TTFT/TPOT 的量化测量方法(2026-09-27 清偿:[[output/教程指南/LLM推理Benchmark实战指南]] §3.1 给出 E2E 算例与 100ms/token 体验下限,§4.1-4.2 给出 SGLang 四层工具与并发/预热/种子/输出长度固定清单,§5.1 给出 P50/P90/P99 分位数报告法)
+
+> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。

@@ -3,7 +3,10 @@ title: Roofline 性能分析使用指南
 tags: [AI-Infra, 算子, 性能, CUDA, output]
 created: 2026-09-20
 status: active
+last_verified: 2026-10-17
 sources:
+  - https://docs.nvidia.com/nsight-compute/ProfilingGuide/
+  - https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/a100-80gb-datasheet-update-nvidia-us-1521051-r2-web.pdf
   - wiki/concepts/算子/Roofline 模型.md
   - wiki/concepts/训练/计算访存比.md
   - wiki/concepts/推理/Prefill 与 Decode.md
@@ -66,44 +69,43 @@ I = kernel 总 FLOPs / kernel 从主存读写的总字节数
 
 *（原文 OI 概念图：每字节访存换到的浮点运算数）*
 
-分子是计算量，分母是访存量。I 越大，说明"算得勤、搬得少"，越偏 compute-bound；I 越小，说明"搬得多、算得少"，越偏 memory-bound。**I 与硬件无关**，同一个 kernel 换任何机器都一样（除非实现方式改变访存模式）。
+分子是计算量，分母是所选内存层级的字节数。理想流量、实现访问量和实际HBM流量须分开；缓存、精度和实现会改变实测AI。Roofline先给上界，实测点远低于屋顶时还需检查延迟、同步和调度。
 
 四个经典 kernel 的 I（建立直觉用）：
 
 | Kernel | 计算 | 访存 | I | 结论 |
 | --- | --- | --- | --- | --- |
-| vector add `c=a+b` | 2N | 12N 字节（读 a,b 写 c） | ≈0.17 | 远在脊点左侧 |
+| vector add `c=a+b` | N | 12N字节，FP32两读一写 | ≈0.083 FLOP/B | 普通加法1 FLOP，FMA才是2 |
 | reduction `sum(a)` | N | 4N 字节 | 0.25 | 远在脊点左侧 |
 | 朴素 matmul `C=A·B` | 2N³ | 实际 ≈8N³（缺复用） | ≈0.25 | **memory-bound（反直觉！）** |
-| tiled matmul（T=32） | 2N³ | ≈2N³/T（shared memory 复用） | ≈32 | 跨过脊点 |
+| tiled matmul（T=32） | 2N³ | FP32输入约8N³/T字节，忽略输出 | ≈T/4=8 FLOP/B | 不保证跨过脊点；寄存器/缓存复用另计 |
 
-**最反直觉的一点**：朴素 matmul 不是天生 compute-bound。缺少数据复用时实际访存接近 O(N³)，I 只有 0.25，趴在带宽斜线上；tiling 把 I 推过脊点，同一数学运算性能差约 100 倍。这就是 cuBLAS/cuDNN/FlashAttention 花极大工程写 tiled kernel 的理由（参见 [[共享内存分块 Tiling 优化]]、[[计算访存比]]）。
+**模型边界**：无缓存复用的朴素FP32方阵GEMM约读8N³字节，AI≈0.25；T×T shared-memory分块约读8N³/T字节，AI≈T/4。分块减少流量，但不保证跨脊点，也不能无测量地承诺100倍加速（参见 [[共享内存分块 Tiling 优化]]、[[计算访存比]]）。
 
 ![[Assets/d41ec1db1f691e26e3685afc1e24a1c8_MD5.jpg]]
 
-*（原书图 7.3：四个 kernel 在 T4 Roofline 上的落点——vector add、reduction、朴素 matmul 都趴在脊点左侧的带宽斜线上，tiled matmul 跨过脊点顶到算力线。图源：`raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md`）*
+*原书示意保留作来源存档，图中数值不是本页校订后的统一FP32字节模型；定量结论以上表与实测为准。图源：`raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md`。*
 
-### 2.2 脊点 I*：硬件的固有属性
+### 2.2 脊点 I*：配置、精度与内存层级共同决定
 
 ```
 I* = 峰值算力 / 峰值带宽
 ```
 
-**I 要大于这个临界值，才能把算力水平线撞上。** 不同硬件的脊点（FP32 口径）：
+I达到脊点仅说明Roofline的算力上界更低，不保证实际kernel跑满。以下采用NVIDIA A100规格、十进制单位、稠密峰值和HBM带宽，FMA=2 FLOPs：
 
-| GPU | 峰值算力 | 带宽 | 脊点 I* | 含义 |
+| GPU | 精度与计算单元 | 峰值算力/带宽 | 脊点 I*（FLOP/B） | 含义 |
 | --- | --- | --- | --- | --- |
-| T4 | 8100 GFLOPS | 320 GB/s | 25.3 | AI > 25 才能跑满算力 |
-| V100 | 15700 GFLOPS | 900 GB/s | 17.4 | 带宽相对宽裕 |
-| A100 40GB | 19500 GFLOPS | 1555 GB/s | 12.5 | HBM2e 带宽极高 |
-| H100 SXM | 51000 GFLOPS | 3350 GB/s | 15.2 | 算力带宽双涨，脊点反而回升 |
+| A100 40GB SXM | FP32 CUDA Core | 19.5TFLOP/s / 1.555TB/s | 12.54 | HBM2规格 |
+| A100 80GB SXM | FP32 CUDA Core | 19.5TFLOP/s / 2.039TB/s | 9.56 | 与40GB带宽不同 |
+| A100 80GB SXM | FP16/BF16 Tensor Core | 312TFLOP/s / 2.039TB/s | 153.02 | 不使用稀疏峰值 |
 
 两点解读：
 
-- **脊点越低，硬件越容易跑满算力**。A100 脊点 12.5 比 T4 的 25.3 低一半，同样的 kernel 在 A100 上更容易进入 compute-bound。
-- **换精度要重算脊点**。FP16 + Tensor Core 把算力顶得更高，脊点显著更低——这解释了为什么 LLM 推理几乎一律走 FP16/INT8 路径：低精度既减访存又拉低脊点，双重收益。
+- **带宽相同时，峰值算力越高脊点越高**。较低脊点只降低模型中碰到算力屋顶所需的AI，不保证实际吞吐。旧表未统一规格版本的T4/H100数值不再沿用。
+- **换精度同时重算AI与屋顶**。低精度可减少字节数使点右移，Tensor Core提高算力又使屋顶和脊点抬高；不能说低精度必然降低脊点。
 
-CPU 上同样适用，且峰值可以**手算验证**（这也是检验"理论上限是否可信"的手段）：峰值 FLOPS = 核心数 ×（SIMD 位宽/32）× FMA × 频率。以 i5-8259U 为例：8 核 × AVX2 8 路 × 2 FMA × 3.8 GHz ≈ 486 GFLOPS；带宽按 DDR 通道规格推导。公式与 GPU 完全一致。在 roofline 图上还可以同时画出标量单核、SIMD 单核、SIMD 多核三条理论上限线，分别评估向量化与多线程的优化空间：
+CPU峰值按物理核心数×每向量元素数×每核心每周期向量FMA指令数×2×持续频率估算。逻辑线程不能当物理核心，单核最高睿频不能当全核持续频率；旧i5约486GFLOPS例子不作为已核验规格。Roofline可分别画标量/SIMD、单核/多核屋顶：
 
 ![[Assets/roofline-csdn-05-scalar-simd-roofline.png]]
 
@@ -122,18 +124,18 @@ kernel 的实际点**低于** roof 曲线，说明它连对应瓶颈的上限都
 
 优化动作在图上只有两种轨迹：
 
-- **垂直移动**（不改算法榨算力）：向量化、多线程、提频、Tensor Core、低精度。适用 compute-bound 区。
+- **垂直移动**（固定精度、流量与屋顶）：改善指令效率或调度可提高实测吞吐。Tensor Core或低精度还可能改变屋顶和字节数，不能一概当作只垂直移动。
 - **水平移动**（提高算术强度）：loop tiling、数据复用、kernel 融合、减少冗余访存。适用 memory-bound 区；点右移后甚至可能跨过脊点、进入 compute-bound 区，性能上限跳档。
 
 **最终目标都是让点向右上角移动。** 如果一轮优化后点在图上纹丝不动，说明优化没有打到真正的瓶颈上。
 
 ![[Assets/7a7793a31f43c3b366c0c10a229e8da3_MD5.jpg]]
 
-*（原书图 7.B：matmul 在 Roofline 上的优化路径——朴素实现 I=0.25 趴在带宽斜线（≈80 GFLOPS）→ tiling 复用把 I 抬到 4（≈1280 GFLOPS）→ Tensor Core 把 I 抬到 50 撞上算力线（8100 GFLOPS）。图源同上）*
+*原书图7.B保留作示意；图中TC、AI和算力屋顶未统一计算路径，不能据此认定启用Tensor Core会自动提高AI至50或使用FP32的8100GFLOPS屋顶。定量结论以本页公式和明确精度的规格为准。*
 
 ### 3.3 多层 Roofline：真实的"屋顶"不止一层
 
-单层高斯模型假设所有访存都打到主存（HBM/DRAM），但真实硬件有 L1/L2/L3 缓存层级，每一层都有自己的带宽斜线，形成**多级天花板**。一个 kernel 可能"卡住"在中间某一级——比如 L2 带宽线上。Intel Advisor 能自动构建 DRAM/L3/L2 多层 roofline 并给出 loop 级建议；GPU 侧可用 Nsight Compute（ncu）的 roofline  section 看 SM/DRAM 两条线（speed-of-light 分析）对照。
+单层Roofline选择一个内存层级建模；多层模型分别使用该层字节数与带宽。CPU可分析DRAM/L3/L2，GPU则按架构及Nsight Compute支持情况查看DRAM/L2/L1等层级，不能假设所有GPU都有同一种L3。
 
 ![[Assets/roofline-csdn-06-intel-advisor-multi-level.png]]
 
@@ -146,10 +148,12 @@ kernel 的实际点**低于** roof 曲线，说明它连对应瓶颈的上限都
 **Step 1：测你的 kernel 的算术强度**
 
 - FLOPs：按算法数学运算量推导。如 GEMM `C=A@B`（M×K 乘 K×N）= 2MNK。
-- 访存量：统计读写字节数（输入 + 输出 + 中间结果）。GEMM 理论最小 = 2(MK+KN+MN)（FP16/FP32 按 2/4 字节计），于是：
+- 访存量：理想GEMM流量=b(MK+KN+MN)，b=2用于FP16/BF16、b=4用于FP32，假设A/B各读一次、C写一次且不读旧C（β=0）；实际流量另测：
 
 ```
-AI(GEMM) = 2MNK / 2(MK+KN+MN) = MNK / (MK+KN+MN)
+AI(GEMM) = 2MNK / [b(MK+KN+MN)]
+FP16/BF16: MNK / (MK+KN+MN)
+FP32: MNK / [2(MK+KN+MN)]
 ```
 
 矩阵越大，复用越高、AI 越大，越容易跨过脊点。

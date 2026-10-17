@@ -1,7 +1,7 @@
 ---
 title: Mooncake 分层存储与硬件交互
 tags: [AI-Infra, 通信, 推理, 存储]
-aliases: [Mooncake Storage, 分层存储, Pinned Memory, io_uring]
+aliases: [Mooncake Storage, 分层存储, io_uring]
 status: active
 last_reviewed: 2026-09-08
 sources:

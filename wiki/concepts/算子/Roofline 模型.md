@@ -4,7 +4,10 @@ tags: [AI-Infra, 算子, CUDA, 性能]
 aliases: [Roofline Model, 屋顶线模型, 脊点, ridge point]
 status: active
 last_reviewed: 2026-09-20
+last_verified: 2026-10-17
 sources:
+  - https://docs.nvidia.com/nsight-compute/ProfilingGuide/
+  - https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/a100-80gb-datasheet-update-nvidia-us-1521051-r2-web.pdf
   - raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md
   - raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md
   - raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客.md
@@ -18,17 +21,18 @@ sources:
 ## 核心要点
 
 - **公式**:`P(I) = min(Π, β·I)`,Π=峰值算力(FLOP/s),β=峰值显存带宽(B/s),I=算术强度(FLOPs/Byte)
-- **算术强度** `I = FLOPs / 搬运字节数`:算法的固有属性,越大越偏 compute-bound;典型值 vector add≈0.17、reduction≈0.25、朴素 matmul≈0.25、tiled matmul(T=32)≈32
-- **脊点** `I* = Π / β`:硬件固有属性;T4=25.3、A100=12.5、H100=15.2;脊点越低越容易跑满算力;FP16+Tensor Core 因算力更高而脊点更低
-- **GEMM 的 AI 推导**:`AI = 2MKN / ((MK+KN+MN)×2) = MKN/(MK+KN+MN)`,矩阵越大复用越高、AI 越大,越容易跨过脊点变 compute-bound
-- **LLaMA-7B@A100 实例**:拐点 = 312T/2.039T ≈ 153 FLOP/Byte;Prefill AI(N=100)≈100(仍 memory-bound 但接近),Decode AI(S=100)≈1(严重 memory-bound);Prefill AI 随输入长度 N 线性增长,Decode AI 在 S 增大后趋近常数 1
-- **判定**:I < I* → memory-bound(优化减少访存:tiling/融合/压缩/复用);I ≥ I* → compute-bound(优化减少计算:算法/低精度/Tensor Core)
-- **反直觉**:朴素 matmul 因缺复用、访存 O(N³),AI 仅 0.25,是 **memory-bound**;tiling 把 AI 推到 ≈T 才跨过脊点变 compute-bound,同一运算朴素 vs tiled 差 100 倍
-- **Prefill vs Decode**:Prefill 大矩阵、权重复用高→高 AI、偏 compute-bound;Decode 每步 1 token、读全部权重+历史 KV→低 AI、偏 memory-bound
+- **算术强度** `I = FLOPs / 搬运字节数`:取决于算法实现、数据精度与所选内存层级，实际 HBM 流量还受缓存影响。FP32 向量加 `c=a+b` 每元素 1 次加法、读写 12B，AI=1/12≈0.083 FLOP/B；大规模求和忽略输出时约 0.25 FLOP/B。FMA 按 2 FLOPs 计，普通加法按 1 FLOP 计
+- **脊点** `I* = Π / β`:是指定硬件配置、精度/计算单元和带宽层级下的比值。带宽不变而峰值算力提高时，脊点提高，需要更高 AI 才能达到算力屋顶。低精度减少字节数可使实际点右移，但启用 Tensor Core 同时抬高算力屋顶；两者要分别重算
+- **可复算的规格示例**（十进制单位，稠密峰值，HBM 带宽）：A100 40GB SXM，FP32 CUDA Core 19.5TFLOP/s÷1.555TB/s≈12.54 FLOP/B；A100 80GB SXM，FP32 CUDA Core 19.5÷2.039≈9.56 FLOP/B；同一张 80GB SXM 的 FP16/BF16 Tensor Core 312÷2.039≈153.02 FLOP/B。不可把 FP32 与 Tensor Core 脊点混用，也不可用稀疏峰值解释稠密算子
+- **GEMM 的理想 AI 推导**:`AI = 2MKN / ((MK+KN+MN)×b)`，b 为每元素字节数；FP16/BF16 的 b=2，FP32 的 b=4。假设 A/B 各读一次、C 写一次且不读取旧 C（β=0）；实际流量需测量
+- **原资料LLaMA-7B示例**:A100 80GB SXM的稠密FP16/BF16 Tensor Core拐点=312/2.039≈153 FLOP/B；在其单请求、理想流量模型下，Prefill AI(N=100)≈100、Decode AI(S=100)≈1，说明该模型中的带宽上界较低。不是任意batch/缓存/模型的固定AI或实测瓶颈
+- **判定**:I < I* 表示 Roofline 的带宽上界更低；I ≥ I* 表示算力上界更低。只有实测点接近对应屋顶、并有计数器佐证时，才能把它认作主瓶颈；远低于两条屋顶时还要排查延迟、同步、调度和通信
+- **朴素与分块 GEMM**:FP32 方阵在忽略缓存复用和输出流量的模型下，朴素实现读约 8N³B，AI≈0.25；T×T shared-memory 分块约读 8N³/T B，AI≈T/4，T=32 时约 8 FLOP/B。能否跨过脊点取决于精度、tile、寄存器复用和实际 HBM 流量，不能断言分块后必为 compute-bound
+- **Prefill vs Decode**:足够多有效 token 的 Prefill GEMM 往往复用高；小 batch Dense Decode 常受权重/KV 搬运限制。短 prompt、长上下文 Attention、大 batch、稀疏/MoE、量化及通信可能改变瓶颈，见 [[Prefill 与 Decode]]
 - **不是精确预测器**:忽略 kernel 启动/缓存/通信/不规则访问,只做第一轮诊断;需配合 kernel profiler 与在线负载验证
 - **三个常见误判**:把参数字节当实际 HBM 流量;用整机峰值直接预测延迟而不查数据类型/形状;把端到端服务放单 GPU Roofline 上(忽略排队/CPU/网络/NCCL)
 - **术语对照**:算术强度在 CPU/HPC 文献常叫 Operational Intensity(OI),与 AI 同义;`OI = FLOPs/Bytes` 跨 CPU/GPU 通用
-- **CPU 侧峰值手算**:Peak FLOPS = 核心数 ×(SIMD 位宽/32)× FMA × 频率(如 i5-8259U:8 × 8 × 2 × 3.8G ≈ 486 GFLOPS),带宽由 DDR 通道规格推导;脊点公式与 GPU 完全一致
+- **CPU 侧峰值手算**:FP32 Peak FLOP/s = 物理核心数 × 每条向量的元素数 × 每核心每周期可发射的 FMA 指令数 × 2 × 持续频率；不能把逻辑线程数当物理核心数，也不能把单核最高睿频当全核持续频率。理论 DDR 带宽与实测可持续带宽分别标注
 - **点在屋顶之下**:实际点低于 roof = 未达上限,存在第三类瓶颈(调度、访存模式、分支、同步、pipeline stall);memory-bound 区先优化访存模式"推到斜线上"再减浪费,compute-bound 区靠循环展开/向量化/编译器优化级"垂直抬升"填满计算单元
 - **点的移动方向**:垂直优化=不改算法榨算力(向量化、多线程、提频);水平优化=提高 OI(loop tiling、数据复用、减少冗余访存);目标都是向右上移动
 - **多层 Roofline**:真实硬件 L1/L2/L3/DRAM 各有一条带宽斜线,形成多级天花板,点可能卡在中间某级(此即为"缓存层级"假设的细化)

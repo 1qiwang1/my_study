@@ -1,7 +1,7 @@
 ---
 title: 跨层 KV 复用与索引复用
 tags: [AI-Infra, 推理, 论文]
-aliases: [CLA, Cross-Layer Attention, IndexCache, CLSA, HySparse, HISA, CSA2, 跨层注意力]
+aliases: [CLA, Cross-Layer Attention, IndexCache, HySparse, HISA, 跨层注意力]
 status: active
 last_reviewed: 2026-09-26
 sources:

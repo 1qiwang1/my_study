@@ -1,7 +1,7 @@
 ---
 title: NCCL EP
 tags: [AI-Infra, 通信, 推理, 论文]
-aliases: [Expert Parallelism, ncclEpDispatch, ncclEpCombine]
+aliases: [NCCL Expert Parallel API, ncclEpDispatch, ncclEpCombine]
 status: active
 last_reviewed: 2026-09-21
 sources:

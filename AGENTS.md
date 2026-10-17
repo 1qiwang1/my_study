@@ -13,7 +13,7 @@
 my_study/
 ├── raw/               # 源码层(只读)
 │   ├── ai-infra/      #   飞书导入的外部知识库文档
-│   └── clippings/     #   网页剪藏(统一入口;frontmatter 带 ingested: true/false)
+│   └── clippings/     #   网页剪藏(统一入口;摄入状态以 wiki/.ingested.json 为准)
 ├── wiki/             # 编译层:AI 产出的知识卡片
 │   ├── concepts/     #   概念卡(按模块分文件夹:通信/训练/推理/算子/CUDA与GPU/论文/基础知识)
 │   ├── summaries/    #   单篇资料摘要
@@ -31,12 +31,21 @@ my_study/
 
 ## 六个操作(用户口令触发)
 
-1. **摄入 Ingest** — 用户说"摄入 xxx":读取 raw 材料,提取核心概念 → 创建/更新概念卡和摘要 → 打标签 → 更新 MOC 与 index.md(含「待办与知识缺口」清单)→ 更新 `.ingested.json` → 给 raw 标记 `ingested: true` → 报告变更清单 → git commit。不修改 raw 原始文件,但允许新增文件。
+1. **摄入 Ingest** — 用户说"摄入 xxx":读取 raw 材料,提取核心概念 → 创建/更新概念卡和摘要 → 打标签 → 更新 MOC、index.md 与 `wiki/维护/知识缺口台账.md` → 更新 `wiki/.ingested.json` → 报告变更清单 → git commit。摄入状态只查台账，不修改 raw 的 frontmatter；允许新增 raw 文件。空壳、重复存档和仅完成摘要的材料应说明处理深度，不视为已掌握。
 2. **查询 Query** — 用户提问时,先看 `wiki/index.md` 和 MOC,再深入概念卡,必要时回溯 raw 原文,最后给出带双链来源的回答。
-3. **归档 File Back** — 用户说"存进 wiki":把对话中的新洞察追加到对应概念卡,更新来源与 `last_reviewed`。
+3. **归档 File Back** — 用户说"存进 wiki":把新洞察追加到对应概念卡，更新来源与内容核验日期 `last_verified`；核对受影响的摘要、报告与缺口台账，不代替用户记录人工复习。
 4. **自检 Lint** — 用户说"体检/自检":检查断链、孤立页、矛盾内容、过时信息、知识缺口,输出报告和修复建议。
 5. **生成 Generate** — 用户说"生成/写一篇":基于 wiki 概念卡创作原创内容到 `output/`,附来源追溯。
-6. **复习 Review** — 用户说"复习":扫描超过 30 天未更新 `last_reviewed` 的概念卡,按最久未复习排序生成清单。每次摄入/归档/生成完成后,顺带报告超过 30 天未复习的概念卡数量。
+6. **复习 Review** — 用户说"复习":按 `human_reviewed_at` 生成队列，日期为空/缺失先列为“人工复习记录未知”，有效日期超过30天列为“到期”。通过解释、推导或实践核验后，经用户确认才更新人工日期与掌握程度。每次摄入/归档/生成后分别报告到期数和未知数，不把AI内容更新算成人工复习。
+
+## 学习方向与维护状态
+
+- 三个总入口：`wiki/MOCs/CUDA算子开发.md`（计算算子与通信算子）、`wiki/MOCs/推理.md`、`wiki/MOCs/训练.md`。现有专题MOC和目录保留，不做隐式迁移。
+- 机间通信暂缓：RDMA/QP、跨节点GIN、PXN、多NIC/rail、跨域容错等材料保留，缺口标为“暂缓”；优先推进单机知识，混合论文只提取当前范围内的部分。
+- `wiki/维护/知识缺口台账.md` 是任务状态唯一入口；概念卡保留详细问题，MOC/index只链接任务，不另维护冲突的待办副本。完成项须有产物与验收依据。
+- `last_verified` 表示内容依据被核验的日期，只在实际核验时更新。`human_reviewed_at` 表示用户确认的人工复习日期；`mastery` 只能由用户确认（可解释/可推导/可实现等），缺失或 `unassessed` 不代表掌握。
+- 历史 `last_reviewed` 原值保留，不再由AI自动推进，也不自动迁移为人工复习证据。不得批量刷新日期掩盖未知状态。
+- 别名指向单一概念；有歧义的简称在 `wiki/维护/术语消歧.md` 解释。事实纠错应检查概念卡、摘要和输出中的重复引用；raw及原文复刻正文保留，必要时在编译层加校订说明。
 
 ## 概念卡规范
 
@@ -45,6 +54,7 @@ my_study/
 - 一张卡只讲一个概念,先写"一句话定义",再列核心要点
 - 必须与其他概念卡建立双链,形成知识图谱
 - frontmatter 必填:`title`、`tags`、`status`、`last_reviewed`、`sources`
+- 新卡 `last_reviewed` 可为 `null`（兼容历史字段）；新增 `last_verified`、`human_reviewed_at`、`mastery`，未核验/未人工复习填 `null`，掌握状态默认 `unassessed`。
 - 来源写 raw 文件路径(如 `raw/clippings/xxx.md`、`raw/ai-infra/...`),可加原始链接
 - 每个概念卡留"待深挖"区,沉淀知识缺口
 

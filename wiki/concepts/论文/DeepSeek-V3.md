@@ -1,7 +1,7 @@
 ---
 title: DeepSeek-V3
 tags: [AI-Infra, 训练, 论文]
-aliases: [MoE, MLA, DualPipe, FP8 训练, MTP]
+aliases: [MoE, FP8 训练]
 status: active
 last_reviewed: 2026-08-21
 sources:
