@@ -32,4 +32,4 @@ CPU/HPC 视角的 Roofline 通用教程:测 OI → 查硬件峰值 → 画 `min(
 - GPU 侧对应工具(Nsight Compute/ncu)的多层 roofline 实测
 - 本机用 ERT/LIKWID 跑一次经验 roofline,真实脊点对照理论值
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/算子/Roofline 模型]]及其中的官方规格/计量依据；原始资料保留其来源身份。

@@ -48,7 +48,7 @@ sources:
 - 采用者:[[DeepSeek-V4.1-Flash]](CSA2 + HSI)、[[DeepSeek-V4]](CSA/HCA)
 - 架构血脉:[[YOCO 解码器-解码器架构]]
 - 一手精读的共享索引方案:[[CLSA 跨层稀疏注意力]](arXiv:2606.06467)
-- 框架:[[长上下文 KV Cache 压缩]]、[[KV Cache]]
+- 框架:[[长上下文 KV Cache 压缩]]、[[wiki/concepts/推理/KV Cache]]
 - 稀疏检索:[[DeepSeek Sparse Attention (DSA)]]
 
 ## 待深挖(知识缺口)

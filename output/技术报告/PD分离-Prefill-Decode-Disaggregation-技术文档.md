@@ -281,10 +281,10 @@ PD 分离本质是**负载感知的推理系统架构创新**，不是模型算�
 
 ## 来源追溯
 
-**知识库**：[[PD 分离]]、[[Prefill 与 Decode]]、[[KV Cache]]、[[Mooncake 解耦推理架构]]、[[AF 分离]]、[[Roofline 模型]]、[[NUMA 与 NUMA 亲和性]]、[[摘要-PD分离与AF分离]]。
+**知识库**：[[PD 分离]]、[[Prefill 与 Decode]]、[[wiki/concepts/推理/KV Cache]]、[[Mooncake 解耦推理架构]]、[[AF 分离]]、[[Roofline 模型]]、[[NUMA 与 NUMA 亲和性]]、[[摘要-PD分离与AF分离]]。
 
 **原始资料**：`raw/笔记同步助手/2026-09-07/PD分离（Prefill‑Decode Disaggregation）技术详细分析.md`、`raw/笔记同步助手/2026-09-07/从 1-3 到 3-1：PD 分离配比选型逻辑分析.md`、`raw/笔记同步助手/2026-09-07/一文讲透大模型并行推理架构.md`。
 
 **网络来源**：DistServe（OSDI 2024）、Splitwise（2024）、Mooncake（FAST 2025）、NVIDIA Dynamo 文档（SGLang Disaggregation / NIXL）、Kairos（arXiv:2607.02043，2026）、DOPD（2026）、Revisiting Disaggregated LLM Serving（2026）。
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/推理/Prefill 与 Decode]]与 [[wiki/concepts/算子/Roofline 模型]]，需注明batch、形状、精度和计时范围；原始资料保留其来源身份。

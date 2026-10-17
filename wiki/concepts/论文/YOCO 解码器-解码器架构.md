@@ -48,7 +48,7 @@ sources:
 ## 与其他概念的关系
 
 - 实现之一:[[DeepSeek-V4.1-Flash]]、[[跨层 KV 复用与索引复用]]
-- 缓存背景:[[KV Cache]]、[[长上下文 KV Cache 压缩]]
+- 缓存背景:[[wiki/concepts/推理/KV Cache]]、[[长上下文 KV Cache 压缩]]
 - 稀疏注意力:[[DeepSeek Sparse Attention (DSA)]]
 - 一手精读:[[output/论文精读/YOCO-U-论文精读-2026-09-22]](YOCO-U 递归支)
 

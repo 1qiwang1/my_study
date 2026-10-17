@@ -8,7 +8,7 @@ updated: 2026-10-17
 
 计算算子与通信算子统一从这里进入。当前聚焦单GPU和单机多GPU；机间通信资料保留但暂缓。现有目录和专题MOC不搬迁。
 
-详细补充顺序、批次和验收见 [[wiki/维护/三方向内容建设与维护方案]] 的CUDA算子开发路线；写作类型见 [[wiki/维护/文档分类与模板]]，已有长文/图解见 [[output/README]]。本页维护阅读入口，不复制任务状态。
+补充任务、依赖和验收见 [[知识库状态管理]]；流程与模板见 [[知识库迭代机制方案]]，已有长文/图解见 [[output/README]]。本页维护阅读入口，不复制任务状态。
 
 ## 先修与学习顺序
 
@@ -23,7 +23,7 @@ updated: 2026-10-17
 
 ## 按问题查找
 
-- 结果不对/偶发错误：先看 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]；不要用volatile替代同步，术语见 [[wiki/维护/术语消歧]]。
+- 结果不对/偶发错误：先看 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]；不要用volatile替代同步，术语见 [[wiki/MOCs/通信#术语与检索入口]]。
 - 时间异常/优化没有收益：[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]] → [[wiki/concepts/算子/Roofline 模型]] → 同负载baseline与计数器。
 - AllReduce慢：[[wiki/concepts/通信/NCCL 实验能力前置检查]] → [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] → [[wiki/concepts/通信/NCCL 算法与协议]]。
 - 每expert token少、GEMM效率低：[[wiki/concepts/算子/Grouped GEMM]]，再关联 [[wiki/MOCs/推理]] 的MoE布局。
@@ -32,5 +32,5 @@ updated: 2026-10-17
 
 - CUDA硬件/语言资料：[[wiki/MOCs/CUDA与GPU]]。
 - 计算算子资料：[[wiki/MOCs/算子]]；通信算子资料：[[wiki/MOCs/通信]]。
-- 唯一任务入口：[[wiki/维护/知识缺口台账]] 的K系列；MOC不另复制待办状态。
+- 唯一任务入口：[[知识库状态管理]] 的K系列；MOC不另复制待办状态。
 - 本页提供已有材料导航；TMA、Tensor Core、内存序等未建卡不视为已掌握，本轮不扩写新技术卡。

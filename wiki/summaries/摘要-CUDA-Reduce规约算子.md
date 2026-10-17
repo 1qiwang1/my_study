@@ -28,4 +28,4 @@ last_verified: 2026-10-17
 
 - warp shuffle 与 Decoupled Look-back 在 H20 实测
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/算子/规约 Reduce 算子]]及其中的CUDA同步/语言文档；原始资料保留其来源身份。

@@ -266,10 +266,10 @@ V4-Pro / V4-Flash 都支持 Non-think / High / **Think Max** 三档，用 `<thin
 
 **与本知识库 AI Infra 主线的关联：**
 
-- **CSA/HCA 的 KV 压缩 + 稀疏选择**，直接延续 [[KV Cache]]、[[FlashAttention]]、[[Prefill 与 Decode]] 这条「长上下文推理效率」主线，且和本库已有的 DSA（V3.2 稀疏注意力）是同一技术家族。
+- **CSA/HCA 的 KV 压缩 + 稀疏选择**，直接延续 [[wiki/concepts/推理/KV Cache]]、[[FlashAttention]]、[[Prefill 与 Decode]] 这条「长上下文推理效率」主线，且和本库已有的 DSA（V3.2 稀疏注意力）是同一技术家族。
 - **MegaMoE 的细粒度通信-计算重叠**，是 [[MoE 通信]]、[[专家并行 EP]]、[[DeepEP 通信内核]] 这一脉络在训练侧的推进：V3 是「SM 手动转发」，V4 是「wave 级流水 + 通信可被完全隐藏」，并给出了 `C/B ≤ 2d` 这个清晰的软硬件协同平衡点。
 - **批不变/确定性 kernel、TileLang、ZeRO×Muon、张量级重算**，属于 [[算子]] 与 [[训练]] 的工程方法论，尤其「确定性训练」和「位级可复现」对排障/复现的价值值得单独沉淀。
-- **on-disk KV cache + 共享前缀复用**，是 [[论文/Mooncake 解耦推理架构]]、[[KV Cache]] 的相邻话题，但走的是「落盘复用」而非「中心化 KVCache 池」的路子。
+- **on-disk KV cache + 共享前缀复用**，是 [[论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]] 的相邻话题，但走的是「落盘复用」而非「中心化 KVCache 池」的路子。
 
 ---
 

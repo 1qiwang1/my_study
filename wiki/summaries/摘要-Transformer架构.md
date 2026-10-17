@@ -21,4 +21,4 @@ Transformer 的输入表示、Self-Attention、Multi-Head、Encoder/Decoder 结�
 
 ## 产出概念卡
 
-- [[Transformer 架构]]
+- [[wiki/concepts/Transformer 模型/Transformer 架构]]

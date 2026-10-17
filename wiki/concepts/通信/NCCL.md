@@ -51,4 +51,4 @@ sources:
 ## 待深挖(知识缺口)
 
 - 多机 GIN 路径与 PXN 细节
-- Device API与Copy Engine基础说明已有 [[NCCL Device API]]、[[GPU DMA 引擎与 Copy Engine Collectives]]；剩余接口版本与适用条件验证见 [[wiki/维护/知识缺口台账]] K07/K08
+- Device API与Copy Engine基础说明已有 [[NCCL Device API]]、[[GPU DMA 引擎与 Copy Engine Collectives]]；剩余接口版本与适用条件验证见 [[知识库状态管理]] K07/K08

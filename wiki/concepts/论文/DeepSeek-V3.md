@@ -32,7 +32,7 @@ sources:
 ## 与其他概念的关系
 
 - 通信模式:[[MoE 通信]]、[[流水线并行]]
-- 推理优化:[[KV Cache]](MLA)
+- 推理优化:[[wiki/concepts/推理/KV Cache]](MLA)
 - 规模化参照:[[NCCLX 大规模集合通信]]
 
 ## 待深挖(知识缺口)

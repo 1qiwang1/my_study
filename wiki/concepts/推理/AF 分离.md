@@ -36,4 +36,4 @@ last_verified: 2026-10-17
 - AF 分离中 hidden state 传输的带宽/延迟预算与 Expert 计算时间的定量关系
 - SGLang/vLLM 的 AFD 生产级实现进展
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/推理/Prefill 与 Decode]]与 [[wiki/concepts/算子/Roofline 模型]]，需注明batch、形状、精度和计时范围；原始资料保留其来源身份。

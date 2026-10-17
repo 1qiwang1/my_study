@@ -24,7 +24,7 @@ Mooncake 在存储器"不可能三角"(快/大/便宜不可兼得)上把 KV Cach
 ## 产出概念卡
 
 - 新建 [[Mooncake 分层存储与硬件交互]]
-- 更新 [[Mooncake 解耦推理架构]]、[[KV Cache]]
+- 更新 [[Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]
 
 ## 待深挖
 

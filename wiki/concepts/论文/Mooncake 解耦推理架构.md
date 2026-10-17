@@ -36,7 +36,7 @@ sources:
 
 ## 与其他概念的关系
 
-- 核心对象:[[KV Cache]]
+- 核心对象:[[wiki/concepts/推理/KV Cache]]
 - 指标:[[LLM 推理延迟指标]](TTFT/TBT SLO)
 - 对比:vLLM 耦合架构(基线)
 - 架构演进:[[PD 分离]](Mooncake 是 PD 分离的代表实现)、[[AF 分离]]

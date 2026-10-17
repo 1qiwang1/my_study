@@ -34,7 +34,7 @@ last_verified: 2026-10-17
 ## 与其他概念的关系
 
 - 阶段基础:[[Prefill 与 Decode]]
-- 核心对象:[[KV Cache]]、[[Mooncake 解耦推理架构]]
+- 核心对象:[[wiki/concepts/推理/KV Cache]]、[[Mooncake 解耦推理架构]]
 - 更细粒度演进:[[AF 分离]]
 - 硬件基础:[[NUMA 与 NUMA 亲和性]](单机部署性能)
 
@@ -43,4 +43,4 @@ last_verified: 2026-10-17
 - 动态 PD 混合(部分 GPU 动态切换 P/D 角色)与跨集群 PDD 广域调度
 - 按业务流量画像实测校准 P:D 配比的具体操作
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/推理/Prefill 与 Decode]]与 [[wiki/concepts/算子/Roofline 模型]]，需注明batch、形状、精度和计时范围；原始资料保留其来源身份。

@@ -51,7 +51,7 @@ $$ \text{KV 总成本} = \underbrace{d_{\text{entry}}}_{\text{条目大小}} \ti
 
 ## 与其他概念的关系
 
-- 缓存基础:[[KV Cache]]、[[MLA 多头潜在注意力]]
+- 缓存基础:[[wiki/concepts/推理/KV Cache]]、[[MLA 多头潜在注意力]]
 - 稀疏注意力:[[DeepSeek Sparse Attention (DSA)]]、[[FlashAttention]]
 - 架构实现:[[DeepSeek-V4]]、[[DeepSeek-V4.1-Flash]]、[[YOCO 解码器-解码器架构]]、[[跨层 KV 复用与索引复用]]
 - 服务与系统:[[Mooncake 解耦推理架构]]、[[Mooncake 分层存储与硬件交互]]、[[PD 分离]]、[[RedKnot-MLA 离线在线复用]]

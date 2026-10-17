@@ -14,6 +14,10 @@ sources:
 
 一句话定义:一种把"被动地关注全部历史"改成"主动预测未来需要哪些上下文"的推理范式——用神经记忆索引器(Neural Memory Indexer)只保留查询关键 KV chunk 在 GPU 显存中,并以"去主干"的解耦训练方式独立训练索引器。
 
+## 名称区分
+
+本文LSA是Lookahead Sparse Attention，与 [[wiki/concepts/通信/LSA 与 Multimem 寻址与同步]] 中的NCCL Load/Store Accessible域无关；二者只共享简称，不共享实现语义。
+
 ## 核心要点
 
 - **动机**:常规 LLM 解码时把完整 KV Cache 全量驻留显存,超长上下文服务直接撞上 GPU 显存瓶颈;实证:>64K 上下文的真实请求中 90%+ 仅凭最后 8K token 即可准确解析(§1)
@@ -32,7 +36,7 @@ sources:
 
 - 基线模型:[[DeepSeek-V4]]
 - 同类稀疏检索:[[DeepSeek Sparse Attention (DSA)]]、[[跨层 KV 复用与索引复用]](HSI 也是"索引减少打分范围"的思路,LSA 则直接预测未来需求)
-- 系统场景:[[PD 分离]]、[[KV Cache]]、[[Mooncake 分层存储与硬件交互]]
+- 系统场景:[[PD 分离]]、[[wiki/concepts/推理/KV Cache]]、[[Mooncake 分层存储与硬件交互]]
 - 对照:[[RedKnot-MLA 离线在线复用]](离线复用 vs 在线前瞻稀疏)
 - 第一手精读与全部图表/公式复现:[[output/论文精读/FlashMemory-DeepSeek-V4-论文精读-2026-09-26]]
 

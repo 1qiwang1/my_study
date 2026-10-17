@@ -5,6 +5,7 @@ aliases: [预填充, 解码, 两阶段推理]
 status: active
 last_reviewed: 2026-09-07
 sources:
+  - https://docs.vllm.ai/en/stable/configuration/optimization/
   - raw/ai-infra/推理框架/基本概念.md
   - raw/ai-infra/论文/Mooncake- A KVCache-centric Disaggregated Architecture for LLM Serving.md
   - raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md
@@ -52,4 +53,4 @@ last_verified: 2026-10-17
 - Chunked Prefill 与连续批处理的结合
 - H20 上 decode 单 token 权重搬运与 KV 读取的实际带宽占比实测
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/推理/Prefill 与 Decode]]与 [[wiki/concepts/算子/Roofline 模型]]，需注明batch、形状、精度和计时范围；原始资料保留其来源身份。

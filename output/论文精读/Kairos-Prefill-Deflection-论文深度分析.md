@@ -177,5 +177,5 @@ T_step = f(B_dec, KV_total, χ)
 ## 十二、来源追溯
 
 - 论文正文：[arXiv:2607.02043](https://arxiv.org/abs/2607.02043)（摘要 + HTML 完整版，含方法、公式、评估）
-- 知识库：[[PD 分离]]、[[Prefill 与 Decode]]、[[KV Cache]]、[[Roofline 模型]]、[[Mooncake 解耦推理架构]]、[[AF 分离]]
+- 知识库：[[PD 分离]]、[[Prefill 与 Decode]]、[[wiki/concepts/推理/KV Cache]]、[[Roofline 模型]]、[[Mooncake 解耦推理架构]]、[[AF 分离]]
 - 相关产出：[[PD分离-Prefill-Decode-Disaggregation-技术文档]]

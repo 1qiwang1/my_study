@@ -13,6 +13,10 @@ sources:
 
 一句话定义:LSA 是 NCCL Device API 的节点内基础——把 LSA 域内 peer GPU 的显存映射进本地扁平 VA,device 端普通 load/store 直达 peer;Multimem 是 LSA 的 NVLink 硬件多播加速(sm90+),一条指令读写所有 peer。
 
+## 名称与适用范围
+
+这里的NCCL LSA指Load/Store Accessible域，不固定扩写为Local Symmetric Addressing；它与 [[wiki/concepts/论文/FlashMemory LSA 前瞻稀疏注意力]] 的Lookahead Sparse Attention不是同一概念。检索歧义见 [[wiki/MOCs/通信#术语与检索入口]]。
+
 ## 核心要点
 
 - **LSA 域(team)**:连续 rank、各节点 GPU 数相等的 gcd 规则;`LSA_TEAM_SIZE` 可覆盖;每 rank 记 `lsaSelf/lsaSize/nLsaTeams`

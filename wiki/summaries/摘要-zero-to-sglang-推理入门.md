@@ -30,4 +30,4 @@ last_verified: 2026-10-17
 
 - RadixAttention/前缀缓存在多轮对话与 Agent 场景的具体收益量化
 
-> 2026-10-17校订：依据与适用边界见 [[wiki/维护/2026-10-17-基础纠错与维护修正记录]]；原始资料保持原状。
+> 适用边界与依据：[[wiki/concepts/推理/Prefill 与 Decode]]与 [[wiki/concepts/算子/Roofline 模型]]，需注明batch、形状、精度和计时范围；原始资料保留其来源身份。

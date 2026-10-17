@@ -37,7 +37,7 @@ sources:
 ## 与其他概念的关系
 
 - 对象模型:[[DeepSeek-V4]]、[[DeepSeek-V4.1-Flash]]、[[MLA 多头潜在注意力]]
-- 缓存机制:[[KV Cache]]、[[长上下文 KV Cache 压缩]]
+- 缓存机制:[[wiki/concepts/推理/KV Cache]]、[[长上下文 KV Cache 压缩]]
 - 同族复用路线:[[跨层 KV 复用与索引复用]](沿层维度而非头维度)、[[FlashMemory LSA 前瞻稀疏注意力]]
 - 服务场景:[[Mooncake 解耦推理架构]]、[[PD 分离]](非前缀复用的价值在文档级缓存命中时最大)
 - 对照方法:[[SGLang 推理框架]](RadixAttention 的前缀树复用)

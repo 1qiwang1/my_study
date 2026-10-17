@@ -22,7 +22,7 @@ KV Cache 用显存换掉历史 token 的重算,显存随长度线性增长且"�
 
 ## 产出概念卡
 
-- 更新 [[KV Cache]]
+- 更新 [[wiki/concepts/推理/KV Cache]]
 
 ## 待深挖
 

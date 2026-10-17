@@ -32,7 +32,7 @@ sources:
 
 ## 与其他概念的关系
 
-- 宿主:[[Mooncake 解耦推理架构]]、[[KV Cache]]
+- 宿主:[[Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]
 - 硬件:[[NUMA 与 NUMA 亲和性]]
 - 相关:[[PD 分离]](KV 跨节点传输)
 

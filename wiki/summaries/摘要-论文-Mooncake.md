@@ -23,4 +23,4 @@ ingested: 2026-08-21
 ## 产出概念卡
 
 - [[Mooncake 解耦推理架构]]
-- [[KV Cache]]
+- [[wiki/concepts/推理/KV Cache]]

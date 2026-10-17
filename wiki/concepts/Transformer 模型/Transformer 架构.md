@@ -42,7 +42,7 @@ sources:
 ## 与其他概念的关系
 
 - 并行化:[[张量并行]](切 Q/K/V、MLP)、[[序列并行]]
-- 推理:[[KV Cache]]、[[DeepSeek-V3]](MLA 变体)
+- 推理:[[wiki/concepts/推理/KV Cache]]、[[DeepSeek-V3]](MLA 变体)
 
 ## 待深挖(知识缺口)
 

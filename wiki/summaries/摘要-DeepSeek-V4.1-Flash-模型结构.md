@@ -30,7 +30,7 @@ DeepSeek-V4.1-Flash 的目标是把 KV Cache 压缩推到极致:用 CED 让长 p
 - [[DeepSeek-V4.1-Flash]]
 - [[长上下文 KV Cache 压缩]]
 - [[跨层 KV 复用与索引复用]]
-- 更新 [[KV Cache]]、[[mHC 流形约束超连接]]、[[YOCO 解码器-解码器架构]]
+- 更新 [[wiki/concepts/推理/KV Cache]]、[[mHC 流形约束超连接]]、[[YOCO 解码器-解码器架构]]
 
 ## 待深挖
 

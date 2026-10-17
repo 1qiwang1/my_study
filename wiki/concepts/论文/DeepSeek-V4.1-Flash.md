@@ -64,7 +64,7 @@ $\sum_{\ell\in\mathcal{F}} 1/m_\ell = \tfrac12\times3 + 1 = 2.5$,故 Main KV $=2
 - 前代:[[DeepSeek-V4]](CSA+HCA 混合)、[[DeepSeek Sparse Attention (DSA)]](V3.2 的稀疏注意力)
 - 架构血脉:[[YOCO 解码器-解码器架构]](CED 的思想来源)、[[跨层 KV 复用与索引复用]](CLA/IndexCache/CLSA/HySparse/HISA 谱系)
 - 组件:[[mHC 流形约束超连接]]、[[MLA 多头潜在注意力]]
-- 压缩框架:[[长上下文 KV Cache 压缩]]、[[KV Cache]]
+- 压缩框架:[[长上下文 KV Cache 压缩]]、[[wiki/concepts/推理/KV Cache]]
 - 服务侧:[[RedKnot-MLA 离线在线复用]]、[[FlashMemory LSA 前瞻稀疏注意力]]
 
 ## 待深挖(知识缺口)
