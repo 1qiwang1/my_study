@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="850" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+  <title id="title">发布与回收是两条不同的 happens-before 链</title>
+  <desc id="desc">生产者写入payload后release发布ready；消费者acquire观察同代ready后读取，读完再release发布done；生产者acquire观察done后才能覆盖下一代。</desc>
+  <defs>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#2563eb"/></marker>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#087f6d"/></marker>
+    <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker>
+    <style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#172b46} .h{font-size:30px;font-weight:700}.s{font-size:21px}.b{font-size:23px;font-weight:600}.m{font-family:Menlo,monospace;font-size:21px}.muted{fill:#526479}.line{stroke:#64748b;stroke-width:2;marker-end:url(#gray)}</style>
+  </defs>
+  <rect width="1440" height="850" fill="#f5f8fc"/>
+  <text x="48" y="60" class="h">一次发布还不够：先让对方读到，再让自己安全重用</text>
+  <text x="48" y="98" class="s muted">本库原创 · SPSC 单槽示意 · 原子标志的作用域必须覆盖双方 · 不表示 GPU 调度保证</text>
+  <rect x="46" y="128" width="596" height="610" rx="18" fill="#fff" stroke="#d3deec"/>
+  <rect x="798" y="128" width="596" height="610" rx="18" fill="#fff" stroke="#d3deec"/>
+  <text x="78" y="172" class="b">生产者 P</text><text x="830" y="172" class="b">消费者 C</text>
+  <rect x="78" y="200" width="532" height="70" rx="12" fill="#eaf0ff"/>
+  <text x="100" y="243" class="m">W(payload[e])</text>
+  <path d="M344 271V309" class="line"/>
+  <rect x="78" y="314" width="532" height="80" rx="12" fill="#dce9ff" stroke="#2563eb"/>
+  <text x="100" y="347" class="m">ready.store(e, release)</text>
+  <text x="100" y="376" class="s">发布：此前的数据写入在依赖链前端</text>
+  <rect x="830" y="314" width="532" height="80" rx="12" fill="#dce9ff" stroke="#2563eb"/>
+  <text x="852" y="347" class="m">ready.load(acquire) == e</text>
+  <text x="852" y="376" class="s">观察到这一代的 release 值</text>
+  <path d="M612 354H824" stroke="#2563eb" stroke-width="4" marker-end="url(#blue)"/>
+  <text x="675" y="333" class="s" fill="#2563eb">同步边</text>
+  <path d="M1096 396V432" class="line"/>
+  <rect x="830" y="437" width="532" height="70" rx="12" fill="#eaf0ff"/>
+  <text x="852" y="480" class="m">R(payload[e])，全部读取结束</text>
+  <path d="M1096 508V547" class="line"/>
+  <rect x="830" y="552" width="532" height="80" rx="12" fill="#d9f3eb" stroke="#087f6d"/>
+  <text x="852" y="585" class="m">done.store(e, release)</text>
+  <text x="852" y="614" class="s">归还：此后不再访问该代槽位</text>
+  <rect x="78" y="552" width="532" height="80" rx="12" fill="#d9f3eb" stroke="#087f6d"/>
+  <text x="100" y="585" class="m">done.load(acquire) == e</text>
+  <text x="100" y="614" class="s">获得下一次覆盖的许可 / credit</text>
+  <path d="M828 592H617" stroke="#087f6d" stroke-width="4" marker-end="url(#green)"/>
+  <text x="675" y="571" class="s" fill="#087f6d">同步边</text>
+  <path d="M344 633V666" class="line"/>
+  <text x="100" y="706" class="m">W(payload[e+1]) 才能开始</text>
+  <text x="48" y="786" class="s">蓝色链：W[e] → ready release/acquire → R[e]，解决可见性。</text>
+  <text x="48" y="820" class="s">绿色链：R[e] → done release/acquire → W[e+1]，解决生命周期；epoch 本身不提供这条链。</text>
+</svg>

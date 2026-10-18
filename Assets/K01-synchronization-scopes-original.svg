@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="830" viewBox="0 0 1440 830" role="img" aria-labelledby="title desc">
+  <title id="title">参与者范围与同步机制不是同一个维度</title>
+  <desc id="desc">同warp用mask限定参与线程，同block用block barrier，跨block需要显式协议，跨GPU除system scope还需内存和原子访问能力。原子作用域不是自动会合。</desc>
+  <defs><style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#172b46}.h{font-size:30px;font-weight:700}.b{font-size:24px;font-weight:650}.s{font-size:21px}.m{font-family:Menlo,monospace;font-size:20px}.muted{fill:#53677e}</style></defs>
+  <rect width="1440" height="830" fill="#f5f8fc"/>
+  <text x="44" y="59" class="h">先圈出参与者，再选会合、顺序和原子作用域</text>
+  <text x="44" y="99" class="s muted">本库原创 · 普通 CUDA 线程内存操作 · cluster 与异步传输的专用同步不在此图展开</text>
+  <rect x="44" y="132" width="1352" height="110" rx="14" fill="#e6edff"/>
+  <text x="70" y="174" class="b">同一 warp 的指定 lanes</text><text x="555" y="173" class="m">__syncwarp(mask)</text>
+  <text x="70" y="214" class="s">mask 是参与集合，不是 atomic scope；所有被点名且未退出的 lanes 要按约定到达同一同步。</text>
+  <rect x="44" y="258" width="1352" height="110" rx="14" fill="#e0f3ec"/>
+  <text x="70" y="300" class="b">同一个 block 的线程</text><text x="555" y="299" class="m">__syncthreads()</text>
+  <text x="70" y="340" class="s">会合并建立相关内存顺序；条件执行必须满足 block 一致性，不能跨 block 更不能跨 GPU。</text>
+  <rect x="44" y="384" width="1352" height="110" rx="14" fill="#fff0d4"/>
+  <text x="70" y="426" class="b">同一 GPU 的不同 blocks</text><text x="555" y="425" class="m">device scope + 发布/消费协议</text>
+  <text x="70" y="466" class="s">本图假设同一 memory synchronization domain；原子标志不是 grid barrier，也不保证等待者能被调度。</text>
+  <rect x="44" y="510" width="1352" height="110" rx="14" fill="#f1e9ff"/>
+  <text x="70" y="552" class="b">不同 GPU（或 CPU + GPU）</text><text x="555" y="551" class="m">system scope + 内存/平台能力核验</text>
+  <text x="70" y="592" class="s">P2P 映射只回答“能否访问”；原子可用性、分配类型、顺序、缓冲寿命仍须分别确认。</text>
+  <rect x="44" y="651" width="1352" height="137" rx="14" fill="#fff" stroke="#cdd8e5"/>
+  <text x="70" y="691" class="b">四个独立问题，不能用一个 API 名字替代</text>
+  <text x="70" y="731" class="s">① atomicity：标志访问是否原子？　② ordering：数据写与读之间是否有 happens-before？</text>
+  <text x="70" y="765" class="s">③ rendezvous：哪些线程真的会合？　④ lifetime / progress：何时能覆盖，等待者能否继续执行？</text>
+</svg>

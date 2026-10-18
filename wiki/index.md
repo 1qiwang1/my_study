@@ -21,7 +21,7 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
-
+- 2026-10-18：基于官方同步语义和既有论文生成 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]；主卡按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] 阅读。包含原创机制图、LL-NCCL原图、正反例及有限生命周期模型；不是新raw摄入或GPU实测，任务边界见 [[知识库状态管理]] K01/K01-1。
 
 - 2026-10-13：生成 [[output/技术报告/H100与B200单机8卡互联拓扑对比]]，附 H100/B200 交互式拓扑图；依据 NVIDIA Fabric Manager 官方拓扑表更正 [[wiki/concepts/通信/卡间互联与超节点]] 中 H100 的链路数、`4+5+5+4` 分组、GPU pair 带宽误解，并补充 B200 `9+9`、NVLink 4/5 单链路带宽与 PCIe Gen5 x16 口径
 - 2026-10-09：摄入 `raw/笔记同步助手/` 4 篇（异步 H2D 预取、DeepSeek V4 多卡并行选型、mKernel 融合内核、CUDA Stream 与 Event）+ 1 篇重复剪藏（zero-to-sglang 第 5 章 GitHub 页快照，与 09-27 已摄入内容重复，仅标记登记）。新建 [[wiki/concepts/训练/异步 H2D 预取与双缓冲]]、[[wiki/concepts/通信/mKernel 融合计算与两级通信]]、[[wiki/concepts/CUDA与GPU/CUDA Stream 与 Event 异步组织]] 与 4 篇摘要；更新 [[wiki/concepts/训练/张量并行]]（KV head=1 切不开、推理侧 all-reduce 数据量）、[[wiki/concepts/训练/专家并行 EP]]（EPLB/DBO/DWDP）、[[wiki/concepts/推理/PD 分离]]（vLLM connector 与传输量）、[[wiki/concepts/论文/DeepSeek-V4]]（8×B200 部署视图）、[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]（计时陷阱补例）
@@ -118,6 +118,7 @@ tags: [AI-Infra, 索引]
 
 CUDA / 基础:
 
+- [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]]
 - [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]、[[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
 - [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]
 - [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]

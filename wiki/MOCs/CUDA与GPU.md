@@ -4,10 +4,15 @@
 
 所属方向：[[wiki/MOCs/CUDA算子开发]]。先修顺序：执行模型 → 内存层次/合并访存 → 共享内存与同步 → Stream/Event → 测量与归因。
 
-出现竞态先看 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]；性能计时异常先看 [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]；通信kernel案例见 [[wiki/MOCs/通信]]。
+出现竞态先按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] 阅读，跨卡再查 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]；性能计时异常先看 [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]；通信kernel案例见 [[wiki/MOCs/通信]]。
+
+串联图解、正反例与验证方法：[[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。
 
 ## 概念卡
 
+- [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]]
+- [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]]
+- [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]]
 - [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]
 - [[wiki/concepts/CUDA与GPU/GPGPU 编程模型与架构]]
 - [[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
@@ -38,4 +43,4 @@
 
 ## 待深挖
 
-本页任务统一由 [[知识库状态管理]] 的K01、K05、K06管理；volatile不提供同步的基础误述已修正，具体协议核验仍未完成。
+本页任务统一由 [[知识库状态管理]] 的K01/K01-1、K05、K06管理；同步基础的语义说明与特定通信协议的源码/GPU验证分开，不从文章存在推断已掌握或实测通过。

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="850" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+  <title id="title">双缓冲只推迟地址冲突，不自动归还使用权</title>
+  <desc id="desc">反例：生产者依次写e1到slot0，e2到slot1，e3又覆盖slot0而消费者e1未结束。正例：e3等待done1，e4等待done2。序号用于识别代际，credit用于允许复用。</desc>
+  <defs><style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#172b46}.h{font-size:30px;font-weight:700}.b{font-size:24px;font-weight:650}.s{font-size:21px}.m{font-family:Menlo,monospace;font-size:21px}.red{fill:#b42335}.green{fill:#087f6d}</style><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+  <rect width="1440" height="850" fill="#f5f8fc"/>
+  <text x="44" y="59" class="h">两个槽位 ≠ 无限领先：写第 3 代之前，谁确认第 1 代读完？</text>
+  <text x="44" y="101" class="s">本库原创 · 构造时序而非实测 · slot = (epoch − 1) mod 2 · 每代只有一个生产者和消费者</text>
+  <rect x="44" y="134" width="1352" height="265" rx="16" fill="#fff" stroke="#e5c5cb"/>
+  <text x="70" y="177" class="b red">错误：只有 epoch + 轮换，没有回收条件</text>
+  <text x="70" y="236" class="s">生产者</text><text x="70" y="315" class="s">消费者</text>
+  <rect x="210" y="202" width="254" height="57" rx="9" fill="#e6edff"/><text x="234" y="238" class="m">e1 → slot 0</text>
+  <rect x="490" y="202" width="254" height="57" rx="9" fill="#e6edff"/><text x="514" y="238" class="m">e2 → slot 1</text>
+  <rect x="770" y="202" width="310" height="57" rx="9" fill="#ffdde2"/><text x="794" y="238" class="m red">e3 → slot 0 覆写！</text>
+  <rect x="210" y="281" width="870" height="57" rx="9" fill="#fff0d4"/><text x="234" y="317" class="s">已看到 ready=1，但读取 slot 0 还没有结束……</text>
+  <text x="70" y="374" class="s red">e3 的序号再准确，也不能阻止 e1 的 payload 被改写；这是生命周期错误。</text>
+  <rect x="44" y="422" width="1352" height="280" rx="16" fill="#fff" stroke="#a3d8c8"/>
+  <text x="70" y="465" class="b green">正确约束：同一槽位的下一次写，必须晚于上一代全部读取结束</text>
+  <text x="70" y="524" class="s">生产者</text><text x="70" y="603" class="s">消费者</text>
+  <rect x="210" y="490" width="250" height="57" rx="9" fill="#e6edff"/><text x="234" y="526" class="m">e1 / e2 已发布</text>
+  <rect x="486" y="490" width="286" height="57" rx="9" fill="#fff0d4"/><text x="510" y="526" class="s">等待 done[slot 0] = 1</text>
+  <rect x="984" y="490" width="380" height="57" rx="9" fill="#d9f3eb"/><text x="1008" y="526" class="m">acquire → e3 写 slot 0</text>
+  <rect x="210" y="569" width="540" height="57" rx="9" fill="#eaf0ff"/><text x="234" y="605" class="s">读取 e1 完成 → release done[slot 0] = 1</text>
+  <path d="M752 598H852V518H978" fill="none" stroke="#087f6d" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="70" y="674" class="s green">e4 同理等待 done[slot 1] = 2；多消费者必须收齐，不是任意一个 ACK 即可。</text>
+  <text x="44" y="757" class="b">epoch 回答“是哪一代？”；credit / ACK 回答“这个槽位现在归谁？”</text>
+  <text x="44" y="801" class="s">专用通信协议可由双向依赖提供隐式 credit；必须证明这条依赖，不能只看分配了两块缓冲。</text>
+</svg>
