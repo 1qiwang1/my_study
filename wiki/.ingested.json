@@ -1020,5 +1020,14 @@
     "duplicate_of": "raw/clippings/zero-to-sglang-第5章-Benchmark入门.md",
     "concepts": [],
     "note": "重复剪藏：zero-to-sglang 第5章 GitHub 页快照，内容与 2026-09-27 已摄入的第5章原文一致，仅标记登记不新建卡"
+  },
+  "raw/clippings/SDCSW-744 SDC200 group planner 方案.md": {
+    "last_ingested": "2026-10-19",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案.md",
+    "concepts": ["wiki/concepts/通信/NCCL Group 与 Kernel Planner.md", "wiki/concepts/通信/NCCL AllReduce 源码执行链.md"],
+    "depth": "正文摘要与部分机制提炼",
+    "scope": "正文§2–4、§7；检查其余章节占位；未视觉核验内嵌SVG和远程原图",
+    "note": "版本表CAAP2_0.1.0与页面目录CAAP2_0.2.0不一致；未核对源码commit，未执行目标Runtime适配或实验；raw保持不变"
   }
 }

@@ -21,6 +21,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-10-19：摄入 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]]，新增 [[wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案]]、[[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]；区分原生链路描述、适配设计与未验证实现。
+
 
 
 - 2026-10-13：生成 [[output/技术报告/H100与B200单机8卡互联拓扑对比]]，附 H100/B200 交互式拓扑图；依据 NVIDIA Fabric Manager 官方拓扑表更正 [[wiki/concepts/通信/卡间互联与超节点]] 中 H100 的链路数、`4+5+5+4` 分组、GPU pair 带宽误解，并补充 B200 `9+9`、NVLink 4/5 单链路带宽与 PCIe Gen5 x16 口径

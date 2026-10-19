@@ -50,6 +50,10 @@ ncclAllReduce
 - 判断“CPU 是否参与”时，要分别看 API enqueue、planner、Proxy progress 和 GPU kernel，而不能用一句“GPU 通信”概括。
 - 判断完成时间时，必须明确 API return、kernel completion、remote visibility 或 round-trip 中的哪一个边界。
 
+## Group / Planner 深入入口
+
+新增 [[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]，细分 Task、Work、Channel、Batch、Plan 与 Args/FIFO。依据 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§7（设计材料，未独立核对源码 commit）；平台 Ring+Simple 与 Runtime launch 改动不代表 NCCL 通用默认或已实现验证。
+
 ## 待深挖(知识缺口)
 
 - 按 NCCL 新版本复核 symmetric scheduler、work batch 和 proxy op 的字段与源码位置。
