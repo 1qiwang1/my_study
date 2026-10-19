@@ -9,8 +9,8 @@ sources:
   - raw/PDFs/2607.20145v3.pdf
   - raw/PDFs/2609.05309v1.pdf
   - raw/笔记同步助手/2026-09-17/详细分析 DeepSeek-V4.1 Flash 技术报告(1) - 模型结构.md
-  - output/论文精读/mHC-论文精读-2026-09-20.md
-  - output/论文精读/mHC残差流剖析-论文精读-2026-09-21.md
+  - output/模型/mHC-论文精读-2026-09-20.md
+  - output/模型/mHC残差流剖析-论文精读-2026-09-21.md
   - https://arxiv.org/abs/2609.05309
 ---
 
@@ -33,7 +33,7 @@ $$ X_{l+1}=B_lX_l+C_l\mathcal F_l(A_{l-1}X_l),\qquad (A_l,B_l,C_l)=\mathcal H(X_
 - **配置**:V4.1-Flash 取 $n=4$(`hc_mult=4`),每个 token 维持 4 条 5120 维残差流
 - **训练收益**:在规模化训练中给出可测的性能提升与更好的可扩展性,是 V4/V4.1 架构改造三件套之一(另两件是 CSA/HCA 混合注意力与 Muon)
 
-## 原始论文要点(arXiv:2512.24880v2,详见 [[mHC-论文精读-2026-09-20|output/论文精读/mHC-论文精读-2026-09-20.md]])
+## 原始论文要点(arXiv:2512.24880v2,详见 [[mHC-论文精读-2026-09-20|output/模型/mHC-论文精读-2026-09-20.md]])
 
 - **流形选择**:$\mathcal{H}^{res}$ 投影到 **Birkhoff 多面体**(双随机矩阵),三条性质:谱范数 $\leq 1$(非扩张)、对矩阵乘法封闭(任意深度复合仍稳定)、是置换矩阵凸包(残差混合 = 置换的凸组合);$n=1$ 时退化为标准恒等映射。$\mathcal{H}^{pre}=\sigma(\cdot)\in(0,1)$、$\mathcal{H}^{post}=2\sigma(\cdot)\in(0,2)$ 实现非负约束(论文式 6–8)
 - **不稳定实证(27B)**:HC 复合映射 Amax Gain 峰值约 **3000**,mHC 约束后最大约 **1.6**(降三个数量级);HC 在约 12k 步出现 loss 突增(论文图 2、3、7)
@@ -43,7 +43,7 @@ $$ X_{l+1}=B_lX_l+C_l\mathcal F_l(A_{l-1}X_l),\qquad (A_l,B_l,C_l)=\mathcal H(X_
 
 ## 实证:训练后的模型真的用满了 4 条流吗?
 
-arXiv:2609.05309v1（Huawei，2026-09-04）对 **DeepSeek-V4-Flash 0731 checkpoint**（43 层 / 284B 总参 / 13B 激活 / 隐藏维 4096 / $n=4$ / 插桩 **86 个位点** = 43 层 × {attention, MoE-FFN}）做了真前向剖析。详见 [[output/论文精读/mHC残差流剖析-论文精读-2026-09-21|output/论文精读/mHC残差流剖析-论文精读-2026-09-21.md]]，方法论见 [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]。
+arXiv:2609.05309v1（Huawei，2026-09-04）对 **DeepSeek-V4-Flash 0731 checkpoint**（43 层 / 284B 总参 / 13B 激活 / 隐藏维 4096 / $n=4$ / 插桩 **86 个位点** = 43 层 × {attention, MoE-FFN}）做了真前向剖析。详见 [[output/模型/mHC残差流剖析-论文精读-2026-09-21|output/模型/mHC残差流剖析-论文精读-2026-09-21.md]]，方法论见 [[wiki/concepts/Transformer 模型/残差流利用率诊断与干预]]。
 
 > 注意:该文测的是 **V4-Flash（隐藏维 4096）**,而上面「核心要点」里的 V4.1-Flash 是 **4 条 5120 维**流;两者维度不同,论文未说明二者关系。
 

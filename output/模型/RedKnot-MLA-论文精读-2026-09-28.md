@@ -8,6 +8,9 @@ tags:
   - MLA
   - DeepSeek-V4
   - 非前缀缓存
+doc_type: paper-reading
+directions: [模型, 推理]
+provenance: original
 status: evergreen
 last_reviewed: 2026-09-28
 sources:

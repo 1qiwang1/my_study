@@ -1,6 +1,9 @@
 ---
 title: FlashMemory-DeepSeek-V4 论文精读
 tags: [AI-Infra, 推理, 论文, 长上下文, KV-Cache, output]
+doc_type: paper-reading
+directions: [模型, 推理]
+provenance: original
 status: active
 last_reviewed: 2026-09-26
 sources:
@@ -246,7 +249,7 @@ LSA 部署在 prefill–decode 分离服务栈中，**全部工程改动在 D-se
 - 服务系统：[[wiki/concepts/推理/PD 分离]]、[[wiki/concepts/论文/Mooncake 解耦推理架构]]、[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/SGLang 推理框架]]（吞吐数据经 sglang 部署日志测得）、[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/通信/DeepEP ElasticBuffer 与混合通信路径]]
 - 注意力机制背景：[[wiki/concepts/论文/MLA 多头潜在注意力]]、[[wiki/concepts/推理/FlashAttention]]、[[wiki/concepts/Transformer 模型/Transformer 架构]]
 - 硬件：[[wiki/concepts/CUDA与GPU/H20 与远端 GPU GMEM 延迟]]、[[wiki/concepts/通信/PCIe 拓扑与通信性能]]、[[wiki/concepts/CUDA与GPU/CUDA 编程要点]]
-- 精读对照：[[output/技术报告/DeepSeek-V4技术报告-深度分析]]、[[output/论文精读/DeepSeek-V3.2-论文精读-2026-09-19]]、[[output/论文精读/CLSA-论文精读-2026-09-26]]、[[output/论文精读/Mooncake-论文精读-2026-09-18]]
+- 精读对照：[[output/模型/DeepSeek-V4技术报告-深度分析]]、[[output/模型/DeepSeek-V3.2-论文精读-2026-09-19]]、[[output/模型/CLSA-论文精读-2026-09-26]]、[[output/论文精读/Mooncake-论文精读-2026-09-18]]
 
 ## 知识缺口
 

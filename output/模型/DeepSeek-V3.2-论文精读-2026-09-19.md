@@ -1,6 +1,9 @@
 ---
 title: DeepSeek-V3.2 论文精读
 tags: [AI-Infra, 推理, 训练, 论文, output]
+doc_type: paper-reading
+directions: [模型, 训练, 推理]
+provenance: original
 status: active
 last_reviewed: 2026-09-19
 sources:

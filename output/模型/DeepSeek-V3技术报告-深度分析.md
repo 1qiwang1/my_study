@@ -1,9 +1,13 @@
 ---
 title: DeepSeek-V3 技术报告 · 深度分析
 tags: [AI-Infra, 训练, 论文, 分析报告, MoE, FP8, DeepSeek-V3]
+doc_type: paper-reading
+directions: [模型, 训练, 推理]
+provenance: original
 status: active
 last_reviewed: 2026-09-01
-source: raw/PDFs/2412.19437v2.pdf
+sources:
+  - raw/PDFs/2412.19437v2.pdf
 ---
 
 # DeepSeek-V3 技术报告 · 深度分析

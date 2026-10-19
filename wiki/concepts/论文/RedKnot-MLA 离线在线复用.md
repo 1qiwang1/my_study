@@ -7,7 +7,7 @@ last_reviewed: 2026-09-28
 sources:
   - raw/PDFs/2609.07008v1.pdf
   - https://arxiv.org/abs/2609.07008
-  - output/论文精读/RedKnot-MLA-论文精读-2026-09-28.md
+  - output/模型/RedKnot-MLA-论文精读-2026-09-28.md
 ---
 
 # RedKnot-MLA 离线在线复用
@@ -42,7 +42,7 @@ sources:
 - 服务场景:[[Mooncake 解耦推理架构]]、[[PD 分离]](非前缀复用的价值在文档级缓存命中时最大)
 - 对照方法:[[SGLang 推理框架]](RadixAttention 的前缀树复用)
 - 支撑路径:[[MoE 通信]]
-- 精读全文:[[output/论文精读/RedKnot-MLA-论文精读-2026-09-28]]
+- 精读全文:[[output/模型/RedKnot-MLA-论文精读-2026-09-28]]
 
 ## 应用/示例
 

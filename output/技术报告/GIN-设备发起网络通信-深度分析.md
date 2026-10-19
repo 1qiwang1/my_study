@@ -149,7 +149,7 @@ LL 内核：全 all-to-all RDMA mesh，每 expert 一个 signal，`G=⌈N/S⌉` 
 2. **选择性排序（signal 才保序）**。默认无序、只在 put+signal 同 peer 上给 release-acquire，是单边语义下最省同步开销的正确姿势。
 3. **zero-byte put + SignalAdd 模拟 release-acquire**。用一个空载荷把"数据可见"和"完成通知"解耦，是 DeepEP 从 NVSHMEM 原子迁移到 GIN signal 的巧妙映射。
 
-**与 DeepSeek-V3 报告（[[output/技术报告/DeepSeek-V3技术报告-深度分析]]）的衔接**：V3 时代跨节点 all-to-all 是"用 20 个 SM 手工转发 + warp specialization"，Tensor Core 空转；GIN 把"设备发起网络"做成了标准 API，DeepEP 再基于它做 MoE 通信库——这是同一条技术路线从"论文级手工内核"到"统一运行时原语"的演进。
+**与 DeepSeek-V3 报告（[[output/模型/DeepSeek-V3技术报告-深度分析]]）的衔接**：V3 时代跨节点 all-to-all 是"用 20 个 SM 手工转发 + warp specialization"，Tensor Core 空转；GIN 把"设备发起网络"做成了标准 API，DeepEP 再基于它做 MoE 通信库——这是同一条技术路线从"论文级手工内核"到"统一运行时原语"的演进。
 
 **局限与后续**：2.28 的 GIN 窗口仍强制等大小（不对称容量未完全落地）；性能优化还留了 WQE 批处理、doorbell 摊销等空间；API 还要继续扩展以覆盖更多通信模式。
 
@@ -164,7 +164,7 @@ LL 内核：全 all-to-all RDMA mesh，每 expert 一个 signal，`G=⌈N/S⌉` 
 - [[wiki/concepts/论文/NCCL EP]]
 - [[wiki/concepts/推理/MoE 通信]]
 - [[wiki/summaries/摘要-论文-GPUInitiatedNetworking]]
-- [[output/技术报告/DeepSeek-V3技术报告-深度分析]]（同一路线的上游）
+- [[output/模型/DeepSeek-V3技术报告-深度分析]]（同一路线的上游）
 
 ---
 
