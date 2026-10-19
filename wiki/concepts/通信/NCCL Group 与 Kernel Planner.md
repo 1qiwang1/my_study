@@ -99,6 +99,6 @@ sources:
 
 ## 7. 待深挖与来源
 
-- [[知识库状态管理]] K09：固定源码版本，核对 traffic 分桶、调优覆盖与 P2P 独立选择；K10：建立 API→Task→Work→Batch→kernel 的可观测映射。
+- [[任务管理]] K09：固定源码版本，核对 traffic 分桶、调优覆盖与 P2P 独立选择；K10：建立 API→Task→Work→Batch→kernel 的可观测映射。
 - Runtime 适配需验证完整 4 KiB 参数容量、symbol 注册、依赖降级及失败回收；不因摄入方案视为完成。
 - 来源：[[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§4、§7；后续补充取得的上游核对基线为 v2.30.7-1/73cf1122；这不确认原设计使用同一 commit。

@@ -81,6 +81,6 @@ C: result = payload
 
 ## 7. 待深挖与来源
 
-GPU litmus、编译与作用域负例归 [[知识库状态管理]] K01-1；memory synchronization domains 的高级组合边界不在本卡展开。完整代码片段、反例表和验证矩阵见 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。
+GPU litmus、编译与作用域负例归 [[任务管理]] K01-1；memory synchronization domains 的高级组合边界不在本卡展开。完整代码片段、反例表和验证矩阵见 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。
 
 一手资料：CUDA C++ Memory Model §5.7；[[raw/PDFs/2609.36954v1.pdf]] §3.2，PDF 第 7–8 页。论文背景见 [[output/论文精读/Purlin-论文精读-2026-10-05]]。

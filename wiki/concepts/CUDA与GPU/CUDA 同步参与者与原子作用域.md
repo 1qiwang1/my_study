@@ -80,6 +80,6 @@ out[lane] = s[(lane + 1) & 31];
 
 ## 7. 待深挖与来源
 
-精确的 mask 负例、block 循环复用、跨 block 进展检查归 [[知识库状态管理]] K01-1；专用异步传输同步归 K03。此卡不扩展成所有 CUDA 同步 API 手册。
+精确的 mask 负例、block 循环复用、跨 block 进展检查归 [[任务管理]] K01-1；专用异步传输同步归 K03。此卡不扩展成所有 CUDA 同步 API 手册。
 
 一手依据为 frontmatter 中的 NVIDIA 官方章节；串联解释和 GPU 验证设计见 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。

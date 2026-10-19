@@ -415,7 +415,7 @@ Group 可让多个调用共享提交组织；本例三项放在一次 launch，�
 
 主卡：[[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]；整体入口：[[wiki/concepts/通信/NCCL AllReduce 源码执行链]]；设计摘要：[[wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案]]。更多算法选择见 [[wiki/concepts/通信/NCCL 代价模型]]，用户流归属见 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]。
 
-后续核验归 [[知识库状态管理]] 的 K09/K10，本篇仅完成固定版本静态解释，不关闭性能/可观测性任务，也不恢复暂停实验。
+后续核验归 [[任务管理]] 的 K09/K10，本篇仅完成固定版本静态解释，不关闭性能/可观测性任务，也不恢复暂停实验。
 
 读完后可以用四个问题检查理解：
 

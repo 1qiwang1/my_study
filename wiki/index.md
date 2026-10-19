@@ -9,14 +9,14 @@ tags: [AI-Infra, 索引]
 
 ## 四个学习方向
 
-1. [[wiki/MOCs/模型]] — 完整模型架构、组成机制、张量形状与设计取舍；产物统一归入`output/模型/`。
+1. [[wiki/MOCs/模型]] — 优先DeepSeek V4与GLM-5.3的完整架构、组成机制、张量形状与设计取舍；产物统一归入`output/模型/`。
 2. [[wiki/MOCs/CUDA算子开发]] — CUDA基础、计算算子、单机通信算子、测量与融合；计算/通信统归算子开发。
 3. [[wiki/MOCs/推理]] — 请求生命周期、KV与调度、执行与并行、SLO与性能归因。
 4. [[wiki/MOCs/训练]] — 前反向与状态、数据/模型并行、重计算、数据流水线与恢复。
 
 机间通信暂缓；原有目录保留，专题入口仍可使用：[[wiki/MOCs/CUDA与GPU]]、[[wiki/MOCs/算子]]、[[wiki/MOCs/通信]]、[[wiki/MOCs/Transformer 模型]]、[[wiki/MOCs/论文]]。
 
-管理入口：[[知识库状态管理]]（唯一任务状态）、[[知识库迭代机制方案]]（流程与模板）；术语检索见 [[wiki/MOCs/通信#术语与检索入口]]。
+管理入口：[[任务管理]]（唯一任务状态）、[[知识库迭代机制方案]]（流程与模板）；术语检索见 [[wiki/MOCs/通信#术语与检索入口]]。
 
 模板统一在现有wiki/维护目录，按 [[知识库迭代机制方案#3. 文档分类、模板与落点]] 选择；完整产物导航：[[output/README]]。
 
@@ -26,7 +26,7 @@ tags: [AI-Infra, 索引]
 
 - 2026-10-19：摄入 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]]，新增 [[wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案]]、[[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]；区分原生链路描述、适配设计与未验证实现。
 
-- 2026-10-18：基于官方同步语义和既有论文生成 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]；主卡按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] 阅读。包含原创机制图、LL-NCCL原图、正反例及有限生命周期模型；不是新raw摄入或GPU实测，任务边界见 [[知识库状态管理]] K01/K01-1。
+- 2026-10-18：基于官方同步语义和既有论文生成 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]；主卡按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] 阅读。包含原创机制图、LL-NCCL原图、正反例及有限生命周期模型；不是新raw摄入或GPU实测，任务边界见 [[任务管理]] K01/K01-1。
 
 - 2026-10-13：生成 [[output/技术报告/H100与B200单机8卡互联拓扑对比]]，附 H100/B200 交互式拓扑图；依据 NVIDIA Fabric Manager 官方拓扑表更正 [[wiki/concepts/通信/卡间互联与超节点]] 中 H100 的链路数、`4+5+5+4` 分组、GPU pair 带宽误解，并补充 B200 `9+9`、NVLink 4/5 单链路带宽与 PCIe Gen5 x16 口径
 - 2026-10-09：摄入 `raw/笔记同步助手/` 4 篇（异步 H2D 预取、DeepSeek V4 多卡并行选型、mKernel 融合内核、CUDA Stream 与 Event）+ 1 篇重复剪藏（zero-to-sglang 第 5 章 GitHub 页快照，与 09-27 已摄入内容重复，仅标记登记）。新建 [[wiki/concepts/训练/异步 H2D 预取与双缓冲]]、[[wiki/concepts/通信/mKernel 融合计算与两级通信]]、[[wiki/concepts/CUDA与GPU/CUDA Stream 与 Event 异步组织]] 与 4 篇摘要；更新 [[wiki/concepts/训练/张量并行]]（KV head=1 切不开、推理侧 all-reduce 数据量）、[[wiki/concepts/训练/专家并行 EP]]（EPLB/DBO/DWDP）、[[wiki/concepts/推理/PD 分离]]（vLLM connector 与传输量）、[[wiki/concepts/论文/DeepSeek-V4]]（8×B200 部署视图）、[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]（计时陷阱补例）
@@ -148,7 +148,7 @@ CUDA / 基础:
 
 ## 待办与知识缺口
 
-统一查 [[知识库状态管理]]：A系列=模型，K系列=CUDA算子开发，I系列=推理，T系列=训练，D系列=暂缓的机间/非主线事项，C系列=已有产物清偿的旧待办。本页不再复制任务状态。
+统一查 [[任务管理]]：A系列=模型，K系列=CUDA算子开发，I系列=推理，T系列=训练，D系列=暂缓的机间/非主线事项，C系列=已有产物清偿的旧待办。本页不再复制任务状态。
 
 TTFT/TPOT测量方法已有 [[output/教程指南/LLM推理Benchmark实战指南]]；真实负载下的验证仍待进行，不能把“方法已写”与“实验完成”混同。
 
