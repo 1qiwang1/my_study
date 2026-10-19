@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#576c84"/></marker></defs>
+<rect width="1440" height="720" fill="#ffffff"/>
+<text x="40" y="51" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="28" fill="#162c44" font-weight="700">请求如何成为一次或多次设备提交</text>
+<text x="40" y="87" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#54677e" font-weight="400">普通 SM collective 主线；每个 comm 有自己的 Host Planner</text>
+<text x="40" y="698" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="16" fill="#54677e" font-weight="400">NCCL v2.30.7-1 / 73cf1122 · 本库原创示意 · 静态源码分析，无运行测量</text>
+<rect x="40" y="125" width="400" height="135" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="58" y="159" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">① Group：收集边界</text>
+<text x="58" y="193" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">API → Task / buffer / count</text>
+<text x="58" y="222" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">嵌套深度降到 0 才统一处理</text>
+<rect x="520" y="125" width="400" height="135" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="538" y="159" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">② Prepare：选择并回填</text>
+<text x="538" y="193" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">相近任务临时聚合调优</text>
+<text x="538" y="222" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">注册/连接准备 → 设备 Work</text>
+<rect x="1000" y="125" width="400" height="135" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="1018" y="159" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">③ Schedule：组织计划</text>
+<text x="1018" y="193" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">Work 分片 → Channel / Batch</text>
+<text x="1018" y="222" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">预算切分 → Plan 队列</text>
+<polyline points="440,192 520,192" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<polyline points="920,192 1000,192" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="40" y="302" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#54677e" font-weight="400">Host：请求语义、选型结果和执行描述</text>
+<polyline points="1200,260 1200,354" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1000" y="354" width="400" height="145" rx="12" fill="#e5f5ec" stroke="#247b51" stroke-width="2"/>
+<text x="1018" y="388" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#247b51" font-weight="700">④ Submit：逐个 Plan</text>
+<text x="1018" y="422" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">uploadWork / 参数与索引</text>
+<text x="1018" y="451" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">一次普通 Plan → 一次 launch</text>
+<rect x="520" y="354" width="400" height="145" rx="12" fill="#f1ebff" stroke="#7655b6" stroke-width="2"/>
+<text x="538" y="388" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#7655b6" font-weight="700">⑤ Device：逐 Channel 执行</text>
+<text x="538" y="422" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">一个活跃 Channel → 一个 block</text>
+<text x="538" y="451" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">Batch → Work → funcId 分派</text>
+<rect x="40" y="354" width="400" height="145" rx="12" fill="#fff0dc" stroke="#ad6419" stroke-width="2"/>
+<text x="58" y="388" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#ad6419" font-weight="700">⑥ Completion：完成依赖</text>
+<text x="58" y="422" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">stream / event 发布完成点</text>
+<text x="58" y="451" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">Host 返回与 GPU 完成分开</text>
+<polyline points="1000,425 920,425" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<polyline points="520,425 440,425" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="40" y="556" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="23" fill="#162c44" font-weight="700">不要跨层混读：Task 是请求；Work 是元数据；Batch 是引用；Plan 是提交。</text>
+<text x="40" y="598" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#162c44" font-weight="400">多 rank 各自规划与匹配；图中没有中心调度器，也没有把用户 payload 放进参数包。</text>
+</svg>

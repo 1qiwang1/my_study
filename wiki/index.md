@@ -21,6 +21,10 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-10-19：输出 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]，固定官方 v2.30.7-1/73cf1122，源码比对与 A/B/C 静态追踪；回补 Group Planner 主卡，未运行 GPU。
+
+- 2026-10-19：摄入 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]]，新增 [[wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案]]、[[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]；区分原生链路描述、适配设计与未验证实现。
+
 - 2026-10-18：基于官方同步语义和既有论文生成 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]；主卡按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] 阅读。包含原创机制图、LL-NCCL原图、正反例及有限生命周期模型；不是新raw摄入或GPU实测，任务边界见 [[知识库状态管理]] K01/K01-1。
 
 - 2026-10-13：生成 [[output/技术报告/H100与B200单机8卡互联拓扑对比]]，附 H100/B200 交互式拓扑图；依据 NVIDIA Fabric Manager 官方拓扑表更正 [[wiki/concepts/通信/卡间互联与超节点]] 中 H100 的链路数、`4+5+5+4` 分组、GPU pair 带宽误解，并补充 B200 `9+9`、NVLink 4/5 单链路带宽与 PCIe Gen5 x16 口径

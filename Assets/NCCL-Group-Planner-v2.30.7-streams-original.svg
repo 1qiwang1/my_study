@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="650" viewBox="0 0 1440 650">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#576c84"/></marker></defs>
+<rect width="1440" height="650" fill="#ffffff"/>
+<text x="40" y="51" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="28" fill="#162c44" font-weight="700">多用户 stream：前序汇合，本轮完成后再发散</text>
+<text x="40" y="87" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#54677e" font-weight="400">A/B 在 s0，C 在 s1；新流头插得到 s1 → s0，因此选择 s1 启动</text>
+<text x="40" y="628" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="16" fill="#54677e" font-weight="400">NCCL v2.30.7-1 / 73cf1122 · 本库原创示意 · 静态源码分析，无运行测量</text>
+<text x="40" y="150" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#162c44" font-weight="700">用户流 / 阶段</text>
+<text x="270" y="150" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="21" fill="#162c44" font-weight="700">前序工作</text>
+<text x="690" y="150" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="21" fill="#162c44" font-weight="700">本轮 NCCL</text>
+<text x="1120" y="150" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="21" fill="#162c44" font-weight="700">后序工作</text>
+<text x="40" y="236" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="23" fill="#162c44" font-weight="700">s0</text>
+<text x="40" y="396" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="23" fill="#162c44" font-weight="700">s1</text>
+<rect x="220" y="180" width="265" height="100" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="238" y="214" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">s0 前序</text>
+<text x="238" y="248" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">scratchEvent 记录</text>
+<rect x="220" y="340" width="265" height="100" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="238" y="374" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">s1 前序</text>
+<text x="238" y="408" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">同流顺序</text>
+<rect x="650" y="340" width="310" height="100" rx="12" fill="#e5f5ec" stroke="#247b51" stroke-width="2"/>
+<text x="668" y="374" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#247b51" font-weight="700">s1 = launchStream</text>
+<text x="668" y="408" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">Plan 0：A / B / C</text>
+<rect x="1100" y="180" width="290" height="100" rx="12" fill="#fff0dc" stroke="#ad6419" stroke-width="2"/>
+<text x="1118" y="214" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#ad6419" font-weight="700">s0 后续</text>
+<text x="1118" y="248" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">等待本轮完成事件</text>
+<rect x="1100" y="340" width="290" height="100" rx="12" fill="#fff0dc" stroke="#ad6419" stroke-width="2"/>
+<text x="1118" y="374" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#ad6419" font-weight="700">s1 后续</text>
+<text x="1118" y="408" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">同流接在 kernel 之后</text>
+<polyline points="485,230 550,230 550,365 650,365" fill="none" stroke="#576c84" stroke-width="2.3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<polyline points="485,390 650,390" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<polyline points="960,390 1030,390 1030,230 1100,230" fill="none" stroke="#576c84" stroke-width="2.3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<polyline points="960,412 1100,412" fill="none" stroke="#576c84" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="580" y="310" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="17" fill="#54677e" font-weight="400">等待 s0 前序</text>
+<text x="974" y="310" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="17" fill="#54677e" font-weight="400">finishedEvent</text>
+<text x="40" y="503" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#162c44" font-weight="700">虚线 = event 依赖；横向位置只区分阶段，不表示真实耗时。</text>
+<text x="40" y="541" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">内部 deviceStream 也接入前后依赖；本图省略 Graph 与可选 implicit launch ordering 分支。</text>
+<text x="40" y="579" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">A/B/C 必须符合 Group 使用约束；本例 buffers 互不依赖，不能从 API 次序推断跨 Channel 串行完成。</text>
+</svg>
