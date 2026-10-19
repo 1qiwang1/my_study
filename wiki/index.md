@@ -21,6 +21,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-10-19：输出 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]，固定官方 v2.30.7-1/73cf1122，源码比对与 A/B/C 静态追踪；回补 Group Planner 主卡，未运行 GPU。
+
 - 2026-10-19：摄入 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]]，新增 [[wiki/summaries/摘要-SDCSW-744-SDC200-group-planner方案]]、[[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]；区分原生链路描述、适配设计与未验证实现。
 
 

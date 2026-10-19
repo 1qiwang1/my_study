@@ -72,3 +72,7 @@ sources:
 ## 7. 摄入登记边界
 
 本次在 `wiki/.ingested.json` 登记首次摄入、正文摘要和部分机制提炼；原始文件内容保持不变。摘要、主卡提炼、源码核验、目标实现验证和人工掌握分别处理；未写人工复习或掌握结论。
+
+## 后续定点核验：上游源码与设计分开
+
+2026-10-19 后续输出 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]，核对官方 v2.30.7-1/73cf1122 核心 8 文件。新增认识：普通 AllGather 内部按 Int8 字节计数；普通 Ring Work 主要在 ncclTasksRegAndEnqueue 生成；非 CollNet CBD 的 nMaxChannels 不等于逐 Task 实际硬上限；Host Plan 回收与 FIFO 复用及 GPU 完成分开。上文未核源码的描述指首次摄入范围；此补充不证明设计材料采用相同 commit，也不证明 SDC200 改造已实现。

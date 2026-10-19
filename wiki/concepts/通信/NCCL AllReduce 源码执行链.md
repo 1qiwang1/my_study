@@ -52,6 +52,8 @@ ncclAllReduce
 
 ## Group / Planner 深入入口
 
+源码分步讲解：[[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]。该报告独立固定 v2.30.7-1/73cf1122，区分聚合调优、分片、并批与 Plan 切分，并说明 Host 回收不等于 GPU 完成。
+
 新增 [[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]，细分 Task、Work、Channel、Batch、Plan 与 Args/FIFO。依据 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§7（设计材料，未独立核对源码 commit）；平台 Ring+Simple 与 Runtime launch 改动不代表 NCCL 通用默认或已实现验证。
 
 ## 待深挖(知识缺口)

@@ -11,6 +11,8 @@ mastery: unassessed
 last_verified: 2026-10-19
 sources:
   - raw/clippings/SDCSW-744 SDC200 group planner 方案.md
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common.h
 ---
 
 # NCCL Group 与 Kernel Planner
@@ -21,7 +23,7 @@ sources:
 
 多个通信调用需要共同评估算法、分配通道并建立跨 stream 依赖，不能简单理解成“一次 API 就启动一个 kernel”。本卡聚焦 Host 调度组织；通信语义先看 [[wiki/concepts/通信/集合通信原语]]，整体执行链见 [[wiki/concepts/通信/NCCL AllReduce 源码执行链]]。
 
-本卡依据 SDC200 设计剪藏对 NCCL 的描述整理，没有独立核对对应 commit 或运行目标平台。下文普通主线限定为多 rank、单 comm、blocking、无 Graph、非空 collective。
+本卡先据 SDC200 设计剪藏整理，现已补充官方 NCCL v2.30.7-1（73cf1122）源码核对；原设计所对应的 commit 仍未知，目标平台未运行。下文普通主线限定为多 rank、单 comm、blocking、无 Graph、非空 collective。
 
 ## 2. 核心机制与图解
 
@@ -48,6 +50,13 @@ sources:
 - **参数预算约束 Plan 分界。** 扩大 Host 分配容量不等于可以扩大调度预算。先安排 collective，再处理 Broadcast 聚合与 P2P，有助于避免不同 rank 的 P2P 差异扰动 collective 分界。
 - **Channel 编号与 block 编号不同。** 普通 grid.x 为 channelMask 的置位数；blockIdx.x 对应第几个活跃 Channel，未必等于逻辑 Channel ID。首批位于 Batch 数组前部，同 Channel 后继由 nextJump 连接。
 - **提交成功与设备完成不同。** blocking 针对 Host 处理与提交；nonblocking 改由后台 GroupJob 推进，异步状态成功也不代表 GPU 完成。完成仍需相应 stream/event；见 [[wiki/concepts/CUDA与GPU/CUDA Stream 的设备归属与 NCCL Rank 映射]]。
+
+### 源码补充：内部类型与生命周期
+
+- 普通 AllGather 在 enqueue.cc::collTaskAppend 中转为字节表示：4096×Float32 → count=16384、datatype=ncclInt8；字节内容不变。因此下例 C 的设备 CBD countLo 为 16384，不是 4096。
+- nMaxChannels 在此版本非 CollNet 的 CBD 分配中参与累计目标 Channel 数，不保证逐 Task 实际 Channel 硬上限；下例 B 可由建议 1 分到实际 2。
+- 普通 Ring 的 Work 主要由 ncclTasksRegAndEnqueue 构造；NVLS 有提前准备的分支。非持久 Host Plan 的回收与 GPU 完成分开，FIFO 复用另受完成事件和 produced/consumed 约束。
+- 完整分步图解与固定源码：[[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]；一手依据保留在本卡 sources，不将 AI 报告作为独立证据。
 
 ## 4. 一个可检查例子
 
@@ -78,7 +87,7 @@ sources:
 | Host 返回后 buffer 仍需有效 | 必须覆盖 GPU 实际执行，完成由 stream/event 确认 | 原文 §3.1.7–3.1.8 |
 | SDC200 普通路径 Ring+Simple | 是该方案的目标约束，不是 NCCL 通用默认；P2P 单独限制，专用路径保留能力检查 | 原文 §7.3，适配设计，未验证实现 |
 
-本次 last_verified 仅表示与本地剪藏正文及例子算术核对；未核验源码 commit、目标 Runtime、图形渲染、性能或错误路径执行。
+本次 last_verified 覆盖固定官方源码的 Group 深度、聚合回填、普通 Work 生成、Channel/Batch/Args、stream 依赖和 Host 回收，并核对例子算术。核心 8 文件与官方 tag 一致，清单和图文见下述报告；未验证目标 Runtime、性能或错误路径执行。
 
 ## 6. 关联与自检
 
@@ -92,4 +101,4 @@ sources:
 
 - [[知识库状态管理]] K09：固定源码版本，核对 traffic 分桶、调优覆盖与 P2P 独立选择；K10：建立 API→Task→Work→Batch→kernel 的可观测映射。
 - Runtime 适配需验证完整 4 KiB 参数容量、symbol 注册、依赖降级及失败回收；不因摄入方案视为完成。
-- 来源：[[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§4、§7；没有取得独立源码基线。
+- 来源：[[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§4、§7；后续补充取得的上游核对基线为 v2.30.7-1/73cf1122；这不确认原设计使用同一 commit。

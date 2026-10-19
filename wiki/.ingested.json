@@ -1028,6 +1028,8 @@
     "concepts": ["wiki/concepts/通信/NCCL Group 与 Kernel Planner.md", "wiki/concepts/通信/NCCL AllReduce 源码执行链.md"],
     "depth": "正文摘要与部分机制提炼",
     "scope": "正文§2–4、§7；检查其余章节占位；未视觉核验内嵌SVG和远程原图",
-    "note": "版本表CAAP2_0.1.0与页面目录CAAP2_0.2.0不一致；未核对源码commit，未执行目标Runtime适配或实验；raw保持不变"
+    "note": "首次摄入时未核对源码commit；版本表CAAP2_0.1.0与目录CAAP2_0.2.0不一致；raw保持不变，未执行目标Runtime适配或实验",
+    "followup_outputs": ["output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划.md"],
+    "followup_verification": "2026-10-19：独立核对官方v2.30.7-1/73cf1122的8个核心文件，补充普通Group/Planner静态追踪；不确认原设计采用同一commit，不增加摄入次数"
   }
 }

@@ -24,13 +24,16 @@
 | [[output/教程指南/推理的核心数据结构入门-KVCache]] | 推理，主线；课程复刻加注 | KV来源、容量和生命周期 |
 | [[output/教程指南/LLM推理Benchmark实战指南]] | 推理，主线；课程复刻 | 指标与负载设计；方法已有不等于实验已做 |
 
-## 技术报告（10篇）
+## 技术报告（11篇）
+
+2026-10-19 新增源码分析：[[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]。其余计数保留上方历史快照口径。
 
 | 入口 | 方向/用途 | 阅读目标 |
 | --- | --- | --- |
 | [[output/技术报告/合并访存与Bank冲突-技术文章]] | 算子，主线基础 | 线程访问到事务、bank冲突和布局 |
 | [[output/技术报告/CUDA-RDC与Unity编译流程说明]] | 算子，工程参考 | 编译单元、device link和构建排障 |
 | [[output/技术报告/H100与B200单机8卡互联拓扑对比]] | 算子，主线 | 配合两份交互图理解链路与带宽口径 |
+| [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]] | 算子，主线；源码分析 | 固定 2.30.7 基线，追踪 Task/Work/Channel/Batch/Plan、参数与完成边界 |
 | [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]] | 算子/训练，主线进阶 | nccl-tests→Host规划→Device搬运与完成语义；保留源码版本边界 |
 | [[output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告]] | 算子，主线进阶 | Device API、内核与成本模型；配套三份交互图，模型和实测分开 |
 | [[output/技术报告/并行策略切分全景：TP-PP-DP-EP-CP-SP]] | 训练/推理，主线参考 | 组与张量切分，不替代完整训练更新与显存账本 |

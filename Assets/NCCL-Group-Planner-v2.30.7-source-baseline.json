@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-10-19",
+  "repository": "https://github.com/NVIDIA/nccl",
+  "tag": "v2.30.7-1",
+  "commit": "73cf112295c33aee2b895f329f592f2a9b4b0f97",
+  "local_directory": "C:/Users/weicheng/Downloads/nccl-2.30.7-1",
+  "method": "Compared UTF-8 file text with official tag over HTTPS, normalized CRLF to LF; SHA256 below is local raw bytes",
+  "scope": "Only the listed eight files; no build or GPU run",
+  "files": [
+    {
+      "path": "src/collectives.cc",
+      "sha256": "1fae37af2d761c00ddca9b00fba97d36e903346b8ffebc685e5f4fd65921693c",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/group.cc",
+      "sha256": "2acb6b9f250c83661c0fe838657e7b3c8fe923cecd7bc7ac3cbc66fef0806ed0",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/enqueue.cc",
+      "sha256": "ff940fe5950e725566ee24f9b5bc5016ed126e60e99313aec3b3d558951f5567",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/group.h",
+      "sha256": "5b32a38ce867792aea351db2502ed14e0e6a4ec66d0960b4c3e5434a944d78a3",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/comm.h",
+      "sha256": "8755d17babae1d53c8a027a4df36f13111d90fe57e4fd56acf999fa3b080905c",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/device.h",
+      "sha256": "29bb1cc3e79d94bfec2fda0baf4744c6c802001b1e42a1ef5affb70cfc7b7910",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/common.h",
+      "sha256": "bad161fcce5d35a9e66a52093f5fe581e7b6671d034eb2dde6ef061c654eea6a",
+      "official_tag_equal_ignoring_crlf": true
+    },
+    {
+      "path": "makefiles/version.mk",
+      "sha256": "864402054d198aca186a1eefc75707c614de9ee6da49ff825850d9f598409884",
+      "official_tag_equal_ignoring_crlf": true
+    }
+  ]
+}

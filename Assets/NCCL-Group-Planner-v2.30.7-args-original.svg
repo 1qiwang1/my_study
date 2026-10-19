@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="690" viewBox="0 0 1440 690">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#576c84"/></marker></defs>
+<rect width="1440" height="690" fill="#ffffff"/>
+<text x="40" y="51" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="28" fill="#162c44" font-weight="700">Args 参数布局：有效长度与 4 KiB 形参容量分开</text>
+<text x="40" y="87" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#54677e" font-weight="400">64 位常规 ABI 手算；Header=32 B，Batch=16 B，普通 Work=128 B；未执行 sizeof</text>
+<text x="40" y="668" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="16" fill="#54677e" font-weight="400">NCCL v2.30.7-1 / 73cf1122 · 本库原创示意 · 静态源码分析，无运行测量</text>
+<text x="40" y="145" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="22" fill="#162c44" font-weight="700">参数包地址顺序（框宽不代表字节比例）</text>
+<rect x="40" y="180" width="300" height="105" rx="12" fill="#eaf2ff" stroke="#2563a7" stroke-width="2"/>
+<text x="58" y="214" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#2563a7" font-weight="700">Header / 32 B</text>
+<text x="58" y="248" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">偏移 [0,32)</text>
+<rect x="365" y="180" width="455" height="105" rx="12" fill="#f1ebff" stroke="#7655b6" stroke-width="2"/>
+<text x="383" y="214" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#7655b6" font-weight="700">Batch[0..2] / 48 B</text>
+<text x="383" y="248" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">偏移 [32,80)</text>
+<rect x="845" y="180" width="555" height="105" rx="12" fill="#e5f5ec" stroke="#247b51" stroke-width="2"/>
+<text x="863" y="214" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="20" fill="#247b51" font-weight="700">W0 / W1 / W2 / 384 B</text>
+<text x="863" y="248" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="18" fill="#162c44" font-weight="400">偏移 [80,464)</text>
+<text x="40" y="343" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="22" fill="#162c44" font-weight="700">Batch 0：offsetBase=80，offsetBitset=0b11</text>
+<text x="40" y="385" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="21" fill="#162c44" font-weight="400">bit 0 → 80 + 0×128 = 80 → W0；bit 1 → 80 + 1×128 = 208 → W1</text>
+<text x="40" y="435" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="21" fill="#162c44" font-weight="400">Batch 1：base=208 / bits=1 → 同一份 W1；Batch 2：base=336 / bits=1 → W2</text>
+<text x="40" y="493" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="25" fill="#2563a7" font-weight="700">有效长度 = 32 + 3×16 + 3×128 = 464 B</text>
+<text x="40" y="538" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="19" fill="#162c44" font-weight="400">原生 Driver packed extra 使用有效长度；SDC200 Runtime 方案提出 Host 可读容量补足 4096 B。</text>
+<text x="40" y="578" font-family="Microsoft YaHei,Segoe UI,Arial,sans-serif" font-size="19" fill="#162c44" font-weight="400">这里存的是 buffer 地址等描述，用户通信 payload 仍在参数外；FIFO 模式使用另一套基址。</text>
+</svg>
