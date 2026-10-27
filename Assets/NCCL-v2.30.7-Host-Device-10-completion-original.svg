@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-label="10  四种“完成”：谁可以在什么时候复用什么">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">10  四种“完成”：谁可以在什么时候复用什么</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">横轴仅为依赖示意，不代表延迟比例；分支间没有强行画成统一回收时刻</text>
+<text x="45" y="795" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="45" y="150" width="235" height="95" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="45" y="150" width="5" height="95" rx="2" fill="#3265c6" stroke="none"/>
+<text x="64" y="181" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Host 调用</text>
+<rect x="330" y="150" width="825" height="95" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="330" y="150" width="5" height="95" rx="2" fill="#3265c6" stroke="none"/>
+<text x="349" y="181" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">API / GroupEnd 返回</text>
+<text x="349" y="211" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">blocking 指 Host 提交流程，不是等待 GPU 完成</text>
+<path d="M 280 198 L 330 198" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="283" width="235" height="95" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="45" y="283" width="5" height="95" rx="2" fill="#3265c6" stroke="none"/>
+<text x="64" y="314" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Host Plan</text>
+<rect x="330" y="283" width="825" height="95" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="330" y="283" width="5" height="95" rx="2" fill="#3265c6" stroke="none"/>
+<text x="349" y="314" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">提交 Proxy ops / enqueue reclaimer</text>
+<text x="349" y="344" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">非 persistent Plan 可较早回收 Host 描述</text>
+<path d="M 280 331 L 330 331" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="416" width="235" height="95" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="45" y="416" width="5" height="95" rx="2" fill="#7656b3" stroke="none"/>
+<text x="64" y="447" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">Work 描述</text>
+<rect x="330" y="416" width="825" height="95" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="330" y="416" width="5" height="95" rx="2" fill="#7656b3" stroke="none"/>
+<text x="349" y="447" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">kernel 使用 Args 或读取外部 Work</text>
+<text x="349" y="477" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">FIFO 复用受完成事件与 consumed 水位控制</text>
+<path d="M 280 464 L 330 464" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="549" width="235" height="95" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="45" y="549" width="5" height="95" rx="2" fill="#087f78" stroke="none"/>
+<text x="64" y="580" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">用户数据</text>
+<rect x="330" y="549" width="825" height="95" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="330" y="549" width="5" height="95" rx="2" fill="#087f78" stroke="none"/>
+<text x="349" y="580" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">kernel 运行 → stream 上记录完成</text>
+<text x="349" y="610" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">同 stream 后续操作 / event / 显式同步后消费</text>
+<path d="M 280 597 L 330 597" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="710" width="1110" height="65" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="45" y="710" width="5" height="65" rx="2" fill="#ba6919" stroke="none"/>
+<text x="64" y="741" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">comm 级 finalize / destroy / abort 是更长生命周期；不等同于每轮 Plan 回收。</text>
+</svg>

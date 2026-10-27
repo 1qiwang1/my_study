@@ -1,10 +1,14 @@
 ---
 title: NCCL Device API
+doc_type: concept
+directions: [CUDA算子开发]
 tags: [AI-Infra, 通信, NCCL, Device-API]
 aliases: [NCCL Device API, Device-Initiated Communication]
 status: active
 last_reviewed: 2026-08-23
+last_verified: 2026-10-27
 sources:
+  - https://github.com/NVIDIA/nccl/tree/73cf112295c33aee2b895f329f592f2a9b4b0f97
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/ai-infra/集合通信库（CCL）/Device API.md
   - 本机 NCCL 2.30.7-1 源码（~/Code/nccl）
@@ -28,7 +32,7 @@ sources:
   - LSA/对称内存：`ncclSymPtr`、`ncclWindow_vidmem`、`ncclMemAlloc`、LSA barrier（unicast/multimem 双模式）
   - LL-A2A（`ll_a2a.cc`）：低延迟 all-to-all 原语，AGxLL_R 等 kernel 的底座
   - Copy Engine collectives（`ce_coll.cc`）与 RMA（`rma/rma_ce.cc`、`rma_proxy.cc`）
-  - 内核框架：`ncclDevKernelList` / `ncclSymkKernelList`，所有 NCCL kernel（含传统 collective）统一走 dev-kernel 分发
+  - 内核边界：普通 collective/SendRecv 走 `ncclKernelMain` 的 Batch/Work 分派；内置 symmetric collective 有专用 scheduler/参数/kernel；公开 Device API 可由用户自己的 CUDA kernel 调用，不要求经过普通 Batch 框架。不能把这些入口合称为同一条 dev-kernel 分发链
 - **基于 Device API 的上层库**：`contrib/nccl_ep`（MoE dispatch/combine）、`contrib/nccl_ubx`（超带宽原型+计算融合）、`contrib/nccl_m2n`（跨组 reshard）、`contrib/nccl_checkpoint`、`bindings/nccl4py`
 - **官方示例**：`docs/examples/06_device_api`（allreduce_lsa / alltoall_gin / alltoall_hybrid）、`07_kernel_fusion`（rmsnorm 的 lsa/multimem/gin/hybrid）
 
@@ -50,6 +54,16 @@ Device API 设计空间: compute tile -> device communication -> signal/barrier 
 ```
 
 NCCL EP 是 Device API 在 MoE 场景的完整落地:GPU kernel 内部直接发起 put/signal,CPU 不在数据路径;同 NVLink 域用 LSA load/store,跨节点用 GIN RDMA(见 [[wiki/concepts/论文/NCCL EP]])。
+
+## v2.30.7 的目录与调用边界
+
+`src/device/` 保存库内 kernel、算法和协议；`src/include/nccl_device.h` 与 `src/include/nccl_device/impl/` 提供公开类型/内联实现；`src/nccl_device/*.cc` 还有 Host team 查询与资源需求支持，`src/dev_runtime.cc` 处理 window/devComm，`src/devcomm/` 处理版本兼容。不能仅凭目录含有 device 就判断其代码全在 GPU 执行。
+
+例如应用 Host 先调用 `ncclCommWindowRegister`、`ncclDevCommCreate` 准备能力，用户 kernel 再通过 `ncclSymPtr` 的 window+offset 和通信/同步构件组织数据流；普通 `ncclAllReduce` 的 Ring+Simple 则由 Host Planner 生成 WorkColl，GPU 通过 `RunWorkColl` 执行。二者可以共享基础构件，但入口与任务组织不同。
+
+一手定位：[`dev_runtime.cc:1333`](https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L1333)、[`ncclDevCommCreate:1502`](https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L1502)、[`nccl_device/core.cc`](https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/nccl_device/core.cc)、[`device/common.h:356`](https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common.h#L356)。层次图与完整例子见 [[output/技术报告/NCCL-v2.30.7源码全景-Host与Device分层及通信执行链]]。
+
+本次 `last_verified` 仅覆盖上述固定版本的目录/入口区分和普通路径对照，没有重核本卡所有 GIN/上层库能力、平台依赖或性能，也没有运行 GPU。
 
 ## 待深挖(知识缺口)
 

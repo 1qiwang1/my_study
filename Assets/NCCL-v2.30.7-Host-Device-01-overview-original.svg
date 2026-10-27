@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="01  从用户请求到跨 GPU 数据流">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">01  从用户请求到跨 GPU 数据流</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">纵向看执行链；横向分清控制描述与用户数据</text>
+<text x="45" y="775" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="45" y="135" width="340" height="115" rx="14" fill="#f1f4f8" stroke="#cbd6e3"/>
+<rect x="45" y="135" width="5" height="115" rx="2" fill="#6b7d93" stroke="none"/>
+<text x="64" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#6b7d93" text-anchor="start">用户层</text>
+<text x="64" y="196" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">ncclAllReduce / ncclSend / ncclRecv</text>
+<text x="64" y="222" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">每个 rank 有自己的 comm 与 stream</text>
+<rect x="45" y="295" width="340" height="145" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="45" y="295" width="5" height="145" rx="2" fill="#3265c6" stroke="none"/>
+<text x="64" y="326" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Host：组织与提交</text>
+<text x="64" y="356" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Group → Task → 选型 / 连接</text>
+<text x="64" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Planner → Work / Batch / Plan</text>
+<text x="64" y="408" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">enqueue.cc · group.cc</text>
+<path d="M 215 250 L 215 295" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="485" width="340" height="135" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="45" y="485" width="5" height="135" rx="2" fill="#087f78" stroke="none"/>
+<text x="64" y="516" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">Device：执行与同步</text>
+<text x="64" y="546" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">kernel → Batch → 算法 / sendrecv</text>
+<text x="64" y="572" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Primitives → 协议 → 访存 / 归约</text>
+<text x="64" y="598" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">common.h · all_reduce.h · sendrecv.h</text>
+<path d="M 215 440 L 215 485" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="445" y="295" width="300" height="145" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="445" y="295" width="5" height="145" rx="2" fill="#7656b3" stroke="none"/>
+<text x="464" y="326" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">控制描述</text>
+<text x="464" y="356" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Work：地址、大小、分片、参数</text>
+<text x="464" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Batch：函数与 Work 索引</text>
+<text x="464" y="408" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">不是用户 payload 的副本</text>
+<path d="M 385 365 L 445 365" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 595 440 L 595 485" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="445" y="485" width="300" height="135" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="445" y="485" width="5" height="135" rx="2" fill="#7656b3" stroke="none"/>
+<text x="464" y="516" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">设备可读状态</text>
+<text x="464" y="546" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Args / FIFO / Persistent</text>
+<text x="464" y="572" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">comm / channel / peer connection</text>
+<text x="464" y="598" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">head / tail / step</text>
+<path d="M 445 550 L 385 550" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="805" y="295" width="350" height="145" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="805" y="295" width="5" height="145" rx="2" fill="#3265c6" stroke="none"/>
+<text x="824" y="326" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">按需参与的 CPU Proxy</text>
+<text x="824" y="356" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">连接与注册服务</text>
+<text x="824" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">需要 progress 的 transport 操作</text>
+<text x="824" y="408" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">不在 CPU 上执行 GPU reduction</text>
+<path d="M 745 365 L 805 365" fill="none" stroke="#6b7d93" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="805" y="485" width="350" height="135" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="805" y="485" width="5" height="135" rx="2" fill="#087f78" stroke="none"/>
+<text x="824" y="516" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">真实数据路径</text>
+<text x="824" y="546" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">GPU 用户 buffer ↔ 对端 GPU</text>
+<text x="824" y="572" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">直连 P2P / SHM / NET 等承载</text>
+<text x="824" y="598" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">SM / CE / NIC 的职责按分支确认</text>
+<path d="M 745 550 L 805 550" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 980 440 L 980 485" fill="none" stroke="#6b7d93" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="45" y="665" width="1110" height="72" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="45" y="665" width="5" height="72" rx="2" fill="#ba6919" stroke="none"/>
+<text x="64" y="696" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">完成边界：API 返回 ≠ GPU 完成；后续消费依赖 stream 顺序或显式同步</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="05  同一个 API 层，可能通向不同执行家族">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">05  同一个 API 层，可能通向不同执行家族</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">集合语义与实现路径分开判断；方框不是每项操作必经的阶段</text>
+<text x="45" y="825" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="380" y="135" width="440" height="75" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="380" y="135" width="5" height="75" rx="2" fill="#3265c6" stroke="none"/>
+<text x="399" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">ncclEnqueueCheck → taskAppend</text>
+<rect x="45" y="280" width="330" height="140" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="45" y="280" width="5" height="140" rx="2" fill="#3265c6" stroke="none"/>
+<text x="64" y="311" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Send / Recv</text>
+<text x="64" y="341" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">p2pTaskAppend</text>
+<text x="64" y="367" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">按 peer 的 send / recv Queue</text>
+<text x="64" y="393" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">随后 scheduleP2pTasksToPlan</text>
+<rect x="435" y="280" width="330" height="140" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="435" y="280" width="5" height="140" rx="2" fill="#3265c6" stroke="none"/>
+<text x="454" y="311" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">普通集合通信入口</text>
+<text x="454" y="341" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">检查空输入 / 单 rank</text>
+<text x="454" y="367" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">检查 CE 能力与请求策略</text>
+<text x="454" y="393" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">否则进入 kernel-based 路径</text>
+<rect x="825" y="280" width="330" height="140" rx="14" fill="#f1f4f8" stroke="#cbd6e3"/>
+<rect x="825" y="280" width="5" height="140" rx="2" fill="#6b7d93" stroke="none"/>
+<text x="844" y="311" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#6b7d93" text-anchor="start">RMA / CE 等分支</text>
+<text x="844" y="341" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">PutSignal / Signal / WaitSignal</text>
+<text x="844" y="367" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">CE collective 有专用计划与发射</text>
+<text x="844" y="393" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">本篇仅标出入口边界</text>
+<path d="M 600 210 V 245 H 210 V 280" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 600 210 L 600 280" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 600 210 V 245 H 990 V 280" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="480" width="330" height="140" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="45" y="480" width="5" height="140" rx="2" fill="#087f78" stroke="none"/>
+<text x="64" y="511" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">SendRecv 执行</text>
+<text x="64" y="541" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">字节化 WorkP2p</text>
+<text x="64" y="567" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">按 channel 分段、按 warp 分工</text>
+<text x="64" y="593" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">每方向选择 LL 或 Simple</text>
+<path d="M 210 420 L 210 480" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="435" y="480" width="330" height="140" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="435" y="480" width="5" height="140" rx="2" fill="#087f78" stroke="none"/>
+<text x="454" y="511" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">Legacy collective</text>
+<text x="454" y="541" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">collTaskAppend → 准备与选型</text>
+<text x="454" y="567" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">WorkColl → Batch → RunWorkColl</text>
+<text x="454" y="593" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Ring / Tree / NVLS 等</text>
+<path d="M 600 420 L 600 480" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="825" y="480" width="330" height="140" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="825" y="480" width="5" height="140" rx="2" fill="#7656b3" stroke="none"/>
+<text x="844" y="511" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">Symmetric collective</text>
+<text x="844" y="541" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">ncclMakeSymmetricTaskList</text>
+<text x="844" y="567" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">专用 scheduler / 参数 / kernel</text>
+<text x="844" y="593" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">不满足条件时回退 legacy</text>
+<path d="M 765 350 H 795 V 460 H 990 V 480" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 825 585 H 765" fill="none" stroke="#6b7d93" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="45" y="680" width="1110" height="95" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="45" y="680" width="5" height="95" rx="2" fill="#ba6919" stroke="none"/>
+<text x="64" y="711" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">AllToAll / Gather / Scatter：kernel-based 分支可展开成 p2pTaskAppend</text>
+<text x="64" y="741" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">所以“集合通信 API”并不保证进入 WorkColl；实际入口与能力分支必须从源码逐项核对。</text>
+</svg>

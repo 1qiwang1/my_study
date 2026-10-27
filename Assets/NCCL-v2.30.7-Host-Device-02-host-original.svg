@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="02  Host 六层阅读地图">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">02  Host 六层阅读地图</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">先建立长期通信能力，再为每一轮请求构造可执行计划</text>
+<text x="45" y="825" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="45" y="140" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">① 公共接口 / 参数</text>
+<text x="65" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">collectives.cc · nccl.h.in</text>
+<text x="710" y="189" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">用户操作 → ncclInfo</text>
+<path d="M 600 224 L 600 242" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="242" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="273" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">② 初始化 / 拓扑 / 连接</text>
+<text x="65" y="303" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">init.cc · bootstrap.cc · graph/ · transport/</text>
+<text x="710" y="291" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">rank / channel / peer 能力与连接</text>
+<path d="M 600 326 L 600 344" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="344" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="375" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">③ 请求收集 / Group</text>
+<text x="65" y="405" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">group.cc · group.h · taskAppend</text>
+<text x="710" y="393" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">ncclTaskColl / ncclTaskP2p</text>
+<path d="M 600 428 L 600 446" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="446" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="477" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">④ 选型 / 注册 / 规划</text>
+<text x="65" y="507" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">enqueue.cc · scheduler/ · register/</text>
+<text x="710" y="495" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">算法 / 协议 / Work / Batch / Plan</text>
+<path d="M 600 530 L 600 548" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="548" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="579" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">⑤ 提交 / 后台推进</text>
+<text x="65" y="609" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">doLaunches · ncclLaunchKernel · proxy.cc</text>
+<text x="710" y="597" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">CUDA launch + 可选 Proxy ops</text>
+<path d="M 600 632 L 600 650" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="650" width="1110" height="84" rx="14" fill="white" stroke="#cbd6e3"/>
+<text x="65" y="681" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">⑥ 完成 / 资源回收</text>
+<text x="65" y="711" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">ncclLaunchFinish · reclaimPlan · init.cc</text>
+<text x="710" y="699" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">stream 依赖 / FIFO 复用 / comm 释放</text>
+<text x="55" y="785" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#526780" text-anchor="start">初始化不是每个 API 都重做；runtimeConn / 首次 peer 使用可能把连接延后至本轮准备阶段。</text>
+</svg>

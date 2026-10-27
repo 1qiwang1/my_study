@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="930" viewBox="0 0 1200 930" role="img" aria-label="09  Send / Recv：两端各自规划，设备协议相遇">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">09  Send / Recv：两端各自规划，设备协议相遇</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">示例：rank 0 → rank 1，16 个 FP32 = 64 字节；非 self、非注册 Simple 分支</text>
+<text x="45" y="905" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="55" y="140" width="490" height="72" rx="14" fill="#f1f4f8" stroke="#cbd6e3"/>
+<rect x="55" y="140" width="5" height="72" rx="2" fill="#6b7d93" stroke="none"/>
+<text x="74" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#6b7d93" text-anchor="start">rank 0 / 发送侧</text>
+<rect x="655" y="140" width="490" height="72" rx="14" fill="#f1f4f8" stroke="#cbd6e3"/>
+<rect x="655" y="140" width="5" height="72" rx="2" fill="#6b7d93" stroke="none"/>
+<text x="674" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#6b7d93" text-anchor="start">rank 1 / 接收侧</text>
+<rect x="55" y="250" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="55" y="250" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="74" y="281" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">ncclSend → p2pTaskAppend</text>
+<rect x="655" y="250" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="655" y="250" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="674" y="281" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">ncclRecv → p2pTaskAppend</text>
+<path d="M 300 315 L 300 333" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 900 315 L 900 333" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="55" y="333" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="55" y="333" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="74" y="364" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">peers[1].sendQueue：64 B</text>
+<rect x="655" y="333" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="655" y="333" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="674" y="364" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">peers[0].recvQueue：64 B</text>
+<path d="M 300 398 L 300 416" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 900 398 L 900 416" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="55" y="416" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="55" y="416" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="74" y="447" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">scheduleP2pTasksToPlan</text>
+<rect x="655" y="416" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="655" y="416" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="674" y="447" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">scheduleP2pTasksToPlan</text>
+<path d="M 300 481 L 300 499" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 900 481 L 900 499" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="55" y="499" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="55" y="499" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="74" y="530" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">WorkP2p：nSendChannels = 1</text>
+<rect x="655" y="499" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="655" y="499" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="674" y="530" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">WorkP2p：nRecvChannels = 1</text>
+<path d="M 300 564 L 300 582" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 900 564 L 900 582" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="55" y="582" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="55" y="582" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="74" y="613" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">Batch / launch / channel 分段</text>
+<rect x="655" y="582" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="655" y="582" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="674" y="613" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">Batch / launch / channel 分段</text>
+<path d="M 300 647 L 300 665" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 900 647 L 900 665" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="55" y="665" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="55" y="665" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="74" y="696" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">runSend → directSend</text>
+<rect x="655" y="665" width="490" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="655" y="665" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="674" y="696" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">runRecv → directRecv</text>
+<path d="M 545 700 L 655 700" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="558" y="674" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#526780" text-anchor="start">数据 / tail</text>
+<path d="M 655 745 L 545 745" fill="none" stroke="#6b7d93" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="558" y="774" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#526780" text-anchor="start">head credit</text>
+<rect x="55" y="815" width="1090" height="70" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="55" y="815" width="5" height="70" rx="2" fill="#ba6919" stroke="none"/>
+<text x="74" y="846" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">Work 内可同时有 send 与 recv，且 peer 可不同；一个 Batch 的多个 Work 可分 warp 并发。</text>
+</svg>

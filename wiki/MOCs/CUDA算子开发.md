@@ -23,6 +23,7 @@ updated: 2026-10-18
 
 ## 按问题查找
 
+- NCCL 的 Host/Device 分别有哪些层、collective 与 P2P 怎么接起来：[[output/技术报告/NCCL-v2.30.7源码全景-Host与Device分层及通信执行链]] → [[wiki/concepts/通信/NCCL AllReduce 源码执行链]]；同版 Group 并批细节再读 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]。
 - 结果不对/偶发错误：先看 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]]、[[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]]；多轮后出错查 [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]]，跨卡查 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]]。不要用volatile替代同步，术语见 [[wiki/MOCs/通信#术语与检索入口]]。
 - 时间异常/优化没有收益：[[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]] → [[wiki/concepts/算子/Roofline 模型]] → 同负载baseline与计数器。
 - AllReduce慢：[[wiki/concepts/通信/NCCL 实验能力前置检查]] → [[wiki/concepts/通信/nccl-tests AllReduce 端到端流程]] → [[wiki/concepts/通信/NCCL 算法与协议]]。

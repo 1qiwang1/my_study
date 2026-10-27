@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-label="07  Simple：等待、搬运、发布与返还 credit">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">07  Simple：等待、搬运、发布与返还 credit</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">普通 FIFO 模式的机制图；direct / 注册 / 网络分支会改变数据地址</text>
+<text x="45" y="855" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="45" y="140" width="330" height="120" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="45" y="140" width="5" height="120" rx="2" fill="#087f78" stroke="none"/>
+<text x="64" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">发送方 GPU</text>
+<text x="64" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">WaitSend：检查 head credit</text>
+<text x="64" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">workers：写入对端可见数据</text>
+<text x="64" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">PostSend：发布 tail</text>
+<rect x="435" y="140" width="330" height="120" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="435" y="140" width="5" height="120" rx="2" fill="#7656b3" stroke="none"/>
+<text x="454" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">连接 FIFO 的一个 slot</text>
+<text x="454" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">slot = step % 8</text>
+<text x="454" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">数据 buffer 与进度计数分离</text>
+<text x="454" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">head / tail 为单调 step</text>
+<rect x="825" y="140" width="330" height="120" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="825" y="140" width="5" height="120" rx="2" fill="#087f78" stroke="none"/>
+<text x="844" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">接收方 GPU</text>
+<text x="844" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">WaitRecv：轮询 tail</text>
+<text x="844" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">workers：读取 / 归约 / 写输出</text>
+<text x="844" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">PostRecv：返还 head credit</text>
+<path d="M 375 205 L 435 205" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 765 205 L 825 205" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="145" y="310" width="910" height="85" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="145" y="310" width="5" height="85" rx="2" fill="#ba6919" stroke="none"/>
+<text x="164" y="341" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">① 等待可覆盖 slot</text>
+<text x="164" y="371" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">head + 8 ≥ step + StepPerSlice</text>
+<path d="M 600 395 L 600 415" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="145" y="415" width="910" height="85" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="145" y="415" width="5" height="85" rx="2" fill="#ba6919" stroke="none"/>
+<text x="164" y="446" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">② 写数据与协作同步</text>
+<text x="164" y="476" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">waitPeer → subBarrier → reduceCopy → barrier</text>
+<path d="M 600 500 L 600 520" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="145" y="520" width="910" height="85" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="145" y="520" width="5" height="85" rx="2" fill="#ba6919" stroke="none"/>
+<text x="164" y="551" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">③ 发布数据就绪</text>
+<text x="164" y="581" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">发送 postPeer：按条件 fence_acq_rel_sys，再写 tail</text>
+<path d="M 600 605 L 600 625" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="145" y="625" width="910" height="85" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="145" y="625" width="5" height="85" rx="2" fill="#ba6919" stroke="none"/>
+<text x="164" y="656" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">④ 消费并返还空间</text>
+<text x="164" y="686" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#172b45" text-anchor="start">接收完成本 slice 后更新 head；下一轮才可覆盖</text>
+<text x="55" y="775" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#526780" text-anchor="start">这是当前代码的具体协议：普通 loadStepValue 使用 volatile load；不能改写为通用 acquire-load 证明。</text>
+<text x="55" y="808" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#526780" text-anchor="start">LL / LL128 使用数据内 flag 与各自流水，不直接套用这张 Simple 图。</text>
+</svg>

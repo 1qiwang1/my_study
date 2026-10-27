@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="06  描述结构不等于 payload：一份 Work 可供多个 channel 使用">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">06  描述结构不等于 payload：一份 Work 可供多个 channel 使用</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">上半部是控制描述；下半部才是用户数组与通信缓冲</text>
+<text x="45" y="825" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="45" y="140" width="325" height="135" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="45" y="140" width="5" height="135" rx="2" fill="#3265c6" stroke="none"/>
+<text x="64" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Host Task</text>
+<text x="64" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">ncclTaskColl / ncclTaskP2p</text>
+<text x="64" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">保存操作、地址、count、peer</text>
+<text x="64" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">comm 内的请求队列</text>
+<rect x="430" y="140" width="325" height="135" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="430" y="140" width="5" height="135" rx="2" fill="#3265c6" stroke="none"/>
+<text x="449" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">KernelPlan</text>
+<text x="449" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">kernelFn / channelMask</text>
+<text x="449" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Batch + Work + 可选 Proxy ops</text>
+<text x="449" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">普通分支对应一次 launch</text>
+<path d="M 370 205 L 430 205" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="815" y="140" width="340" height="135" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="815" y="140" width="5" height="135" rx="2" fill="#7656b3" stroke="none"/>
+<text x="834" y="171" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">Kernel args</text>
+<text x="834" y="201" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">comm 指针 / channelMask</text>
+<text x="834" y="227" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">batches[] 紧随固定头</text>
+<text x="834" y="253" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Work 可内联或放外部缓冲</text>
+<path d="M 755 205 L 815 205" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="345" width="325" height="135" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="45" y="345" width="5" height="135" rx="2" fill="#7656b3" stroke="none"/>
+<text x="64" y="376" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">channel 0 的 Batch</text>
+<text x="64" y="406" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">funcId / workType / nextJump</text>
+<text x="64" y="432" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">offsetBase / offsetBitset</text>
+<text x="64" y="458" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">引用 Work W</text>
+<rect x="45" y="515" width="325" height="135" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="45" y="515" width="5" height="135" rx="2" fill="#7656b3" stroke="none"/>
+<text x="64" y="546" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">channel 1 的 Batch</text>
+<text x="64" y="576" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">属于 channel 1 的索引链</text>
+<text x="64" y="602" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">可引用同一份 Work W</text>
+<text x="64" y="628" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">按本 channel 计算自己的分片</text>
+<rect x="430" y="395" width="325" height="175" rx="14" fill="#f1edff" stroke="#cbd6e3"/>
+<rect x="430" y="395" width="5" height="175" rx="2" fill="#7656b3" stroke="none"/>
+<text x="449" y="426" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#7656b3" text-anchor="start">设备 Work W</text>
+<text x="449" y="456" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Coll：buffer、countLo/Mid/Hi</text>
+<text x="449" y="482" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">channelLo/Hi、chunkGrains</text>
+<text x="449" y="508" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">P2p：两方向地址 / 字节 / peer</text>
+<text x="449" y="534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">没有整块用户数据</text>
+<path d="M 370 410 H 400 V 440 H 430" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 370 580 H 400 V 520 H 430" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="815" y="345" width="340" height="135" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="815" y="345" width="5" height="135" rx="2" fill="#087f78" stroke="none"/>
+<text x="834" y="376" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">用户 send / recv buffer</text>
+<text x="834" y="406" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">算法中的 offset 以元素计</text>
+<text x="834" y="432" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">P2P Work 按字节计</text>
+<text x="834" y="458" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">用户负责满足 stream 生命周期</text>
+<rect x="815" y="515" width="340" height="135" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="815" y="515" width="5" height="135" rx="2" fill="#087f78" stroke="none"/>
+<text x="834" y="546" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">连接 / 协议 buffer</text>
+<text x="834" y="576" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">buffs[protocol] / head / tail</text>
+<text x="834" y="602" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">step % NCCL_STEPS 选择 slot</text>
+<text x="834" y="628" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">与 Work FIFO 是不同缓冲</text>
+<path d="M 755 450 H 785 V 410 H 815" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<path d="M 755 515 H 785 V 580 H 815" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<rect x="45" y="710" width="1110" height="72" rx="14" fill="#fff1df" stroke="#cbd6e3"/>
+<rect x="45" y="710" width="5" height="72" rx="2" fill="#ba6919" stroke="none"/>
+<text x="64" y="741" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#ba6919" text-anchor="start">三类生命周期：Host Plan 回收、Work 描述复用、用户数据消费完成，分别证明。</text>
+</svg>

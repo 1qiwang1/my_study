@@ -1,0 +1,281 @@
+{
+  "checked_at": "2026-10-27",
+  "repository": "https://github.com/NVIDIA/nccl",
+  "tag": "v2.30.7-1",
+  "commit": "73cf112295c33aee2b895f329f592f2a9b4b0f97",
+  "local_directory": "C:\\Users\\weicheng\\Downloads\\nccl-2.30.7-1",
+  "method": "Resolve official tag via GitHub API; compare UTF-8 text at resolved commit, normalizing CRLF; SHA256 of local and official bytes",
+  "scope": "Only listed files; no compilation, GPU run or whole-tree identity claim; report uses official copies for divergent files",
+  "files": [
+    {
+      "path": "makefiles/version.mk",
+      "sha256": "864402054d198aca186a1eefc75707c614de9ee6da49ff825850d9f598409884",
+      "official_sha256": "864402054d198aca186a1eefc75707c614de9ee6da49ff825850d9f598409884",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/collectives.cc",
+      "sha256": "1fae37af2d761c00ddca9b00fba97d36e903346b8ffebc685e5f4fd65921693c",
+      "official_sha256": "1fae37af2d761c00ddca9b00fba97d36e903346b8ffebc685e5f4fd65921693c",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/group.cc",
+      "sha256": "2acb6b9f250c83661c0fe838657e7b3c8fe923cecd7bc7ac3cbc66fef0806ed0",
+      "official_sha256": "2acb6b9f250c83661c0fe838657e7b3c8fe923cecd7bc7ac3cbc66fef0806ed0",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/enqueue.cc",
+      "sha256": "ff940fe5950e725566ee24f9b5bc5016ed126e60e99313aec3b3d558951f5567",
+      "official_sha256": "ff940fe5950e725566ee24f9b5bc5016ed126e60e99313aec3b3d558951f5567",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/init.cc",
+      "sha256": "f6f4089a4e5d768427de6c5b45352871cabf8d66c5751fb49de566ebd9296e3a",
+      "official_sha256": "f6f4089a4e5d768427de6c5b45352871cabf8d66c5751fb49de566ebd9296e3a",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/bootstrap.cc",
+      "sha256": "5caeb14e870c497b0ac6d94cbabbe570727ac49c2016a5f91af7b689e29ac911",
+      "official_sha256": "5caeb14e870c497b0ac6d94cbabbe570727ac49c2016a5f91af7b689e29ac911",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/transport.cc",
+      "sha256": "c0c7f791ac663c888816904515a43137120f773882a713e9c77392d3db876eee",
+      "official_sha256": "c0c7f791ac663c888816904515a43137120f773882a713e9c77392d3db876eee",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/proxy.cc",
+      "sha256": "e594f7b1dd148f060e3e8bdb4bdc09066133fa02926237172cfed5adb50f3fdf",
+      "official_sha256": "e594f7b1dd148f060e3e8bdb4bdc09066133fa02926237172cfed5adb50f3fdf",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/sym_kernels.cc",
+      "sha256": "01d57d90dfdb806575275043c7fec8f1af3f631e36fc40048c058b1f4ae65579",
+      "official_sha256": "01d57d90dfdb806575275043c7fec8f1af3f631e36fc40048c058b1f4ae65579",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/ce_coll.cc",
+      "sha256": "fa08c1d32e568b92e8a0a11f601c45d1336c7e85cb00666504c22ca967f9a6b7",
+      "official_sha256": "fa08c1d32e568b92e8a0a11f601c45d1336c7e85cb00666504c22ca967f9a6b7",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/graph/topo.cc",
+      "sha256": "8790f01c14d48a8717064c63710a09153be11721764b067b90280e4278f85300",
+      "official_sha256": "8790f01c14d48a8717064c63710a09153be11721764b067b90280e4278f85300",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/graph/search.cc",
+      "sha256": "0d721f23160b6fcb667cffd658b3cc9f7cc4583699f17d3671bcf74493070959",
+      "official_sha256": "0d721f23160b6fcb667cffd658b3cc9f7cc4583699f17d3671bcf74493070959",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/graph/connect.cc",
+      "sha256": "18e018c7b9f62f7805954911ef8f7260ccd061c597c9a89ef3f474fcc10a520c",
+      "official_sha256": "18e018c7b9f62f7805954911ef8f7260ccd061c597c9a89ef3f474fcc10a520c",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/graph/tuning.cc",
+      "sha256": "e149d1cbaf73a0799de2cae0f765eff4f00ac04ac73d7fd09d7d62158241a119",
+      "official_sha256": "e149d1cbaf73a0799de2cae0f765eff4f00ac04ac73d7fd09d7d62158241a119",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/transport/p2p.cc",
+      "sha256": "eb895b6117adad0e681cd786a6e0550d942c150597c73ff286c3400b41732fbd",
+      "official_sha256": "eb895b6117adad0e681cd786a6e0550d942c150597c73ff286c3400b41732fbd",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/comm.h",
+      "sha256": "8755d17babae1d53c8a027a4df36f13111d90fe57e4fd56acf999fa3b080905c",
+      "official_sha256": "8755d17babae1d53c8a027a4df36f13111d90fe57e4fd56acf999fa3b080905c",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/device.h",
+      "sha256": "29bb1cc3e79d94bfec2fda0baf4744c6c802001b1e42a1ef5affb70cfc7b7910",
+      "official_sha256": "29bb1cc3e79d94bfec2fda0baf4744c6c802001b1e42a1ef5affb70cfc7b7910",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/group.h",
+      "sha256": "5b32a38ce867792aea351db2502ed14e0e6a4ec66d0960b4c3e5434a944d78a3",
+      "official_sha256": "5b32a38ce867792aea351db2502ed14e0e6a4ec66d0960b4c3e5434a944d78a3",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/Makefile",
+      "sha256": "c34204ed8bfdce75cd4972659ba8c1c3462c464667a0038a3d96b8d3285e3464",
+      "official_sha256": "c34204ed8bfdce75cd4972659ba8c1c3462c464667a0038a3d96b8d3285e3464",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/generate.py",
+      "sha256": "dd191b81f3c9b605f42b2e81b3647e608d8acda61bdc3716baf4bcbeb908f467",
+      "official_sha256": "dd191b81f3c9b605f42b2e81b3647e608d8acda61bdc3716baf4bcbeb908f467",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/common.cu",
+      "sha256": "c320ea47354a6f22f4586b5224ae3027bb947e9b6016479384edfb2c1d31f33d",
+      "official_sha256": "c320ea47354a6f22f4586b5224ae3027bb947e9b6016479384edfb2c1d31f33d",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/common.h",
+      "sha256": "bad161fcce5d35a9e66a52093f5fe581e7b6671d034eb2dde6ef061c654eea6a",
+      "official_sha256": "bad161fcce5d35a9e66a52093f5fe581e7b6671d034eb2dde6ef061c654eea6a",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/common_kernel.h",
+      "sha256": "8737463d6dcc4b05dc976b81e338a5a2794de02574546d7d0aeb307a3564aa93",
+      "official_sha256": "8737463d6dcc4b05dc976b81e338a5a2794de02574546d7d0aeb307a3564aa93",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/all_reduce.h",
+      "sha256": "bfb84015f985be9ee398e82082eaaa80a095f8636b83f1a0170ec9ceba2e68a7",
+      "official_sha256": "bfb84015f985be9ee398e82082eaaa80a095f8636b83f1a0170ec9ceba2e68a7",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/sendrecv.h",
+      "sha256": "0a08c6219c9f04f869a5c32abc83fdcfcd41d0f2f68eb59962c780916a6574e3",
+      "official_sha256": "0a08c6219c9f04f869a5c32abc83fdcfcd41d0f2f68eb59962c780916a6574e3",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/primitives.h",
+      "sha256": "bf755b98acb04ca40f63325cadfbf0c452ab6c4257082ecab3ec01f6891b7219",
+      "official_sha256": "bf755b98acb04ca40f63325cadfbf0c452ab6c4257082ecab3ec01f6891b7219",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_simple.h",
+      "sha256": "83198f6e71d2a827d5a79af5e74dd790db741f3a616a71a70091a672dde307d8",
+      "official_sha256": "83198f6e71d2a827d5a79af5e74dd790db741f3a616a71a70091a672dde307d8",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_ll.h",
+      "sha256": "525bcae4b48eece46e497cb7eb7dc801b6818d229f69d9d56cbdb5a3fac21c34",
+      "official_sha256": "525bcae4b48eece46e497cb7eb7dc801b6818d229f69d9d56cbdb5a3fac21c34",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_ll128.h",
+      "sha256": "aa867528019292376146fac18a1b1a88bfb388a339a6abd2bb07c9f2750c16e3",
+      "official_sha256": "aa867528019292376146fac18a1b1a88bfb388a339a6abd2bb07c9f2750c16e3",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/reduce_kernel.h",
+      "sha256": "f3c45fc1f5abce6fee94bfd949ae8562b1595919fc62fe76ee97f8d14abd5b19",
+      "official_sha256": "f3c45fc1f5abce6fee94bfd949ae8562b1595919fc62fe76ee97f8d14abd5b19",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/op128.h",
+      "sha256": "cfa9f3bc8af6354d795ba2c5aa1aade6180c54801ddcf4b34764921e59cacb49",
+      "official_sha256": "cfa9f3bc8af6354d795ba2c5aa1aade6180c54801ddcf4b34764921e59cacb49",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/symmetric/kernel.cuh",
+      "sha256": "1b11b954df7045e26810c1ab165489c783988c2a6c3979e86e2314162063d052",
+      "official_sha256": "1b11b954df7045e26810c1ab165489c783988c2a6c3979e86e2314162063d052",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "sha256": "84919dad8200dab4985d78373f26b2f6010932e95cd32deeff01ce75935bf89b",
+      "official_sha256": "84919dad8200dab4985d78373f26b2f6010932e95cd32deeff01ce75935bf89b",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/comm.h",
+      "sha256": "f63b256c4fe3e59285babbb69f4be630aaea8ef3f83ad67614c98d33cadc6cbe",
+      "official_sha256": "f63b256c4fe3e59285babbb69f4be630aaea8ef3f83ad67614c98d33cadc6cbe",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/ptr.h",
+      "sha256": "ff3ce164f4b03e08bbb05225a4459fc098c59aa4a69fc521c3208326c7841a62",
+      "official_sha256": "ff3ce164f4b03e08bbb05225a4459fc098c59aa4a69fc521c3208326c7841a62",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/lsa_barrier.h",
+      "sha256": "caf293bc14a631787efa5e1e5263d4c2111545d62d2b9a1313c31002f4abb49d",
+      "official_sha256": "caf293bc14a631787efa5e1e5263d4c2111545d62d2b9a1313c31002f4abb49d",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/dev_runtime.cc",
+      "sha256": "d25e2ebfd730d884c8fb33aea9893fc1cf6f6dcd4b90b21f112646234645c9d2",
+      "official_sha256": "d25e2ebfd730d884c8fb33aea9893fc1cf6f6dcd4b90b21f112646234645c9d2",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/collectives.h",
+      "sha256": "79d74414c15db8d2c880e6f6cc0296c3d1c908a28096fdae8ae41fdd74c9e122",
+      "official_sha256": "79d74414c15db8d2c880e6f6cc0296c3d1c908a28096fdae8ae41fdd74c9e122",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/scheduler/symmetric_sched.cc",
+      "sha256": "88c8974582b2eca3b02f7379c030f348763e7909c6b9a456864b0d8f9c6d95d2",
+      "official_sha256": "88c8974582b2eca3b02f7379c030f348763e7909c6b9a456864b0d8f9c6d95d2",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/core.h",
+      "sha256": "66515b6e1db706e33333441414617b97c53f7bb9476bf529537ba4b327b23db6",
+      "official_sha256": "66515b6e1db706e33333441414617b97c53f7bb9476bf529537ba4b327b23db6",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device.h",
+      "sha256": "1afc5de19ef2b62109e8b700dc8d73c2f446d62b2824c24b20300998890da6b1",
+      "official_sha256": "1afc5de19ef2b62109e8b700dc8d73c2f446d62b2824c24b20300998890da6b1",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/nccl_device/core.cc",
+      "sha256": "531639b31950c87f519ab88fae2ea6d45df26f4f0fda140476576463f72a2a4a",
+      "official_sha256": "531639b31950c87f519ab88fae2ea6d45df26f4f0fda140476576463f72a2a4a",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/nccl_device/lsa_barrier.cc",
+      "sha256": "de0b53df1d4062100af0bbc25898525490f52d9b39f967a8adad082e2b1510c9",
+      "official_sha256": "de0b53df1d4062100af0bbc25898525490f52d9b39f967a8adad082e2b1510c9",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/impl/ptr__funcs.h",
+      "sha256": "c630c703a5f91da767d282fa947e8e2bb51ab5baec46d15930b8e3cd8b5ba603",
+      "official_sha256": "c630c703a5f91da767d282fa947e8e2bb51ab5baec46d15930b8e3cd8b5ba603",
+      "official_commit_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/devcomm/devcomm_v23000.cc",
+      "sha256": "6453a2fad236752e0c794c1e1983b44a7a18e6d0347180e651987455b3aa62db",
+      "official_sha256": "6453a2fad236752e0c794c1e1983b44a7a18e6d0347180e651987455b3aa62db",
+      "official_commit_equal_ignoring_crlf": true
+    }
+  ]
+}

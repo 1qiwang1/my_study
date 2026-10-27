@@ -9,9 +9,11 @@ tags: [AI-Infra, 通信, NCCL, 源码]
 aliases: [ncclAllReduce call chain, NCCL planner]
 status: active
 last_reviewed: 2026-09-03
+last_verified: 2026-10-27
 sources:
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/all_reduce.h
+  - https://github.com/NVIDIA/nccl/tree/73cf112295c33aee2b895f329f592f2a9b4b0f97
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/PDFs/NCCL.pdf
@@ -66,7 +68,7 @@ ncclAllReduce → ncclEnqueueCheck → taskAppend / collTaskAppend
 
 ## 固定版本的 Host / Device 分层与 P2P 对照
 
-详解与原始定位：[[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]]；[离线回顾页](../../../Assets/NCCL-Host-Device-v2.30.7-review.html)。本节依据官方 v2.30.7-1/73cf1122 静态核对（2026-11-04），不含 GPU 执行、性能或人工复习证据；旧 `last_reviewed` 保留。
+详解与原始定位：[[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]]；[离线回顾页](../../../Assets/NCCL-Host-Device-v2.30.7-review.html)。另见全景图解：[[output/技术报告/NCCL-v2.30.7源码全景-Host与Device分层及通信执行链]]。本节依据官方 v2.30.7-1/73cf1122 静态核对（2026-11-04），不含 GPU 执行、性能或人工复习证据；旧 `last_reviewed` 保留。
 
 Host 可按能力/连接、API/Group/Task、准备/选择、Plan 编排、上传/提交/生命周期阅读；Device 按生成入口、Channel/Batch 消费、算法或 P2P 执行器、协议 primitive、底层数据操作阅读。分层是本库解释框架，Transport 与可选 proxy 横贯两侧。
 
@@ -78,4 +80,4 @@ Host 可按能力/连接、API/Group/Task、准备/选择、Plan 编排、上传
 
 ## 待深挖(知识缺口)
 
-- 按 NCCL 新版本复核 symmetric scheduler、work batch 和 proxy op 的字段与源码位置。
+- v2.30.7 的普通路径静态层次已有上述报告；symmetric/CE/Graph 的完整执行追踪及目标硬件运行仍按 [[任务管理]] K09/K10 的边界推进。

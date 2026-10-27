@@ -1,0 +1,360 @@
+{
+  "evidence": "Constructed CPU model of the logical runRing schedule; not NCCL execution",
+  "source": "src/device/all_reduce.h:14-92 @ 73cf112295c33aee2b895f329f592f2a9b4b0f97",
+  "input_formula": "X_r[i] = 100*r + i + 1",
+  "count": 16,
+  "nRanks": 4,
+  "chunkCount_after_tail_adjustment": 4,
+  "inputs": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316
+    ]
+  ],
+  "primitive_schedule": [
+    [
+      {
+        "rank": 0,
+        "chunk": 3,
+        "first_value": 13,
+        "op": "directSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 0,
+        "first_value": 101,
+        "op": "directSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 1,
+        "first_value": 205,
+        "op": "directSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 2,
+        "first_value": 309,
+        "op": "directSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 2,
+        "first_value": 318,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 3,
+        "first_value": 126,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 0,
+        "first_value": 302,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 1,
+        "first_value": 510,
+        "op": "directRecvReduceDirectSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 1,
+        "first_value": 515,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 2,
+        "first_value": 427,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 3,
+        "first_value": 339,
+        "op": "directRecvReduceDirectSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 0,
+        "first_value": 603,
+        "op": "directRecvReduceDirectSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 0,
+        "first_value": 604,
+        "op": "directRecvReduceCopyDirectSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 1,
+        "first_value": 620,
+        "op": "directRecvReduceCopyDirectSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 2,
+        "first_value": 636,
+        "op": "directRecvReduceCopyDirectSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 3,
+        "first_value": 652,
+        "op": "directRecvReduceCopyDirectSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 3,
+        "first_value": 652,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 0,
+        "first_value": 604,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 1,
+        "first_value": 620,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 2,
+        "first_value": 636,
+        "op": "directRecvCopyDirectSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 2,
+        "first_value": 636,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 1,
+        "chunk": 3,
+        "first_value": 652,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 2,
+        "chunk": 0,
+        "first_value": 604,
+        "op": "directRecvCopyDirectSend"
+      },
+      {
+        "rank": 3,
+        "chunk": 1,
+        "first_value": 620,
+        "op": "directRecvCopyDirectSend"
+      }
+    ],
+    [
+      {
+        "rank": 0,
+        "chunk": 1,
+        "first_value": 620,
+        "op": "directRecv"
+      },
+      {
+        "rank": 1,
+        "chunk": 2,
+        "first_value": 636,
+        "op": "directRecv"
+      },
+      {
+        "rank": 2,
+        "chunk": 3,
+        "first_value": 652,
+        "op": "directRecv"
+      },
+      {
+        "rank": 3,
+        "chunk": 0,
+        "first_value": 604,
+        "op": "directRecv"
+      }
+    ]
+  ],
+  "expected": [
+    604,
+    608,
+    612,
+    616,
+    620,
+    624,
+    628,
+    632,
+    636,
+    640,
+    644,
+    648,
+    652,
+    656,
+    660,
+    664
+  ],
+  "outputs": [
+    [
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664
+    ],
+    [
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664
+    ],
+    [
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664
+    ],
+    [
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664
+    ]
+  ],
+  "primitive_calls_per_rank": 7,
+  "cross_edge_payloads_per_rank": 6
+}

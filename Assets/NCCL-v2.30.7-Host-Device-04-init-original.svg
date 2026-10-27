@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="04  初始化：把物理能力编译成逻辑通信结构">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7d93"/></marker></defs>
+<rect width="1200" height="100%" fill="#f8fafc"/>
+<rect x="38" y="36" width="6" height="55" rx="3" fill="#087f78"/>
+<text x="60" y="61" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172b45" text-anchor="start">04  初始化：把物理能力编译成逻辑通信结构</text>
+<text x="60" y="93" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#526780" text-anchor="start">箭头表示准备关系；省略内部并发 job 和非主线算法的完整握手</text>
+<text x="45" y="775" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#526780" text-anchor="start">NCCL 2.30.7-1 · 73cf1122  /  本库原创源码示意 · 非实测</text>
+<rect x="55" y="135" width="230" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="55" y="135" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="74" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">API / init</text>
+<path d="M 170 210 V 690" stroke="#cbd6e3" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="345" y="135" width="230" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="345" y="135" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="364" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Bootstrap / peers</text>
+<path d="M 460 210 V 690" stroke="#cbd6e3" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="635" y="135" width="230" height="65" rx="14" fill="#eaf1ff" stroke="#cbd6e3"/>
+<rect x="635" y="135" width="5" height="65" rx="2" fill="#3265c6" stroke="none"/>
+<text x="654" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#3265c6" text-anchor="start">Topology / transport</text>
+<path d="M 750 210 V 690" stroke="#cbd6e3" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="925" y="135" width="230" height="65" rx="14" fill="#e3f6f1" stroke="#cbd6e3"/>
+<rect x="925" y="135" width="5" height="65" rx="2" fill="#087f78" stroke="none"/>
+<text x="944" y="166" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" font-weight="650" fill="#087f78" text-anchor="start">GPU 状态</text>
+<path d="M 1040 210 V 690" stroke="#cbd6e3" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M 170 250 L 460 250" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="65" y="234" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">交换 rank / host / device 信息</text>
+<path d="M 460 325 L 750 325" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="65" y="309" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">全局信息 → 拓扑与路径计算</text>
+<path d="M 750 385 H 850 V 415 H 750" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="65" y="384" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">Ring / Tree 图 → channel / peer</text>
+<path d="M 750 475 L 1040 475" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="65" y="459" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">setup / connect → 设备连接信息</text>
+<path d="M 170 550 L 1040 550" fill="none" stroke="#6b7d93" stroke-width="2"  marker-end="url(#arr)"/>
+<text x="65" y="534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">devCommSetup：comm + channels</text>
+<path d="M 170 625 L 750 625" fill="none" stroke="#6b7d93" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="65" y="609" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#172b45" text-anchor="start">runtimeConn：需要时延后补连接</text>
+<rect x="55" y="710" width="1090" height="39" rx="14" fill="#fff1df" stroke="none"/>
+<text x="75" y="737" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#ba6919" text-anchor="start">逻辑 Ring 顺序由拓扑决定；示例中的 0 → 1 → 2 → 3 是显式设定。</text>
+</svg>
