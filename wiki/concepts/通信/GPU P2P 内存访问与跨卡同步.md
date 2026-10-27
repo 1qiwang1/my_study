@@ -8,8 +8,10 @@ status: active
 last_reviewed: 2026-08-21
 human_reviewed_at: null
 mastery: unassessed
-last_verified: 2026-10-18
+last_verified: 2026-10-27
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-support.html
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html
@@ -40,6 +42,12 @@ P2P可访问、原子作用域、发布顺序和缓冲回收是不同条件。�
 system scope不自动提供会合、异步传输完成或进展保证；同卡device scope还需注意同步域边界。`ready=e`只说明本代可读，不能说明消费者已读完；重复调用、双缓冲、epoch及多stream共享实例都必须明确回收/隔离协议。
 
 本次`last_verified`仅覆盖2026-10-18核对的官方原子作用域/内存类型条件与上述机制边界；没有重测Peer Access/IPC/VMM、vLLM实现或GPU通信性能。完整图解与验证方法见 [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。
+
+## 读写目标与scope分开判断
+
+GPU0用peer指针写GPU1接收区，是远程global store；GPU1轮询自己的接收区/本地inbox，是本地global load。两者都可能需要sys语义，因为scope覆盖通信参与者，地址决定物理目标。`.global`不等于“所有GPU”，`.local`是PTX每线程私有空间，不是“本卡显存”的简称。
+
+2026-10-27核验PTX scope/state-space与NCCL v2.30.7-1的pointer、LLA2A和LSA实现：peer store与本地polling地址来源明确，原子能力/分配/生命周期仍需现场检查；未重测P2P、IPC、VMM。完整正反例见 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] §3.1–3.2、§5.5–5.6、§7.4。
 
 ## 图示
 

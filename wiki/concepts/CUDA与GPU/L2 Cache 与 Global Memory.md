@@ -4,7 +4,10 @@ tags: [AI-Infra, CUDA, GPU, 内存层次]
 aliases: [L2 Cache 与 GMEM, GPU L2, Global Memory]
 status: active
 last_reviewed: 2026-08-24
+last_verified: 2026-10-27
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/data_ops.cuh
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/
   - Codex 对话：2026-08-24 AGxLL_R 的 L2/GMEM 数据路径确认
   - 本机 NCCL 2.30.7-1 源码（all_reduce.cuh、ll_a2a.h）
 ---
@@ -25,6 +28,12 @@ sources:
 
 - `loadPack` 读本 rank input global address，可命中本地 L2，否则从 HBM 取数。
 - `bcast` 写 peer LL slot global address；`recvReduce` 轮询本 rank LL slot，通常从本 GPU L2 观察 peer 到达，不是去发送 rank 的 L2 轮询。
+
+## 缓存策略与同步保证的边界
+
+PTX cache operator是性能提示，不改变内存一致性行为；`.cg/.cs/.cv`不能代替acquire/release。`.cv`对规范所述system-memory地址的行为，不是让所有peer显存缓存统一失效。PTX向量访存按scalar元素操作建模，16 B向量指令不自动提供16 B原子快照。
+
+本卡既有H20路径解释不能用作任意一次访问已经命中L2或写回HBM的证据；需要同轮计数器/trace核验。2026-10-27只核对上述PTX规范与NCCL symmetric data_ops中streaming/default缓存策略的静态区别，未测cache或延迟。例子与限制见 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] §3.5、§5.1、§7.5。
 
 ## 与其他概念的关系
 

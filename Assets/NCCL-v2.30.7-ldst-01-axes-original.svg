@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="01  一次访存，要分别回答六个问题">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#526e83" stroke-width="1.5"/></marker></defs>
+<rect width="1280" height="760" fill="#f7fafc"/>
+<text x="45" y="55" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="29" font-weight="700" fill="#18324b">01  一次访存，要分别回答六个问题</text>
+<text x="45" y="91" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#516b82">后缀描述不同维度；物理归属需要结合指针映射判断</text>
+<text x="45" y="736" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="15" font-weight="400" fill="#516b82">本库原创语义示意 · NCCL 2.30.7-1 / 73cf1122 · 非硬件时序或实测</text>
+<rect x="45" y="125" width="1190" height="92" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="125" width="6" height="92" rx="3" fill="#2466b0"/>
+<text x="64" y="156" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">ld.acquire.sys.global.u64  value, [flag]</text>
+<text x="64" y="186" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">读标志值 → acquire 接收发布关系 → sys 覆盖参与者 → global 地址空间 → 64 bit</text>
+<rect x="45" y="255" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="255" width="6" height="145" rx="3" fill="#2466b0"/>
+<text x="64" y="286" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">① 地址与归属</text>
+<text x="64" y="316" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">[flag] 映射到哪里？</text>
+<text x="64" y="344" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">本 GPU / peer GPU / host</text>
+<rect x="450" y="255" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="450" y="255" width="6" height="145" rx="3" fill="#7751a7"/>
+<text x="469" y="286" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#7751a7">② 空间与宽度</text>
+<text x="469" y="316" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">.global + .u64</text>
+<text x="469" y="344" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">不是“访问所有 GPU”</text>
+<rect x="855" y="255" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="855" y="255" width="6" height="145" rx="3" fill="#087c70"/>
+<text x="874" y="286" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">③ 内存序</text>
+<text x="874" y="316" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">acquire / release / relaxed</text>
+<text x="874" y="344" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">哪些操作能建立因果关系？</text>
+<rect x="45" y="429" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="429" width="6" height="145" rx="3" fill="#2466b0"/>
+<text x="64" y="460" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">④ scope</text>
+<text x="64" y="490" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">cta / cluster / gpu / sys</text>
+<text x="64" y="518" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">哪些线程被相应保证覆盖？</text>
+<rect x="450" y="429" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="450" y="429" width="6" height="145" rx="3" fill="#b76518"/>
+<text x="469" y="460" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#b76518">⑤ 缓存与 proxy</text>
+<text x="469" y="490" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">cache hint / generic / async</text>
+<text x="469" y="518" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">缓存提示不替代同步</text>
+<rect x="855" y="429" width="380" height="145" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="855" y="429" width="6" height="145" rx="3" fill="#087c70"/>
+<text x="874" y="460" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">⑥ 生命周期</text>
+<text x="874" y="490" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">ready / done / epoch</text>
+<text x="874" y="518" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">可读、已消费、可覆盖分开</text>
+<rect x="45" y="628" width="1190" height="70" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="628" width="6" height="70" rx="3" fill="#b76518"/>
+<text x="64" y="659" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#b76518">读懂指令以后，还要检查：谁写 payload、谁通知、谁等待、谁归还槽位</text>
+</svg>

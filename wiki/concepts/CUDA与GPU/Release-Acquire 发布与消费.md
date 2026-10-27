@@ -8,8 +8,10 @@ aliases: [acquire-release, release-acquire, 发布消费内存序]
 last_reviewed: null
 human_reviewed_at: null
 mastery: unassessed
-last_verified: 2026-10-18
+last_verified: 2026-10-27
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_ll.h
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html
   - raw/PDFs/2609.36954v1.pdf
 ---
@@ -70,6 +72,14 @@ C: result = payload
 | 一名 leader 的 release 不自动发布其他线程的结果 | 先建立 worker→leader 依赖，再对外发布 | 官方语义的组合推导；Purlin §3.2 为论文实例，不是其全实现证明 |
 
 2026-10-18 核验范围：官方语义、Purlin 相关原文与本卡的条件化推导；无 CUDA 编译或 GPU 实测。自旋的进展和多 stream 并发不由本例证明。
+
+## PTX volatile、fence模式与NCCL协议的边界
+
+PTX 9.4将`ld/st.volatile`操作描述为system-scope relaxed加额外实现约束；这不是acquire/release，也不能把CUDA C++普通volatile对象视为atomic。`asm volatile`和`"memory"` clobber主要约束编译器，不能代替GPU fence。合法的release fence + relaxed原子store可以参与发布模式，但仍要通过实际的通知观察和匹配acquire/fence接通；fence单独不会通知或会合对方。
+
+NCCL传统LL与Device API LLA2A把data/flag或epoch放在协议line中，不能等同于“relaxed独立flag发布任意普通payload”。Simple还存在volatile polling与volatile数据加载配套的特殊实现，需核对完整路径和平台假设。
+
+2026-10-27核验范围：PTX §8.4.2、release/acquire patterns及NCCL v2.30.7-1相关实现；不是全协议证明或GPU实测。例子、限制与源码见 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] §3.4、§4、§5；原论文结论仍保留其2026-10-18范围。
 
 ## 6. 关联与自检
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="03  同一条 global load/store，目标可以在本卡或对端">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#526e83" stroke-width="1.5"/></marker></defs>
+<rect width="1280" height="760" fill="#f7fafc"/>
+<text x="45" y="55" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="29" font-weight="700" fill="#18324b">03  同一条 global load/store，目标可以在本卡或对端</text>
+<text x="45" y="91" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#516b82">这是地址与协议图；不声称某次访问命中 L2 或已写回 HBM</text>
+<text x="45" y="736" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="15" font-weight="400" fill="#516b82">本库原创语义示意 · NCCL 2.30.7-1 / 73cf1122 · 非硬件时序或实测</text>
+<rect x="45" y="135" width="540" height="480" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="135" width="6" height="480" rx="3" fill="#2466b0"/>
+<text x="64" y="166" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">GPU0：生产者 / 发起者</text>
+<rect x="695" y="135" width="540" height="480" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="695" y="135" width="6" height="480" rx="3" fill="#087c70"/>
+<text x="714" y="166" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">GPU1：消费者 / 分配拥有者</text>
+<rect x="80" y="220" width="470" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="80" y="220" width="6" height="130" rx="3" fill="#2466b0"/>
+<text x="99" y="251" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">① 本地 input</text>
+<text x="99" y="281" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">GPU0 SM → 自己的 global 地址</text>
+<text x="99" y="309" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">数据来源与 peer 指针无关</text>
+<rect x="730" y="220" width="470" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="730" y="220" width="6" height="130" rx="3" fill="#087c70"/>
+<text x="749" y="251" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">② 接收 payload</text>
+<text x="749" y="281" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">peerPayload 在 GPU0 的 VA 中可访问</text>
+<text x="749" y="309" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">物理 allocation 属 GPU1</text>
+<path d="M550,284 L730,284" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="560" y="252" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#2466b0">P2P store</text>
+<rect x="80" y="410" width="470" height="135" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="80" y="410" width="6" height="135" rx="3" fill="#b76518"/>
+<text x="99" y="441" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#b76518">③ ready 发布</text>
+<text x="99" y="471" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">GPU0 先完成所需 payload 写入</text>
+<text x="99" y="499" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">再对正确 flag 做 release</text>
+<rect x="730" y="410" width="470" height="135" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="730" y="410" width="6" height="135" rx="3" fill="#087c70"/>
+<text x="749" y="441" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">④ 本地轮询并消费</text>
+<text x="749" y="471" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">GPU1 acquire 观察本代 ready</text>
+<text x="749" y="499" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">然后读自己的接收 payload</text>
+<path d="M550,470 L730,470" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="564" y="441" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#b76518">sys 配对</text>
+<rect x="45" y="645" width="1190" height="65" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="645" width="6" height="65" rx="3" fill="#7751a7"/>
+<text x="64" y="676" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#7751a7">拉取变体：GPU1 也可以远程读 GPU0 的 input；轮询位置与 payload 归属要重新标注。</text>
+</svg>

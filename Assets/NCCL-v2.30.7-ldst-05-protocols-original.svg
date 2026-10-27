@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850" role="img" aria-label="05  NCCL 多类协议，不能只用一种 flag 模型解释">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#526e83" stroke-width="1.5"/></marker></defs>
+<rect width="1280" height="850" fill="#f7fafc"/>
+<text x="45" y="55" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="29" font-weight="700" fill="#18324b">05  NCCL 多类协议，不能只用一种 flag 模型解释</text>
+<text x="45" y="91" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#516b82">左到右读结构、操作、验证边界；所有布局均为源码导出的简化示意</text>
+<text x="45" y="826" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="15" font-weight="400" fill="#516b82">本库原创语义示意 · NCCL 2.30.7-1 / 73cf1122 · 非硬件时序或实测</text>
+<rect x="45" y="130" width="265" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="130" width="6" height="130" rx="3" fill="#2466b0"/>
+<text x="64" y="161" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">Simple</text>
+<text x="64" y="191" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">独立 payload</text>
+<text x="64" y="219" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">head / tail / step</text>
+<rect x="335" y="130" width="895" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="335" y="130" width="6" height="130" rx="3" fill="#2466b0"/>
+<text x="354" y="161" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#2466b0">workers copy/reduce → barrier</text>
+<text x="354" y="191" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">按条件 fence.sys → relaxed.sys 通知</text>
+<text x="354" y="219" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">普通 polling 使用 volatile；需连同数据读法分析</text>
+<path d="M310,195 L335,195" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="45" y="287" width="265" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="287" width="6" height="130" rx="3" fill="#087c70"/>
+<text x="64" y="318" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">传统 LL</text>
+<text x="64" y="348" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">16 B line：</text>
+<text x="64" y="376" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">D0 | F0 | D1 | F1</text>
+<rect x="335" y="287" width="895" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="335" y="287" width="6" height="130" rx="3" fill="#087c70"/>
+<text x="354" y="318" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#087c70">storeLL / readLL 使用 v4.u32</text>
+<text x="354" y="348" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">两个 flag 都匹配本代后消费寄存器数据</text>
+<text x="354" y="376" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">8 B 有效数据；不能推导整个 16 B 原子</text>
+<path d="M310,352 L335,352" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="45" y="444" width="265" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="444" width="6" height="130" rx="3" fill="#7751a7"/>
+<text x="64" y="475" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#7751a7">传统 LL128</text>
+<text x="64" y="505" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">128 B line：</text>
+<text x="64" y="533" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">120 B data + 8 B flag</text>
+<rect x="335" y="444" width="895" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="335" y="444" width="6" height="130" rx="3" fill="#7751a7"/>
+<text x="354" y="475" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#7751a7">load128 / store128；flagThread 检查</text>
+<text x="354" y="505" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">warp any 继续轮询；退出后重读</text>
+<text x="354" y="533" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">平台/拓扑选择受限；128 B 不是原子事务承诺</text>
+<path d="M310,509 L335,509" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="45" y="601" width="265" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="45" y="601" width="6" height="130" rx="3" fill="#b76518"/>
+<text x="64" y="632" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#b76518">Device API / LSA</text>
+<text x="64" y="662" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">LLA2A：data + epoch</text>
+<text x="64" y="690" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">LSA：inbox</text>
+<rect x="335" y="601" width="895" height="130" rx="12" fill="white" stroke="#cad7e2"/>
+<rect x="335" y="601" width="6" height="130" rx="3" fill="#b76518"/>
+<text x="354" y="632" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="21" font-weight="650" fill="#b76518">LLA2A 用 relaxed.sys 向量访存</text>
+<text x="354" y="662" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">LSA 用 release fence + relaxed 通知，acquire 等待</text>
+<text x="354" y="690" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="18" font-weight="400" fill="#18324b">内嵌标志协议与独立 payload 发布协议分开证明</text>
+<path d="M310,666 L335,666" stroke="#526e83" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,167 @@
+{
+  "checked_at": "2026-10-27",
+  "repository": "https://github.com/NVIDIA/nccl",
+  "tag": "v2.30.7-1",
+  "commit": "73cf112295c33aee2b895f329f592f2a9b4b0f97",
+  "local_directory": "C:\\Users\\weicheng\\Downloads\\nccl-2.30.7-1",
+  "scope": "Only listed files; official copies used for analysis; no compilation or GPU execution",
+  "files": [
+    {
+      "path": "src/device/op128.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/op128.h",
+      "sha256": "cfa9f3bc8af6354d795ba2c5aa1aade6180c54801ddcf4b34764921e59cacb49",
+      "local_sha256": "cfa9f3bc8af6354d795ba2c5aa1aade6180c54801ddcf4b34764921e59cacb49",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/common_kernel.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common_kernel.h",
+      "sha256": "8737463d6dcc4b05dc976b81e338a5a2794de02574546d7d0aeb307a3564aa93",
+      "local_sha256": "8737463d6dcc4b05dc976b81e338a5a2794de02574546d7d0aeb307a3564aa93",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_simple.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_simple.h",
+      "sha256": "83198f6e71d2a827d5a79af5e74dd790db741f3a616a71a70091a672dde307d8",
+      "local_sha256": "83198f6e71d2a827d5a79af5e74dd790db741f3a616a71a70091a672dde307d8",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_ll.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_ll.h",
+      "sha256": "525bcae4b48eece46e497cb7eb7dc801b6818d229f69d9d56cbdb5a3fac21c34",
+      "local_sha256": "525bcae4b48eece46e497cb7eb7dc801b6818d229f69d9d56cbdb5a3fac21c34",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/prims_ll128.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_ll128.h",
+      "sha256": "aa867528019292376146fac18a1b1a88bfb388a339a6abd2bb07c9f2750c16e3",
+      "local_sha256": "aa867528019292376146fac18a1b1a88bfb388a339a6abd2bb07c9f2750c16e3",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh",
+      "sha256": "84919dad8200dab4985d78373f26b2f6010932e95cd32deeff01ce75935bf89b",
+      "local_sha256": "84919dad8200dab4985d78373f26b2f6010932e95cd32deeff01ce75935bf89b",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/symmetric/primitives.cuh",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/primitives.cuh",
+      "sha256": "77844a98d66261447419d7408c4b2a972cddee50ce600e67ecc962bee16d7f79",
+      "local_sha256": "77844a98d66261447419d7408c4b2a972cddee50ce600e67ecc962bee16d7f79",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/device/symmetric/data_ops.cuh",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/data_ops.cuh",
+      "sha256": "40e2cefcfd348e24a0a30ff033e59feee31a676ea3eae1921f69c1f67ff4939e",
+      "local_sha256": "40e2cefcfd348e24a0a30ff033e59feee31a676ea3eae1921f69c1f67ff4939e",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/impl/lsa_barrier__funcs.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/lsa_barrier__funcs.h",
+      "sha256": "f5d6a8bfb84793736096e184ea30ae6d4775dff96703913b84599ea50716b2a5",
+      "local_sha256": "f5d6a8bfb84793736096e184ea30ae6d4775dff96703913b84599ea50716b2a5",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/impl/multimem__funcs.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/multimem__funcs.h",
+      "sha256": "04db30efd5d5754ae73f87715aa2128c5d41d500f48526a77bfc9ba935eeccd8",
+      "local_sha256": "04db30efd5d5754ae73f87715aa2128c5d41d500f48526a77bfc9ba935eeccd8",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/impl/ptr__funcs.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ptr__funcs.h",
+      "sha256": "c630c703a5f91da767d282fa947e8e2bb51ab5baec46d15930b8e3cd8b5ba603",
+      "local_sha256": "c630c703a5f91da767d282fa947e8e2bb51ab5baec46d15930b8e3cd8b5ba603",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/impl/ll_a2a__funcs.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h",
+      "sha256": "fff24ad5be5fb84a60864576a4ae861b34b066ad7796f6e684dfcb6fa4b34f7c",
+      "local_sha256": "fff24ad5be5fb84a60864576a4ae861b34b066ad7796f6e684dfcb6fa4b34f7c",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/utility.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/utility.h",
+      "sha256": "9e2761711b9cece027697819aac0bed9718bc024b7a4464b282ce612d4574818",
+      "local_sha256": "9e2761711b9cece027697819aac0bed9718bc024b7a4464b282ce612d4574818",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/nccl_device/lsa_barrier.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/lsa_barrier.h",
+      "sha256": "caf293bc14a631787efa5e1e5263d4c2111545d62d2b9a1313c31002f4abb49d",
+      "local_sha256": "caf293bc14a631787efa5e1e5263d4c2111545d62d2b9a1313c31002f4abb49d",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/include/device.h",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/device.h",
+      "sha256": "29bb1cc3e79d94bfec2fda0baf4744c6c802001b1e42a1ef5affb70cfc7b7910",
+      "local_sha256": "29bb1cc3e79d94bfec2fda0baf4744c6c802001b1e42a1ef5affb70cfc7b7910",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/transport/p2p.cc",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/transport/p2p.cc",
+      "sha256": "eb895b6117adad0e681cd786a6e0550d942c150597c73ff286c3400b41732fbd",
+      "local_sha256": "eb895b6117adad0e681cd786a6e0550d942c150597c73ff286c3400b41732fbd",
+      "local_equal_ignoring_crlf": true
+    },
+    {
+      "path": "src/graph/tuning.cc",
+      "url": "https://raw.githubusercontent.com/NVIDIA/nccl/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/graph/tuning.cc",
+      "sha256": "e149d1cbaf73a0799de2cae0f765eff4f00ac04ac73d7fd09d7d62158241a119",
+      "local_sha256": "e149d1cbaf73a0799de2cae0f765eff4f00ac04ac73d7fd09d7d62158241a119",
+      "local_equal_ignoring_crlf": true
+    }
+  ],
+  "documentation": {
+    "checked_at": "2026-10-27",
+    "ptx_version": "9.4",
+    "cuda_programming_guide_version": "13.4.2",
+    "pages": [
+      {
+        "name": "ptx",
+        "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/",
+        "bytes": 3928317,
+        "sha256": "f1e14ad07468e26bf3724e41be86f3a68ab7914bcf0fc9824a6ad31a1eb2ec26"
+      },
+      {
+        "name": "model",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html",
+        "bytes": 49191,
+        "sha256": "10dcd28e495b16943457d36b9172abdffc34b7d79a7e5a48dc74e1a4069f864b"
+      },
+      {
+        "name": "extensions",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html",
+        "bytes": 566799,
+        "sha256": "cd37a792590d1ad86bfa30942a4fa0bdc186a79965b143bf8fe6d27788e859b2"
+      },
+      {
+        "name": "domains",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/memory-sync-domains.html",
+        "bytes": 41239,
+        "sha256": "3237d78068f64b02c8a67a47cfb414712c981bb158f1997ca747c16c553433f9"
+      },
+      {
+        "name": "inline",
+        "url": "https://docs.nvidia.com/cuda/inline-ptx-assembly/",
+        "bytes": 68876,
+        "sha256": "126cceff21cfc5f6229d8f17965ea18ba5ab40659f25185d551949bb84d2bb59"
+      }
+    ]
+  },
+  "evidence_boundary": "SHA256 comparison establishes only listed source file identity; report uses selected spans. Static examples, no CUDA compilation, GPU execution, SASS or performance verification."
+}

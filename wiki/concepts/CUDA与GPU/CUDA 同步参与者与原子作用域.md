@@ -8,8 +8,9 @@ aliases: [CUDA synchronization scope]
 last_reviewed: null
 human_reviewed_at: null
 mastery: unassessed
-last_verified: 2026-10-18
+last_verified: 2026-10-27
 sources:
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html
   - https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html
@@ -70,6 +71,12 @@ out[lane] = s[(lane + 1) & 31];
 | system scope 可以不看平台直接跨卡 | scope 覆盖范围与内存类型/原子能力都要成立 | C++ Memory Model §5.7.3；见 [[wiki/concepts/通信/GPU P2P 内存访问与跨卡同步]] |
 
 本次 `last_verified` 仅表示核对上述官方语义和构造片段的前提；未编译代码、未测 GPU、未证明某个通信库实现。
+
+## PTX scope 与地址空间的补充边界
+
+PTX的`.cta/.cluster/.gpu/.sys`规定相关操作可与哪些线程建立内存模型关系；`.cluster`指同一thread-block cluster，相关指令要求sm_90+，不是多GPU或多机集群。地址是否指向peer是映射问题，不能从`.gpu`或`.sys`推导。双方scope都要覆盖对方；一侧cta、另一侧gpu不能同步不同CTA。warp不是这组PTX scope之一；CUDA C++ device scope还受同同步域约束。
+
+依据：PTX ISA 9.4 §8.5–8.7、CUDA C++ Memory Model §5.7.1。本次2026-10-27仅核验此补充段及规范，不重验本卡所有历史代码；完整图解与条件例子见 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] §3.2，理解题与GPU验证分开。
 
 ## 6. 关联与自检
 

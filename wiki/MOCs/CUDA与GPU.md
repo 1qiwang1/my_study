@@ -8,6 +8,8 @@
 
 串联图解、正反例与验证方法：[[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]]。
 
+NCCL 指令与协议对照：[[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]]。从PTX的space/order/scope/cache拆解入手，再检查跨GPU发布/回收与异步proxy；实验入口见 [[任务管理]] K01-1/K12。
+
 ## 概念卡
 
 - [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]]

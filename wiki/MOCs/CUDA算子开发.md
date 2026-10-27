@@ -21,6 +21,8 @@ updated: 2026-10-18
 | 5. 性能归因 | 时间量到哪里？瓶颈在带宽、计算、同步还是启动？ | [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/算子/Roofline 模型]] | [[wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline]]、[[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] |
 | 6. 融合与选型 | 更快的通信是否会争用SM、损害端到端性能？ | [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]] | [[output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告]] |
 
+从同步基础进入 NCCL 指令时，接读 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]]：先分地址/内存序/scope/cache，再对照协议和缓冲回收；验证任务见 [[任务管理]] K01-2、K01-1。
+
 ## 按问题查找
 
 - NCCL 的 Host/Device 分别有哪些层、collective 与 P2P 怎么接起来：[[output/技术报告/NCCL-v2.30.7源码全景-Host与Device分层及通信执行链]] → [[wiki/concepts/通信/NCCL AllReduce 源码执行链]]；同版 Group 并批细节再读 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]。

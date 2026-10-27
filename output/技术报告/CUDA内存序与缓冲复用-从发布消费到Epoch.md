@@ -19,6 +19,8 @@ sources:
 
 # CUDA 内存序与缓冲复用：从发布消费到 Epoch
 
+延伸阅读：[[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] 补充固定版本NCCL指令、PTX volatile与C++ volatile的层次差异、cache/proxy、cluster和TMA源码例子。本篇原有论文/模型与验收基线保留，新增链接不表示重验全部正文。
+
 ## 1. 核心答案：先把四个问题拆开
 
 通信算子常有这段逻辑：写数据，设置 flag；另一侧等 flag，再读数据。随后为了省空间，继续复用同一个 buffer。正确性不是“加一个同步函数”就结束，而是要回答四个独立问题：

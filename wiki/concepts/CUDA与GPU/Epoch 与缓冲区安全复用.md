@@ -8,8 +8,11 @@ aliases: [Epoch buffer reuse, 缓冲区代际与回收]
 last_reviewed: null
 human_reviewed_at: null
 mastery: unassessed
-last_verified: 2026-10-18
+last_verified: 2026-10-27
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_ll.h
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html
   - raw/PDFs/2609.36954v1.pdf
   - raw/PDFs/2607.16100v1.pdf
@@ -71,6 +74,12 @@ epoch 与 reset 也要协同。常量 `ready=1` 若没有严密复位握手，�
 | “无显式 barrier”不等于“无需同步” | 仍有就绪识别、数据顺序和复用依赖，只是表达形式不同 | 上述论文机制分析；不是生产实现的形式化证明 |
 
 2026-10-18：核对指定论文原文，运行有限顺序一致模型。模型固定普通发布次序，只检验有限 SPSC 状态，不模拟 CUDA 内存模型、GPU 调度或论文完整协议；未进行 GPU 实测。
+
+## NCCL line标志与异步源缓冲复用
+
+NCCL v2.30.7-1传统LL的`incSend`在清理边界重写flags，`waitSend/postRecv`提供credit约束；不能只复制data/flag布局并删掉回绕清理。LSA barrier的epoch等待使用无符号差值半范围比较，不是无限宽整数比较。
+
+TMA路径中的bulk wait-group-read只确认对应source reads完成，可用于保护shared源缓冲复用；它不表示peer消费者已读完目标输出。图示与双GPU两代账本见 [[output/技术报告/NCCL访存与同步语义-从ld-st到跨GPU协议]] §5.3、§5.6、§6、§7.2。2026-10-27仅静态核对相关源码及完成语义；未重跑历史有限模型，未运行GPU或证明多消费者扩展。
 
 ## 6. 关联与自检
 
