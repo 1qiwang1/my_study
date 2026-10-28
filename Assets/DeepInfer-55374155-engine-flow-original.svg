@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">DeepInfer 离线引擎执行与状态边界</title><desc id="desc">请求通过 LLM、LLMEngine、C++ Scheduler 到 Worker，设备计算和结果处理协作；内部KV缓冲与外部缓存服务分开。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#42627b"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#19344c} .head{font-size:28px;font-weight:700}.name{font-size:21px;font-weight:650}.detail{font-size:18px}.note{font-size:17px;fill:#527087}.arrow{fill:none;stroke:#42627b;stroke-width:2.5;marker-end:url(#arrow)}.box{fill:#edf5ff;stroke:#76a5c9;stroke-width:2}</style>
+<rect width="1280" height="720" fill="#fff"/>
+<text class="head" x="42" y="52">DeepInfer：请求、调度、设备执行与返回</text>
+<text class="note" x="42" y="85">本库原创示意 · 55374155 · 箭头表示组织与依赖关系，不代表实测耗时</text>
+<rect class="box" x="40" y="125" width="245" height="130" rx="14"/>
+<text class="name" x="60" y="161">LLM.generate()</text><text class="detail" x="60" y="197">token / 参数 → 请求</text><text class="detail" x="60" y="229">参数复制、ID、入队</text>
+<rect class="box" x="355" y="125" width="245" height="130" rx="14"/>
+<text class="name" x="375" y="161">LLMEngine.step()</text><text class="detail" x="375" y="197">调用 C++ Scheduler</text><text class="detail" x="375" y="229">组织 metadata / 状态</text>
+<rect class="box" x="670" y="125" width="260" height="130" rx="14"/>
+<text class="name" x="690" y="161">Worker</text><text class="detail" x="690" y="197">execute_model_step()</text><text class="detail" x="690" y="229">前向、后处理、采样</text>
+<path class="arrow" d="M285 190 H350"/><path class="arrow" d="M600 190 H665"/>
+<rect x="980" y="125" width="260" height="300" rx="14" fill="#f0f8f3" stroke="#78a58c" stroke-width="2"/>
+<text class="name" x="1000" y="164">设备 KV / state</text><text class="detail" x="1000" y="203">CacheEngine 管缓冲</text><text class="detail" x="1000" y="241">block KV / SWA 状态</text><text class="detail" x="1000" y="279">clone / zero / 复用</text>
+<text class="note" x="1000" y="330">外部完整缓存服务</text><text class="note" x="1000" y="362">另有跨请求命中与存储</text><text class="note" x="1000" y="394">本次发布未完整提供</text>
+<path class="arrow" d="M930 190 H975"/>
+<rect class="box" x="670" y="330" width="260" height="170" rx="14"/>
+<text class="name" x="690" y="368">设备模型 / 算子</text><text class="detail" x="690" y="406">Attention DP + MoE EP</text><text class="detail" x="690" y="442">EPLB / bounded replay</text><text class="detail" x="690" y="478">草稿验证 + sample</text>
+<path class="arrow" d="M800 255 V325"/>
+<rect x="355" y="330" width="245" height="170" rx="14" fill="#fff7e8" stroke="#c5a16a" stroke-width="2"/>
+<text class="name" x="375" y="368">结果 / 在途状态</text><text class="detail" x="375" y="406">当前设备工作与</text><text class="detail" x="375" y="442">上一轮 CPU 后处理重叠</text><text class="detail" x="375" y="478">结束时 flush 排空</text>
+<path class="arrow" d="M670 415 H605"/>
+<rect class="box" x="40" y="330" width="245" height="170" rx="14"/>
+<text class="name" x="60" y="368">_run_engine()</text><text class="detail" x="60" y="406">clone 池化输出</text><text class="detail" x="60" y="442">按 request ID 收集</text><text class="detail" x="60" y="478">返回 token / 文本</text>
+<path class="arrow" d="M355 415 H290"/>
+<rect x="40" y="550" width="1200" height="115" rx="12" fill="#f5f7fa"/>
+<text class="detail" x="62" y="585">关键边界：已提交设备工作 ≠ 已完成；已调度完请求 ≠ 在途结果已排空。</text>
+<text class="detail" x="62" y="620">内部 KV 缓冲 ≠ 完整缓存服务；实现 CP 支持 ≠ 官方当前生产配置使用 CP。</text>
+<text class="note" x="42" y="699">来源：entrypoints/llm.py · engine/llm_engine.py · csrc/engine/scheduler.hpp · worker/worker.py / cache_engine.py</text>
+</svg>
