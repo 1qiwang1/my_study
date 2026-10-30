@@ -15,7 +15,7 @@ ingested: 2026-08-21
 
 ## 核心要点
 
-- Symmetric Memory:window/offset统一寻址；注册仍需物理句柄与映射等初始化，复用可摊薄成本
+- Symmetric Memory：原剪藏强调规则编址和复用；后续校订为“窗口建立仍需句柄交换与导入/映射，重复使用可复用准备结果”，不能写成无条件免IPC注册开销。校订依据为 [[raw/clippings/SDCSW-1198 Window Register 方案 1]] §3.2、§7.3，并非重写原作者主张；机制见 [[wiki/concepts/通信/NCCL Window 注册与生命周期]]。
 - Kernel 命名:AG/RS、LD/ST、LL、MC、TMA、_R 词根可见名知义
 - 四种玩法:AGxLL_R(小消息,数据即同步)、AGxLLMC_R(+NVSwitch 群发)、RSxLD_AGxST(大消息 2-Stage)、RSxLDMC_AGxSTMC(在网归约)
 - LL 协议:8B数据+8B epoch，无显式跨rank入口/出口barrier，仍有CTA同步与epoch协议；效果依消息和平台

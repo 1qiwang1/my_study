@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Window Register：主卡与摘要</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#203c50;font:17px/1.85 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1130px;margin:auto;padding:26px 42px;background:white}article+article{margin-top:90px;padding-top:35px;border-top:5px solid #7a9bb0}h1{font-size:31px;line-height:1.5}h2{font-size:25px;margin-top:42px;border-bottom:2px solid #dce6ed}h3{font-size:21px;margin-top:30px}a{color:#165e90}p,li,td,th,a{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.75;margin:20px 0}th,td{padding:11px;border:1px solid #c6d7e3;text-align:left;vertical-align:top}th{background:#edf4fa}code{font:0.88em Consolas,monospace;background:#eef4f8;border-radius:3px;padding:1px 3px}pre{padding:18px;background:#19364d;color:#f1f7fa;white-space:pre-wrap}pre code{background:none}figure{margin:25px 0}figure img{width:100%;height:auto;display:block}.source{font-size:14px;color:#546e80}@media(max-width:800px){main{padding:18px}h1{font-size:26px}h2{font-size:22px}table{font-size:13px}td,th{padding:7px}figure{overflow-x:auto}figure img{width:1000px;max-width:none}}</style></head><body><main><p class="source">2026-10-30 · 本地资料整理 · 作者模拟器报告未经独立复现，硬件性能未测。窄屏图可横向滚动。</p><article><p class="source"><a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20Window%20%E6%B3%A8%E5%86%8C%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.md">Markdown 主文</a></p><h1>NCCL Window 注册与生命周期</h1>
+<p>一句话定义：Window描述一个本地注册内存区间及定位peer对应区间所需的设备元数据，由Host建立映射和管理引用，Device通过Window、peer与区间内byte offset取得地址；使用时还须满足注册完成、数据同步和存储存活条件。</p>
+<h2>1. 为什么需要这个概念</h2>
+<p>进程A持有的显存指针值不能直接当作进程B中的可访问地址。通信库必须先共享底层allocation，再在访问方建立合法映射，并告诉kernel如何定位逻辑对应的区间；同时还要防止窗口或映射仍在使用时释放实际存储。</p>
+<p>本卡依据SDCSW-1198的2026-10-30本地剪藏，区分其NCCL 2.30.7背景介绍与SCCL无VMM方案。前者按flat base/stride取址，后者按IPC peer表取址。它们是材料中两个不同后端，不能把SCCL字段当作上游原生字段，也不能由普通分配fallback推定上游已具备无VMM Window能力。先修见 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20Device%20API.md">NCCL Device API</a> 和 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/GPU%20P2P%20%E5%86%85%E5%AD%98%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%B7%A8%E5%8D%A1%E5%90%8C%E6%AD%A5.md">GPU P2P 内存访问与跨卡同步</a>。</p>
+<h2>2. 核心机制与图解</h2>
+<h3>2.1 对象定位：谁保存数据，谁保存地址</h3>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>位置与内容</th>
+<th>关键所有权/入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>allocation</td>
+<td>设备显存；USER应用数据或RESOURCE内部状态</td>
+<td>USER由应用申请/发起释放，RESOURCE随devComm由库管理</td>
+</tr>
+<tr>
+<td>UBR记录/handle</td>
+<td>Host的ncclReg登记与传输注册管理</td>
+<td>USER保留localRegHandle，注销配对CommDeregister；不是IPC token</td>
+</tr>
+<tr>
+<td>memory/import</td>
+<td>Host管理本地allocation引用与当前device/context中的peer映射</td>
+<td>同一peer allocation可被多个非重叠窗口共享</td>
+</tr>
+<tr>
+<td>Host Window</td>
+<td>ncclDevrWindow；本地区间、索引、引用及设备descriptor位置</td>
+<td>维护对象关联，不作为kernel中的Host指针使用</td>
+</tr>
+<tr>
+<td>device descriptor</td>
+<td>本地设备显存；ncclWindow_t指向它</td>
+<td>SDC分支增加sdcPeerUserBases、sdcWindowBytes、sdcPeerCount</td>
+</tr>
+<tr>
+<td>外置peer表</td>
+<td>本地设备显存；按LSA rank排列，含self</td>
+<td>每个Window各一张表；RESOURCE inlined副本借用同一张</td>
+</tr>
+<tr>
+<td>device window table</td>
+<td>本地指针范围到Window的索引</td>
+<td>ncclFindWindow先找窗口；直接传win可跳过这一步</td>
+</tr>
+</tbody></table>
+<p>USER与RESOURCE共用寻址后端，但不共用同一块payload或同一个生命周期。RESOURCE handle表示窗口内以128 B为单位的位置，与UBR handle及IPC共享句柄分别解释（原文§7.2、§7.4–7.5）。</p>
+<figure><img src="SDCSW-1198-2026-10-30-window-address-original.svg" alt="Window寻址与生命周期原创示意"></figure>
+
+<p>图1｜本库原创示意，依据原文§3、§7；图中箭头表示寻址/准备依赖。先比较两种peer基址取得方式，再从Host元数据准备向Device accessor阅读，最后检查底部释放条件。图中没有画出完整协议或驱动实现；映射和元数据H2D不等于复制应用payload，取址也不构成数据就绪证明。</p>
+<p><a href="../../../Assets/SDCSW-1198-2026-10-30-window-reader.html">图文阅读版</a> · <a href="../../../Assets/SDCSW-1198-2026-10-30-window-address-preview.png">静态PNG预览</a>。窄屏阅读版中的图可横向滚动，SVG本体可单独打开查看。</p>
+<h3>2.2 Host注册链：输出指针与可用时机</h3>
+<p>USER链路按原文§7.3整理如下，名称是材料给出的接入位置，本次未独立审计实现：</p>
+<pre><code class="language-text">ncclCommWindowRegister
+  → 原regTaskQueue / group完成路径
+  → ncclDevrWindowRegisterInGroup
+  → ncclCommRegister：取得localRegHandle
+  → 校验受控allocation、区间/对齐/flags，持有allocation引用
+  → symMemoryObtain：交换本次窗口信息，建立或复用IPC import
+  → symWindowCreate：descriptor、peer表、索引及H2D；填写win
+  → 等待本地元数据完成 → 原bootstrap跨rank同步
+  → handle map登记；本次注册及所属group成功完成后可使用
+</code></pre>
+<p>复用import只省去重复导入，不省去每个Window的区间交换、长度/flags核对和独立元数据。allocation引用在成功取得memory后转交给memory，再由Window管理对应引用，失败时按已取得/已转交所有权清理，避免漏释放或重复释放。</p>
+<p>原文特别澄清：<code>win</code>的设备地址值可以在H2D/最终同步完成前写入输出参数；使用条件由成功完成的注册/group建立，不能通过轮询指针非空提前启动kernel。</p>
+<h3>2.3 Device地址链：两个偏移各加一次</h3>
+<p>原NCCL背景路径：<code>peerAddress = windowFlatBase + lsaPeerRank × strideBytes + byteOffset</code>。windowFlatBase已包含allocation布局位置及本地注册偏移；各进程绝对VA不要求相等，VA预留不等于对应容量的物理显存（原文§3.2、附录A）。</p>
+<p>SCCL IPC_TABLE路径：</p>
+<pre><code class="language-text">peerUserBase[p] = localImportBase[p] + remoteUserOffset[p]
+peerPointer(p, byteOffset) = peerUserBase[p] + byteOffset
+resourcePointer(p, handle) = peerResourceBase[p] + 128 × handle
+</code></pre>
+<p><code>remoteUserOffset[p]</code>从peer allocation raw base计算，在Host建表时合并；<code>byteOffset</code>从该Window注册区间起点计算，在设备访问时增加。world/team rank须先转为LSA rank，self表项直接使用本地注册指针。</p>
+<p>Host临时descriptor中的<code>sdcPeerUserBases</code>必须填peer表的设备地址。H2D后，kernel参数传入descriptor的设备地址值；accessor读descriptor和表项，后续load/store才访问payload。此时不再调用Host IPC open，不随每次launch重新复制整张表（原文§7.4）。</p>
+<h3>2.4 RESOURCE与协议的边界</h3>
+<p><code>ncclDevCommCreate → ncclDevrCommCreateInternal → 完整RESOURCE planner → 非零时普通allocation → 私有symMemoryObtain/symWindowCreate → 资源/epoch/bank初始化与同步 → devComm可用</code>。</p>
+<p>RESOURCE用<code>kind=RESOURCE, flags=0</code>，不调用公开CommRegister/WindowRegister；零资源跳过这部分分配，仍建立稳定的window table根。devComm可先于USER创建，后续在无device读者的控制面串行阶段更新表项。</p>
+<p>barrier通过资源地址写peer signal、轮询本地槽位，并按调用的memory_order执行相应release/acquire；LL发送data/tag、检查epoch并推进bank。RESOURCE提供这些存储的地址，数据发布、消费及复用由协议负责。SDC指令适配是原文§7.8.4报告的实现路径，作用域、撕裂和前进性仍有§11.4确认项；不能由128 bit搬运推定128 bit原子快照。</p>
+<h2>3. 关键性质与设计理由</h2>
+<p><strong>规则布局与查表是空间/依赖取舍。</strong> VMM通过规则地址布局减少逐peer元数据；无VMM平台通过外置表表示不规则导入地址。表项增加读取依赖，但固定peer基址可能被循环复用，也可能增加寄存器压力；具体代价需生成代码和硬件计时，不能预填固定load次数或损失比例（原文§9.1–9.3）。</p>
+<p><strong>UBR、allocation、import三类引用分别保护记录、实际存储和本地导入映射。</strong> 即使LOCAL_REGISTER配置使CommRegister返回空handle，Window仍需自己的allocation/import引用。共享allocation的窗口有各自descriptor与区间，一个窗口注销不能提前关闭其他窗口仍使用的映射（§7.2）。</p>
+<p><strong>清理先确认使用结束，再撤销入口，最后按引用回收。</strong> USER WindowDeregister不释放应用buffer；devComm销毁不负责停止仍在运行的kernel。import close使用open返回的原始映射指针，不能传加过窗口偏移的地址，也不能对import执行普通free（§7.7）。</p>
+<p><strong>本地不用与全局可释放分别判断。</strong> exporter free后存活import是否继续持有backing storage，仍需驱动确认；若不保证，库须持有allocation并跟踪远端关闭，延迟发起free。异常结果未知时进入QUARANTINED并停止相关新提交；正常retired-owned等待本身不表示comm故障。timeout/abort返回不代替设备停止证据，保留资源记录也不证明地址仍有效（§10）。</p>
+<h2>4. 一个可检查例子</h2>
+<p>以下是依据§6.2、§7.4构造的2 rank手算，不是本库实测。假定注册区间长度均为N=8192 B，其他flags/owner/范围条件合法：</p>
+<table>
+<thead>
+<tr>
+<th>在Rank 0观察</th>
+<th>self / rank 0</th>
+<th>peer / rank 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>allocation在当前context的基址</td>
+<td>本地0x10000000</td>
+<td>IPC导入0x40000000</td>
+</tr>
+<tr>
+<td>各自注册偏移</td>
+<td>0x1000</td>
+<td>0x2000</td>
+</tr>
+<tr>
+<td>本窗口peer表项</td>
+<td>0x10001000</td>
+<td>0x40002000</td>
+</tr>
+<tr>
+<td>访问窗口内0x80处</td>
+<td>0x10001080</td>
+<td>0x40002080</td>
+</tr>
+</tbody></table>
+<p>注册起点和注册偏移都满足4096 B对齐。读取一个float时，操作offset=0x80只需满足完整访问在窗口内且自然对齐，无须再次4096 B对齐。误用本rank注册偏移计算peer项会得到0x40001080；再次增加peer注册偏移则得到0x40004080，两者都不指向预期的peer窗口位置。</p>
+<p>再把byteOffset改为8190 B：一个4 B float会越过8192 B边界，且不满足4 B自然对齐。原始指针接口不带未来访问宽度，调用者不能因accessor返回了地址就认为读写合法。</p>
+<p>容量例沿用原文§9.5：P=4、W=2、64 bit地址，每rank两张表共<code>2 × 8 × 4 = 64 B</code>，USER逻辑元数据为<code>2D_user + 64 B</code>；全job仅peer表为256 B。实际分配还受粒度/对齐约束，RESOURCE及其状态、window table、Host记录、驱动元数据和payload另计。RESOURCE inlined副本借用同表不重复加一张。</p>
+<h2>5. 适用条件、常见误解与证据</h2>
+<table>
+<thead>
+<tr>
+<th>判断/误解</th>
+<th>条件与正确解释</th>
+<th>原始依据/证据身份</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所有普通显存都能注册</td>
+<td>当前限受控allocator；USER区间须在用户范围与单一allocation内；拒绝重叠活跃窗口</td>
+<td>§5–6，方案接口约束</td>
+</tr>
+<tr>
+<td>各rank须相同VA和注册偏移</td>
+<td>SCCL表项分别合并各peer偏移；长度/flags须相同，VA/allocation大小/注册偏移可不同</td>
+<td>§6.2、§7.3–7.4，方案机制</td>
+</tr>
+<tr>
+<td>COLL_SYMMETRIC指定某条算法</td>
+<td>它保留普通Device API能力并供symmetric collective使用；实际命中受compiled mask、能力和资源限制</td>
+<td>§6.2、§7.8；各rank collective输入offset分别相同、输出offset分别相同，输入与输出可不同</td>
+</tr>
+<tr>
+<td>注册长度及操作offset都须4 KiB对齐</td>
+<td>起点P和P-A须4096 B对齐；N无需4096/4 B整数倍；实际访问仍需范围与自然对齐</td>
+<td>§6.2，方案约束，不推广到其他后端</td>
+</tr>
+<tr>
+<td>表项可访问就意味着payload就绪</td>
+<td>注册只准备访问关系；barrier/LL负责数据与epoch顺序</td>
+<td>§7.3–7.6；取得地址、数据完成、缓冲复用分别核对</td>
+</tr>
+<tr>
+<td>模拟器PASS证明硬件性能及所有边界</td>
+<td>作者报告两/四rank、两kernel、FP32/BF16 Sum正常路径通过；P01–P07未运行</td>
+<td>§9.1、§9.6、§11.1；本库未独立复现</td>
+</tr>
+<tr>
+<td>4100 B非零offset证明不同注册偏移已测</td>
+<td>它是操作offset；非零且各peer不同userOffset仍列扩展T03</td>
+<td>§11.1、§11.7，作者报告与覆盖边界</td>
+</tr>
+<tr>
+<td>无VMM后端同时支持Multimem/GIN/TMA</td>
+<td>本版均不支持，亦不支持graph capture、非blocking comm和旧device二进制</td>
+<td>§5、§7.8，版本/构建限制</td>
+</tr>
+</tbody></table>
+<p>2026-10-30的<code>last_verified</code>仅覆盖最新版本地文本与上述定位、地址/容量手算；没有独立读取实现commit、SDK或作者测试产物，没有执行GPU/模拟器实验。附录源码行号只作为作者索引，不当作本轮源码核对证据。</p>
+<h2>6. 关联与自检</h2>
+<ul>
+<li>上游接口入口：<a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20Device%20API.md">NCCL Device API</a>；LSA与多播语义：<a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/LSA%20%E4%B8%8E%20Multimem%20%E5%AF%BB%E5%9D%80%E4%B8%8E%E5%90%8C%E6%AD%A5.md">LSA 与 Multimem 寻址与同步</a>。</li>
+<li>消费顺序：<a href="../wiki/concepts/CUDA%E4%B8%8EGPU/Release-Acquire%20%E5%8F%91%E5%B8%83%E4%B8%8E%E6%B6%88%E8%B4%B9.md">Release-Acquire 发布与消费</a>；复用：<a href="../wiki/concepts/CUDA%E4%B8%8EGPU/Epoch%20%E4%B8%8E%E7%BC%93%E5%86%B2%E5%8C%BA%E5%AE%89%E5%85%A8%E5%A4%8D%E7%94%A8.md">Epoch 与缓冲区安全复用</a>。</li>
+<li>内部使用：<a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/Symmetric%20Memory%20%E4%B8%8E%20Symmetric%20Kernel.md">Symmetric Memory 与 Symmetric Kernel</a>、<a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20RSxLD_AGxST%20Kernel%20%E6%B5%81%E7%A8%8B.md">NCCL RSxLD_AGxST Kernel 流程</a>、<a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/AGxLL_R%20%E5%86%85%E6%A0%B8%E6%95%B0%E6%8D%AE%E6%B5%81.md">AGxLL_R 内核数据流</a>。</li>
+</ul>
+<p>自检：为什么descriptor里的peer表指针必须是设备地址，而交换来的exporter原始VA不能直接解引用？两个非重叠Window共享同一allocation时，哪些对象复用、哪些必须独立，先注销一个为何不能关闭全部import？</p>
+<p>手算：把例子peer注册偏移改为0x3000，访问offset仍为0x80，重算表项和地址；再说明哪些注册/引用信息需要更新，哪些payload无需复制。人工复习时间和掌握程度须用户确认。</p>
+<h2>7. 待深挖与来源</h2>
+<p>后续范围归 <a href="../%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86.md">任务管理</a> K12，测量方法关联K05、发布/复用验证关联K01-1。具体问题包括驱动backing storage保护及延迟回收推进、失败/停止判据、不同注册偏移与共享引用、RESOURCE handle边界、LL时序及硬件P01–P07。只登记资料与问题，不将作者正常流程报告视为这些任务验收。</p>
+<p>一手材料：<a href="../raw/clippings/SDCSW-1198%20Window%20Register%20%E6%96%B9%E6%A1%88%201.md">SDCSW-1198 Window Register 方案 1</a> §6–7、§9–11、附录A；资料身份、模拟器结果和构建限制集中见 <a href="../wiki/summaries/%E6%91%98%E8%A6%81-SDCSW-1198-Window-Register%E6%96%B9%E6%A1%88.md">摘要-SDCSW-1198-Window-Register方案</a>。原文修订表为v0.1/2026-10-20，实际阅读对象为2026-10-30剪藏；未固定实现commit。</p>
+</article><article><p class="source"><a href="../wiki/summaries/%E6%91%98%E8%A6%81-SDCSW-1198-Window-Register%E6%96%B9%E6%A1%88.md">Markdown 主文</a></p><h1>摘要：SDCSW-1198 Window Register 方案</h1>
+<h2>1. 资料身份与实际处理范围</h2>
+<p>作者字段为 sunqijie，修订表署名孙琪杰；本地剪藏创建于2026-10-30，来源是raw frontmatter保存的内部XWiki页面，目录为CAAP2_0.2.0。修订表仅列v0.1、2026-10-20，不能将剪藏日期或目录名当作新的正式版本号。</p>
+<p>本次读取最新版正文§1–11及附录A，完成全文文本摘要和Window注册、寻址、资源所有权的机制提炼。原文引用的远程SVG未下载或视觉核验；下文使用本库原创示意。附录列出的源码路径/行号是作者提供的索引，本次没有重新读取对应源码、SDK、测试原始日志或远程页面。<code>last_verified</code>仅表示上述本地文本、定位、公式和提炼范围已核对。</p>
+<h2>2. 核心问题与结论</h2>
+<p>材料针对SDC平台不支持VMM的约束，提出在SCCL中保留NCCL公开Host API和Window管理结构，以<strong>普通allocation + IPC导入 + 外置peer表</strong>提供单节点完整LSA team内的单播load/store寻址。</p>
+<p>原NCCL背景路径把各peer allocation映射到本进程固定stride的地址槽；方案改为记录每个peer注册区间在当前device/context下可访问的真实起点。二者都需要准备映射和元数据，不应把VMM解释成免句柄交换，也不能把IPC解释成每次payload访问都调用Host接口。</p>
+<p>作者报告模拟器上的正常功能流程及两/四rank、两条AllReduce、FP32/BF16 Sum通过；<strong>物理芯片性能P01–P07为NOT_RUN</strong>。功能报告不等于本库复现，正常路径通过也不覆盖故障回收、任意拓扑和全部边界。</p>
+<h2>3. 核心机制链路</h2>
+<h3>3.1 USER与RESOURCE：共用寻址，各管存储</h3>
+<p>USER描述应用send/recv区间，经<code>ncclCommWindowRegister</code>进入原group注册流程，内部保留<code>ncclCommRegister</code>及<code>localRegHandle</code>配对。RESOURCE描述barrier、LL及custom状态，由<code>ncclDevCommCreate</code>的完整资源planner创建，走私有memory/window路径，不调用公开WindowRegister或CommRegister。</p>
+<p>二者复用<code>symMemoryObtain</code>/<code>symWindowCreate</code>的IPC适配，但分别管理allocation、窗口和引用。RESOURCE非零时才分配；零资源devComm仍需稳定的window table根，以支持先创建devComm、后注册USER。</p>
+<h3>3.2 注册与发布</h3>
+<p><code>ncclCommWindowRegister → regTaskQueue/group完成 → ncclDevrWindowRegisterInGroup → ncclCommRegister及allocation校验/引用 → symMemoryObtain交换并导入/复用 → symWindowCreate及H2D → 元数据完成与bootstrap同步 → handle map登记/注册完成</code>。</p>
+<p>缓存按allocation身份复用import，但每次Window仍交换和校验本次区间信息。各rank的逻辑长度和flags必须一致，VA、allocation大小和注册偏移可以不同。输出<code>win</code>可以先被赋值；只有注册及所属group成功完成后才可使用。指针非空不是发布完成的证据，group也不额外承诺整组原子回滚（§7.3）。</p>
+<h3>3.3 设备寻址与协议</h3>
+<p>Host管理记录留在Host；descriptor和peer表在本地设备显存，H2D复制的是元数据。kernel参数传递<code>win</code>的设备地址值，accessor读descriptor、索引peer表后返回payload地址。RESOURCE的inlined副本借用同一peer表，不另建一张。</p>
+<p>Window table回答“本地指针属于哪个Window”，peer表回答“这个Window的peer区间在哪”。资源handle按128 B计量；UBR handle、IPC token与资源handle不能互换。</p>
+<p>barrier通过RESOURCE定位epoch/signal，LL通过RESOURCE定位data/tag槽位。地址建立后，发布、轮询、消费及bank复用仍由各自协议保证；128 bit LL搬运宽度不构成原子快照保证（§7.5–7.6、§7.8.4）。</p>
+<h3>3.4 注销与回收</h3>
+<p>相关设备访问先停止，再撤销窗口入口/元数据和引用；USER注销保留应用buffer，RESOURCE存储由库管理。共享import最后一个本地引用解除后才close，使用open返回的原始指针。最终backing storage回收还取决于远端引用及驱动语义，本地引用归零不足以作出判断。</p>
+<p>驱动保护与库内延迟回收如何衔接仍需确认。正常<code>retired-owned</code>与异常<code>QUARANTINED</code>分开；timeout、abort返回或peer退出均不直接证明所有设备访问已停止（§7.7、§10、§11.4.1）。</p>
+<h2>4. 关键图表、公式与证据解读</h2>
+<figure><img src="SDCSW-1198-2026-10-30-window-address-original.svg" alt="Window寻址与生命周期原创示意"></figure>
+
+<p>图1｜本库原创示意，依据最新版§3.2–3.3、§7.3–7.7；没有复刻远程原图，也不表示实测布局。先看上半部两种peer起点的取得方式，再看中间Host准备与Device使用，最后看底部回收条件。它强调地址、数据可见性和回收是三个独立问题；未画出完整bootstrap、失败出口或barrier/LL协议。</p>
+<p><a href="../../Assets/SDCSW-1198-2026-10-30-window-reader.html">图文阅读版</a> · <a href="../../Assets/SDCSW-1198-2026-10-30-window-address-preview.png">静态PNG预览</a>。</p>
+<p>原文§7.4的构造例：<code>importBase[1]=0x40000000</code>、peer 1注册偏移<code>0x2000</code>，表项为<code>0x40002000</code>；访问窗口内<code>0x80</code>处得到<code>0x40002080</code>。注册偏移在建表时只加一次，且使用远端peer自己的偏移。</p>
+<p>§9.5按64 bit地址给出每rank USER元数据逻辑大小<code>W × (D_user + 8P)</code> B。P含self，W为本rank窗口数，D_user为目标构建的完整descriptor大小。4 rank、每rank send/recv两个窗口：每rank表项共64 B，全job共256 B；均未含descriptor、RESOURCE、window table、分配粒度、映射元数据及延迟回收存储，不是实际显存峰值。</p>
+<table>
+<thead>
+<tr>
+<th>重要结论</th>
+<th>原文定位与证据身份</th>
+<th>条件/尚缺信息</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常Window生命周期及跨rank读写通过</td>
+<td>§11.1，作者报告的模拟器功能结果</td>
+<td>未附本次可独立复查的原始日志、实现commit和产物</td>
+</tr>
+<tr>
+<td>两/四rank的RSxLD_AGxST、AGxLL_R，FP32/BF16 Sum通过</td>
+<td>§11.1，8个kernel/dtype/rank组合；含257元素、4100 B操作offset、连续launch记录</td>
+<td>4100 B是窗口内操作offset，不证明非零/各peer不同注册偏移；后者列T03</td>
+</tr>
+<tr>
+<td>-Os/-O2分别117 VGPR、170/176 s；-O3为153 VGPR且首次launch不返回</td>
+<td>§9.6，作者报告的模拟器构建现象</td>
+<td>秒数不能排序硬件性能，VGPR相关性不能证明故障原因</td>
+</tr>
+<tr>
+<td>地址表不必破坏同一peer内合并访存</td>
+<td>§9.2，条件分析</td>
+<td>需保持线程映射、对齐与访问宽度；向量化、页属性、寄存器及缓存仍待生成代码和硬件测量</td>
+</tr>
+<tr>
+<td>P01–P07未执行</td>
+<td>§9.1、§11.1，原文明确NOT_RUN</td>
+<td>A/B/C/D寻址对照及arena/内嵌表均不能写成已获性能收益</td>
+</tr>
+</tbody></table>
+<h2>5. 与已有知识的关系及提炼产物</h2>
+<ul>
+<li>新建 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20Window%20%E6%B3%A8%E5%86%8C%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.md">NCCL Window 注册与生命周期</a>：对象、Host/Device元数据、发布时机、peer偏移及引用回收的主卡。</li>
+<li>更新 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/LSA%20%E4%B8%8E%20Multimem%20%E5%AF%BB%E5%9D%80%E4%B8%8E%E5%90%8C%E6%AD%A5.md">LSA 与 Multimem 寻址与同步</a>：明确flat布局属于上游背景实现，IPC peer表属于SCCL适配；两者并存于材料说明，不据此推定multimem支持。</li>
+<li>定点修正 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/Symmetric%20Memory%20%E4%B8%8E%20Symmetric%20Kernel.md">Symmetric Memory 与 Symmetric Kernel</a> 与 <a href="../wiki/summaries/NCCL-Symmetric-Kernel-%E6%8B%86%E8%A7%A3.md">NCCL-Symmetric-Kernel-拆解</a> 中“免IPC注册/句柄交换”的无条件表述，保留历史来源并说明校订依据。</li>
+<li>在 <a href="../wiki/concepts/%E9%80%9A%E4%BF%A1/NCCL%20Device%20API.md">NCCL Device API</a> 增加Window主卡入口。同步的通用语义继续参考 <a href="../wiki/concepts/CUDA%E4%B8%8EGPU/Release-Acquire%20%E5%8F%91%E5%B8%83%E4%B8%8E%E6%B6%88%E8%B4%B9.md">Release-Acquire 发布与消费</a>，不从SDC指令名推定与PTX逐项等价。</li>
+</ul>
+<h2>6. 限制、未解问题与回溯</h2>
+<p>当前支持边界为受控allocator、blocking comm、控制面串行、完整单节点LSA team；不支持任意外部分配、重叠活跃USER窗口、跨comm缓存、GIN、multimem、TMA、graph capture或旧device二进制（§5–6、§7.8）。平台指令的作用域、LL撕裂、驱动free/import保护与异常停止条件仍需版本化确认。</p>
+<p>附录以NCCL 2.30.7为背景并提示工作区含实验修改，没有固定实现commit。新Window材料不能被既有73cf1122源码报告“代为验证”。W01–W15、F01–F07、T00–T08是回归/复核/扩展范围，不能因表格存在就登记为全部PASS。</p>
+<p>问题归 <a href="../%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86.md">任务管理</a> K12，测量边界关联K05、同步边界关联K01-1；本轮只整理本地资料，不运行实验，不改变已有暂缓约束。回溯入口：<a href="../raw/clippings/SDCSW-1198%20Window%20Register%20%E6%96%B9%E6%A1%88%201.md">SDCSW-1198 Window Register 方案 1</a>。</p>
+<h2>7. 摄入登记边界</h2>
+<p><code>wiki/.ingested.json</code>仅登记2026-10-30最新版的首次摄入，深度为全文文本摘要与部分机制提炼。远程原图未验收，作者模拟器结果未独立复现，物理芯片性能未测；人工复习和掌握记录保持未知。</p>
+</article></main></body></html>

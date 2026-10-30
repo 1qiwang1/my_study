@@ -1,11 +1,14 @@
 ---
 title: LSA 与 Multimem 寻址与同步
+doc_type: concept
+directions: [CUDA算子开发]
 tags: [AI-Infra, 通信, NCCL, Device-API, CUDA]
 aliases: [NCCL LSA, Load/Store Accessible, Multimem, symmetric VA, lsaFlatBase]
 status: active
 last_reviewed: 2026-08-23
-last_verified: 2026-10-27
+last_verified: 2026-10-30
 sources:
+  - raw/clippings/SDCSW-1198 Window Register 方案 1.md
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/multimem__funcs.h
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/lsa_barrier__funcs.h
   - https://docs.nvidia.com/cuda/parallel-thread-execution/
@@ -15,7 +18,7 @@ sources:
 
 # LSA 与 Multimem 寻址与同步
 
-一句话定义:LSA 是 NCCL Device API 的节点内基础——把 LSA 域内 peer GPU 的显存映射进本地扁平 VA,device 端普通 load/store 直达 peer;Multimem 使用映射到一组设备内存位置的多映射地址(sm90+)，通过相应指令向该组存储或读取并归约；组不默认等于整机所有GPU。
+一句话定义：LSA描述设备可通过load/store访问peer内存的域；本卡原NCCL背景实现采用本地扁平VA映射，SCCL无VMM适配材料则采用IPC导入及peer表。Multimem使用映射到一组设备内存位置的多映射地址（sm90+），通过相应指令存储或读取并归约；组不默认等于整机所有GPU，LSA可达也不自动具备Multimem能力。
 
 ## 名称与适用范围
 
@@ -23,9 +26,11 @@ sources:
 
 ## 核心要点
 
+本节为既有NCCL背景路径；2026-10-30新增的SCCL资料边界见下节，不把该适配版本视为上游实现。
+
 - **LSA 域(team)**:连续 rank、各节点 GPU 数相等的 gcd 规则;`LSA_TEAM_SIZE` 可覆盖;每 rank 记 `lsaSelf/lsaSize/nLsaTeams`
 - **bigSize**:每 rank 对称 VA 段大小,取所有 peer 显存最大值、4GB 对齐;`stride4G = bigSize>>32`
-- **Host 建域流程**:`ncclDevrInitOnce`(算 team/bigSize)→ `ncclCommWindowRegister`/`ncclDevrWindowRegisterInGroup`(collective:注册 → intra-node allgather 交换 mem handle → `cuMemAddressReserve` 预留 `lsaSize×bigSize` 扁平 VA(`lsaFlatBase`)→ import+map 各 rank 物理段 → 填 `ncclWindow_vidmem` 入 window table)→ `ncclDevCommCreate`(`symTeamObtain` 建 multicast 组、分配资源缓冲、内联 resourceWindow)
+- **Host 建域流程**：`ncclDevrInitOnce`确定team/bigSize；USER经`ncclCommWindowRegister`/`ncclDevrWindowRegisterInGroup`交换handle、预留`lsaSize×bigSize`扁平VA并import/map，创建Window及table entry。`ncclDevCommCreate`独立规划内部资源、填入resourceWindow；multicast组按requirements和能力建立，并非每次devComm创建都必需。上述展示对象依赖，不要求USER始终先于devComm。
 - **Device 寻址**:`ncclSymPtr<T> = {window, offset}` 不可直接解引用;`localPtr()` 自己、`lsaPtr(peer)` LSA 域内 peer、`peerPtr(worldRank)` 世界 rank 换算、`multimemPtr(mm)` 多播地址;拿到真实地址后就是普通 ld/st
 - **Multimem 原语**(`impl/multimem__funcs.h`):`multimem.ld_reduce.global.add.{f64,f32,v2/v4.f32,f16x2/bf16x2/fp8,s32,u32,u64}`(一条指令读所有 peer 并硬件求和)、`multimem.st.global.{b32,b64,v4.f32}`;**只支持 OpSum、无 int8/uint8、sm90 以下编译期 assert**
 - **LSA barrier 双模式**:unicast(arrive 向每个 peer 的 inbox 写 epoch+1,wait 轮询自己的槽)vs multimem(arrive 用 `multimem.red.release.sys.add.u32` 让所有副本 +1,wait 读本地副本 ≥ epoch+nRanks);CTK<12.6 强制回落 unicast(ptxas WAR)
@@ -43,7 +48,15 @@ PTX规定multimem地址只可由支持的`multimem.*`访问。公共helper的1/2
 
 ![[Assets/LSA-Multimem-地址模型.svg]]
 
-*LSA 扁平地址空间、ncclSymPtr 四种映射与 Multimem 多播(自绘)*
+*LSA扁平地址空间、ncclSymPtr四种映射与Multimem多播（既有NCCL背景的自绘图）；不表示SCCL IPC_TABLE布局或该平台支持Multimem。本轮未重验此存量图。*
+
+## Window注册与无VMM适配边界
+
+[[wiki/concepts/通信/NCCL Window 注册与生命周期]] 统一说明注册区间、USER/RESOURCE、Host/Device元数据、group可用时机和引用回收。原NCCL背景的`windowFlatBase + peer × stride + offset`与SCCL材料的`peerUserBase[peer] + offset`分别描述：后者在建表时合并当前context的IPC导入基址与远端注册偏移，kernel只增加窗口内偏移，不每次访问调用Host IPC。
+
+Window提供地址，barrier/LL提供通知、消费和复用条件；窗口注册不复制应用payload，元数据H2D也不证明payload就绪。本地Window注销不释放USER buffer，本地引用归零仍不能证明远端import已关闭。
+
+2026-10-30仅核对 [[raw/clippings/SDCSW-1198 Window Register 方案 1]] §3、§6–7、§9–11及附录的本地文本和上述关系，未重核本卡所有历史源码/支持矩阵，也未独立复现作者模拟器结果。SCCL材料当前限定完整单节点LSA team、blocking comm和串行控制面，不支持Multimem/GIN/TMA；硬件性能仍未测。完整资料身份与证据见 [[wiki/summaries/摘要-SDCSW-1198-Window-Register方案]]。
 
 ## 与其他概念的关系
 

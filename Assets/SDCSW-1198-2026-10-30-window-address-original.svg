@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
+<title id="title">Window：寻址、发布与回收</title><desc id="desc">上部比较NCCL VMM规则布局与SCCL IPC peer表；中部展示Host准备元数据后Device使用；下部强调设备停止、映射引用和最终回收分别判断。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#52738f"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#193b53}.title{font-size:30px;font-weight:700}.head{font-size:24px;font-weight:650}.body{font-size:21px}.code{font-family:Consolas,'Microsoft YaHei',monospace;font-size:20px}.note{font-size:19px;fill:#506b7c}.box{fill:#edf5fc;stroke:#8daec8;stroke-width:2}.arrow{stroke:#52738f;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+<rect width="1280" height="900" fill="#fff"/>
+<text class="title" x="32" y="46">Window：先建立访问关系，再按协议使用与回收</text>
+<text class="note" x="32" y="80">本库原创示意 · 依据 SDCSW-1198 / 2026-10-30 剪藏 · 无实测布局或耗时含义</text>
+<rect class="box" x="32" y="110" width="590" height="188" rx="12"/>
+<text class="head" x="52" y="146">材料中的 NCCL 2.30.7 VMM 背景</text>
+<text class="body" x="52" y="186">在本进程按固定 stride 安排 peer 映射</text>
+<text class="code" x="52" y="226">windowFlatBase + p × strideBytes</text>
+<text class="note" x="52" y="266">得到 peer 窗口起点；再加窗口内 byte offset</text>
+<rect x="650" y="110" width="598" height="188" rx="12" fill="#edf8f1" stroke="#8bb49a" stroke-width="2"/>
+<text class="head" x="670" y="146">SCCL 无 VMM：IPC_TABLE 方案</text>
+<text class="body" x="670" y="186">导入 allocation，逐 peer 保存窗口起点</text>
+<text class="code" x="670" y="226">peerUserBase[p] = importBase[p]</text>
+<text class="code" x="670" y="266">                  + remoteUserOffset[p]</text>
+<text class="head" x="32" y="343">SCCL 元数据：Host 准备 → 发布完成 → Device 使用</text>
+<rect class="box" x="32" y="370" width="260" height="162" rx="12"/>
+<text class="head" x="50" y="407">Host 注册 / 建表</text>
+<text class="body" x="50" y="448">交换本次窗口区间</text>
+<text class="body" x="50" y="487">取得 / 复用 import</text>
+<path class="arrow" d="M292 450H340"/>
+<rect class="box" x="350" y="370" width="260" height="162" rx="12"/>
+<text class="head" x="368" y="407">H2D 与注册同步</text>
+<text class="body" x="368" y="448">descriptor + peer 表</text>
+<text class="body" x="368" y="487">及所属 group 完成</text>
+<path class="arrow" d="M610 450H658"/>
+<rect class="box" x="668" y="370" width="260" height="162" rx="12"/>
+<text class="head" x="686" y="407">Kernel accessor</text>
+<text class="body" x="686" y="448">传 win 的设备地址</text>
+<text class="body" x="686" y="487">读 peer 表 + offset</text>
+<path class="arrow" d="M928 450H976"/>
+<rect class="box" x="986" y="370" width="262" height="162" rx="12"/>
+<text class="head" x="1004" y="407">Payload / 协议</text>
+<text class="body" x="1004" y="448">实际 load / store</text>
+<text class="body" x="1004" y="487">barrier / LL 保证顺序</text>
+<text class="note" x="32" y="573">win 非空仍须等注册成功完成；元数据 H2D 不复制应用 payload；取址不证明数据就绪。</text>
+<text class="head" x="32" y="622">回收的三个条件：每类资源按对应条件释放</text>
+<rect x="32" y="646" width="380" height="150" rx="12" fill="#fff6e8" stroke="#c8ad7c" stroke-width="2"/>
+<text class="head" x="50" y="684">① 相关设备访问已结束</text>
+<text class="body" x="50" y="725">才可撤销窗口入口与元数据</text>
+<text class="note" x="50" y="766">timeout / abort 返回不足以证明</text>
+<path class="arrow" d="M412 721H440"/>
+<rect x="450" y="646" width="380" height="150" rx="12" fill="#fff6e8" stroke="#c8ad7c" stroke-width="2"/>
+<text class="head" x="468" y="684">② 本地映射引用已解除</text>
+<text class="body" x="468" y="725">共享 import 最后一个引用归零</text>
+<text class="note" x="468" y="766">close 使用原始导入指针</text>
+<path class="arrow" d="M830 721H858"/>
+<rect x="868" y="646" width="380" height="150" rx="12" fill="#fff6e8" stroke="#c8ad7c" stroke-width="2"/>
+<text class="head" x="886" y="684">③ 实际存储满足回收条件</text>
+<text class="body" x="886" y="725">还须检查远端引用与驱动保护</text>
+<text class="note" x="886" y="766">必要时由库持有并延迟释放</text>
+<text class="note" x="32" y="842">USER 注销保留应用 buffer；RESOURCE 由库管理；正常延迟回收与异常隔离分别处理。</text>
+<text class="note" x="32" y="879">范围：§3.2–3.3、§7.3–7.7、§10；省略完整控制交换和协议；不推定 Multimem / GIN / TMA 支持。</text>
+</svg>

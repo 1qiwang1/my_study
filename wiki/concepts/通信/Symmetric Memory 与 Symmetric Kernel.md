@@ -9,10 +9,12 @@ tags: [AI-Infra, 通信, NCCL]
 aliases: [Symmetric Memory, Symmetric Kernel, NCCL symmetric LL, NCCL symmetric one-shot, NCCL symmetric two-shot]
 status: active
 last_reviewed: 2026-09-17
+last_verified: 2026-10-30
 sources:
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc
   - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h
+  - raw/clippings/SDCSW-1198 Window Register 方案 1.md
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
   - raw/clippings/第91篇 - NCCL Symmetric Kernel （对称内核）深度分析文档.md
   - Codex 对话：2026-08-23 AGxLL_R 内核数据流
@@ -24,7 +26,7 @@ sources:
 
 ## 核心要点
 
-- **Symmetric Memory**：集体注册物理分配并建立可按window+offset访问的peer映射；不要求用户原始指针在各进程数值相等。注册仍有handle交换/映射等初始化成本，长期复用可摊薄成本。
+- **Symmetric Memory**：在材料描述的NCCL 2.30.7背景实现中，collective注册将各peer对应区间组织到本进程固定stride的VA布局，窗口内offset参与寻址；各进程绝对VA可以不同。建立窗口仍需共享句柄、导入/映射及元数据准备，重复通信可复用已有窗口，不能概括为免去逐buffer的IPC注册与句柄交换。SCCL无VMM方案改用peer表，见 [[wiki/concepts/通信/NCCL Window 注册与生命周期]]。
 - **内核命名词根**:AG/RS(算法阶段)、LD/ST(读远端/写远端)、LL(Low Latency 协议)、MC(Multicast/NVLS)、TMA(异步搬数)、_R(收尾本地 Reduce)
 - **两副骨架**:1-Stage(小消息,一步到位)与 2-Stage(大消息,先分片归约再收集);其余是 LL/TMA/MC 的排列组合
 - **one-shot / two-shot 术语**：分别描述输入广播后本地归约、owner分片归约后分发的算法骨架。设N为rank数、P为每rank完整输入字节，理想远端payload分别为(N-1)P与2(N-1)P/N（不计LL标签/控制）；阶段数不等于固定网络轮数或实际延迟，RS/AG可按tile融合。
@@ -45,7 +47,7 @@ sources:
 
 ![[Assets/Symm-Memory示意.jpg]]
 
-*Symmetric Memory:统一编址,跨卡访问只差一个偏移(图源:剪藏文章)*
+*Symmetric Memory原剪藏示意：按本进程规则VA布局理解，不要求各进程相同绝对VA，也不表示注册阶段免句柄交换；图源为原剪藏，本轮未重验原图。*
 
 ![[Assets/Symm-AGxLLR数据流.jpg]]
 
@@ -102,6 +104,8 @@ NCCL 自 2.27 起引入 Symmetric Memory / Symmetric Kernel,专为对称内存�
 > 证据边界：本节保留文章脉络，架构阈值和LL因子说明按2026-11-09官方v2.30.7-1源码核对更新；其余历史来源与图片不代表已重新验收，更不等于本次GPU实测。
 
 ## 待深挖(知识缺口)
+
+2026-10-30的`last_verified`仅覆盖上述Window/IPC表述的定点校订及与新主卡的关联，依据最新版SDCSW-1198 §3.2–3.3、§7.3–7.4；未重核本卡历史性能、所有协议细节或图表，也未执行实验。原文的NCCL背景与SCCL适配分开解释，不把作者报告当本库源码/运行验证。
 
 - 多机 GIN 路径的 symmetric kernel
 - Device API / Copy Engine(2.28)与通信计算融合

@@ -44,6 +44,7 @@ sources:
 - 模型场景:[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/训练/张量并行]]、[[wiki/concepts/推理/KV Cache]]
 - 完整落地:[[wiki/concepts/论文/NCCL EP]](MoE dispatch/combine 统一库,LSA 节点内 + GIN 跨节点)
 - 寻址细节:[[wiki/concepts/通信/LSA 与 Multimem 寻址与同步]]
+- Window准备与回收：[[wiki/concepts/通信/NCCL Window 注册与生命周期]]，区分NCCL VMM背景与SCCL IPC_TABLE适配，注册完成、payload就绪和存储回收分别判断。
 - 内核实例:[[wiki/concepts/通信/AGxLL_R 内核数据流]]
 
 ## 应用/示例

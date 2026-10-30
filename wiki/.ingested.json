@@ -1061,5 +1061,30 @@
     "depth": "摘要 + 结构核对；未建框架主卡",
     "scope": "全文（速览表、四方案小节、对比表、结论）；9 张平台转存图未逐张核验",
     "note": "vLLM(PagedAttention/连续批处理) vs SGLang(RadixAttention 前缀复用) vs TensorFold(原生路径+投机解码) vs Strata(VRAM/RAM/SSD 分层+MoE)；按容量/延迟/吞吐三诉求归类。无版本、无基准、无引用；TensorFold 874 tokens/s 为作者标注不可横比；tensorfold.dev 与 github.com/ro99/strata 未访问核验；不足以构成 I09 验收"
+  },
+  "raw/clippings/SDCSW-1198 Window Register 方案 1.md": {
+    "last_ingested": "2026-10-30",
+    "ingested_at": "2026-10-30T10:49:42+08:00",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-SDCSW-1198-Window-Register方案.md",
+    "concepts": [
+      "wiki/concepts/通信/NCCL Window 注册与生命周期.md",
+      "wiki/concepts/通信/LSA 与 Multimem 寻址与同步.md",
+      "wiki/concepts/通信/Symmetric Memory 与 Symmetric Kernel.md",
+      "wiki/concepts/通信/NCCL Device API.md"
+    ],
+    "depth": "全文文本摘要与部分机制提炼",
+    "scope": "2026-10-30最新版§1–11及附录A；USER/RESOURCE、Host/Device元数据、IPC peer表、发布与回收条件、功能报告与未运行性能边界；原创示意及图文渲染检查",
+    "source_version": "本地剪藏2026-10-30；修订表v0.1/2026-10-20；NCCL 2.30.7背景，未固定实现commit",
+    "source_sha256": "737EFFF26AC7EF300CA29CF57044B2818CCB7647F93D92F69DE692D224E5F53D",
+    "related_summaries": ["wiki/summaries/NCCL-Symmetric-Kernel-拆解.md"],
+    "assets": [
+      "Assets/SDCSW-1198-2026-10-30-window-address-original.svg",
+      "Assets/SDCSW-1198-2026-10-30-window-address-preview.png",
+      "Assets/SDCSW-1198-2026-10-30-window-reader.html",
+      "Assets/SDCSW-1198-2026-10-30-window-render.cjs"
+    ],
+    "note": "只摄入最新版；raw内容未改；旧版按用户明确指示删除，不重复登记。远程原图未下载/核验，作者模拟器结果未独立复现，未读取实现/SDK或执行GPU/模拟器/物理芯片性能；K12状态不变，人工复习未知"
+
   }
 }
