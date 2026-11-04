@@ -102,3 +102,9 @@ sources:
 - [[任务管理]] K09：固定源码版本，核对 traffic 分桶、调优覆盖与 P2P 独立选择；K10：建立 API→Task→Work→Batch→kernel 的可观测映射。
 - Runtime 适配需验证完整 4 KiB 参数容量、symbol 注册、依赖降级及失败回收；不因摄入方案视为完成。
 - 来源：[[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§4、§7；后续补充取得的上游核对基线为 v2.30.7-1/73cf1122；这不确认原设计使用同一 commit。
+
+## P2P 编排与 Host / Device 对照补充
+
+[[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]] 将现有普通 collective planner 扩展到 SendRecv 的对照，源码定位固定在同一 v2.30.7-1/73cf1122。P2P 按 peer 队列、通信 round 和 epoch 编排；不同 epoch 不并入同一 batch。普通计划先排 collective 再排 P2P，源码给出的原因是避免各 rank 的 P2P 工作量差异改变预算切点与 collective 通道分配，而不只是优先级选择。
+
+这部分于 2026-11-04 静态核对 `enqueue.cc:ncclLaunchPrepare/scheduleP2pTasksToPlan` 与 `device/sendrecv.h`；原有 `last_verified` 仅保留原文核验范围，本次未将整卡所有细节重新验收。例子与交互见新报告，不复制另一套状态；实机 trace 仍以 [[任务管理]] 为准。

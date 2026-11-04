@@ -1,0 +1,340 @@
+{
+  "version": "73cf112295c33aee2b895f329f592f2a9b4b0f97",
+  "stages": [
+    {
+      "code": "H0",
+      "title": "能力与连接",
+      "ref": "init",
+      "desc": "初始化读取 GPU/CPU/互联拓扑，构造 ring/tree 和通道；连接可在 group 中延迟建立。这里只准备可用资源，不为每条消息搬数据。",
+      "collRef": "init",
+      "p2pRef": "init"
+    },
+    {
+      "code": "H1",
+      "title": "API 与请求",
+      "ref": "enqueue",
+      "desc": "API 生成 ncclInfo，ncclEnqueueCheck 做检查并进入内部 group；外层 group 尚未结束时只收集任务。",
+      "collRef": "api",
+      "p2pRef": "send"
+    },
+    {
+      "code": "H2",
+      "title": "Task 与准备",
+      "ref": "prepare",
+      "desc": "Collective 走 collSorter、ncclPrepareTasks 与算法/协议选择；P2P 保存 peer 队列并标记预连接，后续按固定通信轮次配对本地收发。",
+      "collRef": "prepare",
+      "p2pRef": "p2ptask"
+    },
+    {
+      "code": "H3",
+      "title": "执行计划",
+      "ref": "launchprep",
+      "desc": "ncclLaunchPrepare 在预算内生成 Plan。普通路径先排 collective，再排 P2P；Work 引用加入 Channel Batch，finishPlan 铺平描述。",
+      "collRef": "collplan",
+      "p2pRef": "p2pplan"
+    },
+    {
+      "code": "H4",
+      "title": "提交与并发进展",
+      "ref": "launch",
+      "desc": "uploadWork 上传描述；CUDA launch 提交执行。需要 host progress 的连接另提交 proxy ops；proxy 与 GPU 通过 FIFO/step 协作。",
+      "collRef": "launch",
+      "p2pRef": "hosttask"
+    },
+    {
+      "code": "D0",
+      "title": "Kernel 入口",
+      "ref": "kernel",
+      "desc": "generate.py 生成 kernel/函数表；入口进入 ncclKernelMain。具体生成符号受类型、op、算法、协议和构建配置影响。",
+      "collRef": "generate",
+      "p2pRef": "kernel"
+    },
+    {
+      "code": "D1",
+      "title": "Channel 与 Batch",
+      "ref": "load",
+      "desc": "blockIdx 对应 channelMask 第 n 个置位，不一定等于 channelId。加载 comm/channel/work 到共享内存，按 funcId 执行并沿 nextJump 继续。",
+      "collRef": "load",
+      "p2pRef": "load"
+    },
+    {
+      "code": "D2",
+      "title": "算法 / P2P 执行",
+      "ref": "batch",
+      "desc": "Collective 的 RunWorkBatch 顺序执行 work 并调用 RunWorkColl。SendRecv 特化按 channel 分片、按 work 划 warp，再区分 send/recv。",
+      "collRef": "ring",
+      "p2pRef": "sendrecv"
+    },
+    {
+      "code": "D3",
+      "title": "协议与同步",
+      "ref": "wait",
+      "desc": "Primitives 把收、发、copy、reduce 组合成操作；Simple 用 waitPeer / genericOp / postPeer 协调 slot、数据与进度；LL/LL128 使用各自的数据+flag 协议。",
+      "collRef": "primitive",
+      "p2pRef": "sendrecv"
+    },
+    {
+      "code": "D4",
+      "title": "数据搬运与归约",
+      "ref": "reduce",
+      "desc": "Simple 等路径调用 reduceCopy / reduceCopyPacks 和底层访存、归约操作；LL/LL128 自有紧耦合循环，不保证都经过同一个 reduceCopy 函数。",
+      "collRef": "reduce",
+      "p2pRef": "reduce"
+    },
+    {
+      "code": "END",
+      "title": "完成与复用",
+      "ref": "launchfinish",
+      "desc": "成功返回说明 host 侧阶段达到接口约定，不证明 payload 已完成。应用用正确 stream 的 event/sync 判断本地通信完成；Host Plan 回收、Work FIFO 可复用、payload 可复用分别判断。",
+      "collRef": "launchfinish",
+      "p2pRef": "launchfinish"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api",
+      "path": "src/collectives.cc",
+      "line": 168,
+      "label": "ncclAllReduce",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/collectives.cc#L168"
+    },
+    {
+      "id": "send",
+      "path": "src/collectives.cc",
+      "line": 273,
+      "label": "ncclSend / ncclRecv",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/collectives.cc#L273"
+    },
+    {
+      "id": "enqueue",
+      "path": "src/enqueue.cc",
+      "line": 3124,
+      "label": "ncclEnqueueCheck",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L3124"
+    },
+    {
+      "id": "append",
+      "path": "src/enqueue.cc",
+      "line": 3014,
+      "label": "taskAppend",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L3014"
+    },
+    {
+      "id": "colltask",
+      "path": "src/enqueue.cc",
+      "line": 2690,
+      "label": "collTaskAppend",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L2690"
+    },
+    {
+      "id": "p2ptask",
+      "path": "src/enqueue.cc",
+      "line": 2615,
+      "label": "p2pTaskAppend",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L2615"
+    },
+    {
+      "id": "group",
+      "path": "src/group.cc",
+      "line": 598,
+      "label": "groupLaunch",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/group.cc#L598"
+    },
+    {
+      "id": "end",
+      "path": "src/group.cc",
+      "line": 766,
+      "label": "ncclGroupEndInternal",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/group.cc#L766"
+    },
+    {
+      "id": "prepare",
+      "path": "src/enqueue.cc",
+      "line": 363,
+      "label": "ncclPrepareTasks",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L363"
+    },
+    {
+      "id": "reg",
+      "path": "src/enqueue.cc",
+      "line": 302,
+      "label": "ncclTasksRegAndEnqueue",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L302"
+    },
+    {
+      "id": "algo",
+      "path": "src/enqueue.cc",
+      "line": 2123,
+      "label": "ncclGetAlgoInfo",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L2123"
+    },
+    {
+      "id": "collplan",
+      "path": "src/enqueue.cc",
+      "line": 576,
+      "label": "scheduleCollTasksToPlan",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L576"
+    },
+    {
+      "id": "p2pplan",
+      "path": "src/enqueue.cc",
+      "line": 1130,
+      "label": "scheduleP2pTasksToPlan",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1130"
+    },
+    {
+      "id": "p2padd",
+      "path": "src/enqueue.cc",
+      "line": 866,
+      "label": "addP2pToPlan",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L866"
+    },
+    {
+      "id": "launchprep",
+      "path": "src/enqueue.cc",
+      "line": 1568,
+      "label": "ncclLaunchPrepare",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1568"
+    },
+    {
+      "id": "finish",
+      "path": "src/enqueue.cc",
+      "line": 203,
+      "label": "finishPlan",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L203"
+    },
+    {
+      "id": "upload",
+      "path": "src/enqueue.cc",
+      "line": 1248,
+      "label": "uploadWork",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1248"
+    },
+    {
+      "id": "launch",
+      "path": "src/enqueue.cc",
+      "line": 1753,
+      "label": "ncclLaunchKernel",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1753"
+    },
+    {
+      "id": "launchfinish",
+      "path": "src/enqueue.cc",
+      "line": 1876,
+      "label": "ncclLaunchFinish",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1876"
+    },
+    {
+      "id": "hosttask",
+      "path": "src/enqueue.cc",
+      "line": 1436,
+      "label": "hostStreamPlanTask",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1436"
+    },
+    {
+      "id": "kernel",
+      "path": "src/device/common.h",
+      "line": 356,
+      "label": "ncclKernelMain",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common.h#L356"
+    },
+    {
+      "id": "load",
+      "path": "src/device/common.h",
+      "line": 140,
+      "label": "loadWorkBatchToShmem",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common.h#L140"
+    },
+    {
+      "id": "batch",
+      "path": "src/device/common.h",
+      "line": 284,
+      "label": "RunWorkBatch / RunWorkColl",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common.h#L284"
+    },
+    {
+      "id": "ring",
+      "path": "src/device/all_reduce.h",
+      "line": 14,
+      "label": "runRing",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/all_reduce.h#L14"
+    },
+    {
+      "id": "sendrecv",
+      "path": "src/device/sendrecv.h",
+      "line": 13,
+      "label": "RunWorkBatch<SendRecv>",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/sendrecv.h#L13"
+    },
+    {
+      "id": "primitive",
+      "path": "src/device/primitives.h",
+      "line": 117,
+      "label": "Primitives / PrimitivesWithoutDirect",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/primitives.h#L117"
+    },
+    {
+      "id": "wait",
+      "path": "src/device/prims_simple.h",
+      "line": 101,
+      "label": "waitPeer / postPeer / genericOp",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/prims_simple.h#L101"
+    },
+    {
+      "id": "reduce",
+      "path": "src/device/common_kernel.h",
+      "line": 34,
+      "label": "reduceCopy / reduceCopyPacks",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/common_kernel.h#L34"
+    },
+    {
+      "id": "work",
+      "path": "src/include/device.h",
+      "line": 240,
+      "label": "ncclDevWorkP2p / Coll / Batch / Args",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/device.h#L240"
+    },
+    {
+      "id": "comm",
+      "path": "src/include/comm.h",
+      "line": 429,
+      "label": "ncclKernelPlanner",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/comm.h#L429"
+    },
+    {
+      "id": "transport",
+      "path": "src/transport.cc",
+      "line": 21,
+      "label": "selectTransport / ncclTransportP2pSetup",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/transport.cc#L21"
+    },
+    {
+      "id": "proxy",
+      "path": "src/proxy.cc",
+      "line": 954,
+      "label": "ncclProxyProgress",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/proxy.cc#L954"
+    },
+    {
+      "id": "init",
+      "path": "src/init.cc",
+      "line": 965,
+      "label": "initTransportsRank",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/init.cc#L965"
+    },
+    {
+      "id": "sym",
+      "path": "src/scheduler/symmetric_sched.cc",
+      "line": 66,
+      "label": "ncclMakeSymmetricTaskList",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc#L66"
+    },
+    {
+      "id": "generate",
+      "path": "src/device/generate.py",
+      "line": 164,
+      "label": "generate.py / dispatch tables",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/generate.py#L164"
+    }
+  ]
+}

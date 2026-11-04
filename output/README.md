@@ -40,7 +40,7 @@
 | [[output/教程指南/推理的核心数据结构入门-KVCache]] | 推理，主线；课程复刻加注 | KV来源、容量和生命周期 |
 | [[output/教程指南/LLM推理Benchmark实战指南]] | 推理，主线；课程复刻 | 指标与负载设计；方法已有不等于实验已做 |
 
-## 技术报告（10篇）
+## 技术报告（11篇）
 
 | 入口 | 方向/用途 | 阅读目标 |
 | --- | --- | --- |
@@ -48,6 +48,7 @@
 | [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]] | 算子，主线基础 | 作用域、发布/回收两条链、warp/block正反例与epoch；含有限模型，不含GPU实测 |
 | [[output/技术报告/CUDA-RDC与Unity编译流程说明]] | 算子，工程参考 | 编译单元、device link和构建排障 |
 | [[output/技术报告/H100与B200单机8卡互联拓扑对比]] | 算子，主线 | 配合两份交互图理解链路与带宽口径 |
+| [[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]] | 算子，主线；源码分析 | Host/Device 分层、普通 AllReduce 与 P2P 双链、完成边界；配套离线 HTML |
 | [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]] | 算子，主线；源码分析 | 固定 2.30.7 基线，追踪 Task/Work/Channel/Batch/Plan、参数与完成边界 |
 | [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]] | 算子/训练，主线进阶 | nccl-tests→Host规划→Device搬运与完成语义；保留源码版本边界 |
 | [[output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告]] | 算子，主线进阶 | Device API、内核与成本模型；配套三份交互图，模型和实测分开 |
@@ -79,10 +80,11 @@
 | [[output/论文精读/Trivance-论文精读-2026-09-27]] | 多端口网络专题，暂缓推进 |
 | [[output/论文精读/HetCCL-MixedVendor-论文精读-2026-09-26]] | 跨厂商异构专题，暂缓推进 |
 
-## 交互图（5份）
+## 交互图（6份）
 
 | 图 | 所属说明 |
 | --- | --- |
+| [NCCL Host/Device 调用链回顾](../Assets/NCCL-Host-Device-v2.30.7-review.html) | [[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]] |
 | [[output/charts/dgx-h100-interactive-topology.html|H100单机8卡交互拓扑]] | [[output/技术报告/H100与B200单机8卡互联拓扑对比]] |
 | [[output/charts/dgx-b200-interactive-topology.html|B200单机8卡交互拓扑]] | [[output/技术报告/H100与B200单机8卡互联拓扑对比]] |
 | [[output/charts/agxll-r-cost-model-fit.html|AGxLL_R交互拟合]] | [[output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告]] |

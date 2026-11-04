@@ -1,10 +1,17 @@
 ---
 title: NCCL AllReduce 源码执行链
+doc_type: concept
+directions: [CUDA算子开发]
+human_reviewed_at: null
+mastery: unassessed
+last_verified: 2026-11-04
 tags: [AI-Infra, 通信, NCCL, 源码]
 aliases: [ncclAllReduce call chain, NCCL planner]
 status: active
 last_reviewed: 2026-09-03
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/all_reduce.h
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/ai-infra/集合通信库（CCL）/NCCL 技术文档.md
   - raw/PDFs/NCCL.pdf
@@ -19,15 +26,16 @@ sources:
 ## 核心要点
 
 ```text
-ncclAllReduce
--> ncclEnqueueCheck / task append
--> ncclGroupEnd / groupLaunch
--> ncclPrepareTasks
--> symmetric path 或 ncclGetAlgoInfo
--> registration
--> scheduleCollTasksToPlan
--> CUDA kernel + Proxy progress
--> stream completion event
+ncclAllReduce → ncclEnqueueCheck → taskAppend / collTaskAppend
+→ 最外层 ncclGroupEndInternal → groupLaunch
+→ ncclPrepareTasks：symmetric 候选分流；普通任务 ncclGetAlgoInfo
+→ ncclTasksRegAndEnqueue（普通 collective work 准备）
+→ ncclLaunchPrepare → scheduleCollTasksToPlan → finishPlan
+→ uploadWork → ncclLaunchKernel
+→ ncclKernelMain → RunWorkBatch → RunWorkColl<AllReduce,…>
+→ 算法分支 → Primitives → 搬运/归约
+（按连接需要，与 CPU proxy 并发进展）
+→ 应用在正确 stream 上用 event/sync 检查本地通信完成
 ```
 
 - `ncclDevWorkColl` 描述 GPU 侧数据、op、channel 和 chunk；`ncclProxyOp` 描述需要 host progress 的 transport step。
@@ -55,6 +63,18 @@ ncclAllReduce
 源码分步讲解：[[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]。该报告独立固定 v2.30.7-1/73cf1122，区分聚合调优、分片、并批与 Plan 切分，并说明 Host 回收不等于 GPU 完成。
 
 新增 [[wiki/concepts/通信/NCCL Group 与 Kernel Planner]]，细分 Task、Work、Channel、Batch、Plan 与 Args/FIFO。依据 [[raw/clippings/SDCSW-744 SDC200 group planner 方案]] §3.1、§7（设计材料，未独立核对源码 commit）；平台 Ring+Simple 与 Runtime launch 改动不代表 NCCL 通用默认或已实现验证。
+
+## 固定版本的 Host / Device 分层与 P2P 对照
+
+详解与原始定位：[[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]]；[离线回顾页](../../../Assets/NCCL-Host-Device-v2.30.7-review.html)。本节依据官方 v2.30.7-1/73cf1122 静态核对（2026-11-04），不含 GPU 执行、性能或人工复习证据；旧 `last_reviewed` 保留。
+
+Host 可按能力/连接、API/Group/Task、准备/选择、Plan 编排、上传/提交/生命周期阅读；Device 按生成入口、Channel/Batch 消费、算法或 P2P 执行器、协议 primitive、底层数据操作阅读。分层是本库解释框架，Transport 与可选 proxy 横贯两侧。
+
+普通 AllReduce 的算法直接调用 device `Primitives`，不会逐步调用公开 `ncclSend/Recv`。后者经 per-peer FIFO、round/epoch 与 `addP2pToPlan` 形成 `ncclDevWorkP2p`，由专用 SendRecv Batch 执行器分配 channel part 和收发 warp。其分发表虽标 RING/SIMPLE，实际按方向标志选择 LL 或 Simple，不能据标签推断算法/协议。P2P API、P2P transport 与公共 Device API 分属不同维度。
+
+可检查例子：四 rank、单窗口 Ring 时，rank 0 的 chunk 操作顺序为 3→2→1→0→3→2→1，共7次本地 primitive 调用，对应理论6轮交换；融合收发使二者不相等。改变为两个 channel 时，应先按 work 的 channel 分区，再在各自窗口走算法，不能让每个 channel 重复整个输入。这个例子是静态手算，未观测真实路径。
+
+自检：为什么 `directSend` 不能证明 zero-copy？为什么 Host Plan 回收不代表用户 buffer 可以复用？前者还依赖协议 specialization、连接 flags 和注册；后者需区分 Host 元数据、描述 FIFO 与 payload 完成边界。待实机证据沿用 [[任务管理]] K09/K10。
 
 ## 待深挖(知识缺口)
 
