@@ -1,0 +1,628 @@
+{
+  "verified_at": "2026-11-09",
+  "scope": "Static fixed-commit source analysis; executed official Python generator only. No CUDA build, GPU test, profiler or remote execution. Network backend internals and failure paths not exhaustively audited.",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "nvcc": null,
+    "nvidia_smi": null
+  },
+  "repositories": [
+    {
+      "repository": "https://github.com/NVIDIA/nccl",
+      "commit": "73cf112295c33aee2b895f329f592f2a9b4b0f97",
+      "files": [
+        {
+          "path": "makefiles/version.mk",
+          "sha256": "864402054d198aca186a1eefc75707c614de9ee6da49ff825850d9f598409884"
+        },
+        {
+          "path": "src/collectives.cc",
+          "sha256": "1fae37af2d761c00ddca9b00fba97d36e903346b8ffebc685e5f4fd65921693c"
+        },
+        {
+          "path": "src/dev_runtime.cc",
+          "sha256": "d25e2ebfd730d884c8fb33aea9893fc1cf6f6dcd4b90b21f112646234645c9d2"
+        },
+        {
+          "path": "src/device/symmetric/all_gather.cuh",
+          "sha256": "f16d71bd7479c677c1aa2b32e3727b658283fc7995c035c8a771696ad29827dc"
+        },
+        {
+          "path": "src/device/symmetric/all_gather_gin.cuh",
+          "sha256": "f1e09e3eab50e36fcf4812e907b2c09526e3e62bfebf4f87df76104c364244a7"
+        },
+        {
+          "path": "src/device/symmetric/all_reduce.cuh",
+          "sha256": "84919dad8200dab4985d78373f26b2f6010932e95cd32deeff01ce75935bf89b"
+        },
+        {
+          "path": "src/device/symmetric/data_ops.cuh",
+          "sha256": "40e2cefcfd348e24a0a30ff033e59feee31a676ea3eae1921f69c1f67ff4939e"
+        },
+        {
+          "path": "src/device/symmetric/generate.py",
+          "sha256": "a6163952a7759a7576128eeacf86b0ba3c29dd1fdff792992a107f82a65e5626"
+        },
+        {
+          "path": "src/device/symmetric/gin_scratch.h",
+          "sha256": "6e98910538fd1b8686cc7908633e4670e60252d5d249520f94b976d02d70ae72"
+        },
+        {
+          "path": "src/device/symmetric/gin_scratch__funcs.h",
+          "sha256": "f289fff18909ab1fc525e817c6cea4281e9bdc5f3087f5386536ac77f15c5f6c"
+        },
+        {
+          "path": "src/device/symmetric/gin_scratch__types.h",
+          "sha256": "4bd9f1122c03db615124d614a834e1fb1f20f939e0e88c40ea24ce703a4e60b2"
+        },
+        {
+          "path": "src/device/symmetric/kernel.cuh",
+          "sha256": "1b11b954df7045e26810c1ab165489c783988c2a6c3979e86e2314162063d052"
+        },
+        {
+          "path": "src/device/symmetric/primitives.cuh",
+          "sha256": "77844a98d66261447419d7408c4b2a972cddee50ce600e67ecc962bee16d7f79"
+        },
+        {
+          "path": "src/device/symmetric/reduce_scatter.cuh",
+          "sha256": "48b3759d6ff9e22f75c82a404cb9d49665babc437b0d6f3a2e114d713b14badf"
+        },
+        {
+          "path": "src/device/symmetric/reduce_scatter_gin.cuh",
+          "sha256": "fa4c663b98aa41d1d90a2eff557199f9865df1404817ea65746e57a6fab7e5ec"
+        },
+        {
+          "path": "src/enqueue.cc",
+          "sha256": "ff940fe5950e725566ee24f9b5bc5016ed126e60e99313aec3b3d558951f5567"
+        },
+        {
+          "path": "src/group.cc",
+          "sha256": "2acb6b9f250c83661c0fe838657e7b3c8fe923cecd7bc7ac3cbc66fef0806ed0"
+        },
+        {
+          "path": "src/include/nccl_device/core.h",
+          "sha256": "66515b6e1db706e33333441414617b97c53f7bb9476bf529537ba4b327b23db6"
+        },
+        {
+          "path": "src/include/nccl_device/impl/core__funcs.h",
+          "sha256": "c347f430e1dd987322243a702235798c373874b2eddbf5e32b9d94374ec93063"
+        },
+        {
+          "path": "src/include/nccl_device/impl/ll_a2a__funcs.h",
+          "sha256": "fff24ad5be5fb84a60864576a4ae861b34b066ad7796f6e684dfcb6fa4b34f7c"
+        },
+        {
+          "path": "src/include/nccl_device/impl/ll_a2a__types.h",
+          "sha256": "8908d2972f8fa743ac5ac8b9596eaa81cf056e00652b37813bb01c861aa1dfc7"
+        },
+        {
+          "path": "src/include/nccl_device/impl/lsa_barrier__funcs.h",
+          "sha256": "f5d6a8bfb84793736096e184ea30ae6d4775dff96703913b84599ea50716b2a5"
+        },
+        {
+          "path": "src/include/nccl_device/impl/ptr__funcs.h",
+          "sha256": "c630c703a5f91da767d282fa947e8e2bb51ab5baec46d15930b8e3cd8b5ba603"
+        },
+        {
+          "path": "src/include/sym_kernels.h",
+          "sha256": "0255867f1b28ece205d824ee8bca4040d652bf95044f3abf7521d3a5b2fc1eef"
+        },
+        {
+          "path": "src/init.cc",
+          "sha256": "f6f4089a4e5d768427de6c5b45352871cabf8d66c5751fb49de566ebd9296e3a"
+        },
+        {
+          "path": "src/scheduler/symmetric_sched.cc",
+          "sha256": "88c8974582b2eca3b02f7379c030f348763e7909c6b9a456864b0d8f9c6d95d2"
+        },
+        {
+          "path": "src/sym_kernels.cc",
+          "sha256": "01d57d90dfdb806575275043c7fec8f1af3f631e36fc40048c058b1f4ae65579"
+        },
+        {
+          "path": "src/nccl.h.in",
+          "sha256": "1f20911ac55d43c8129e4ee9febb227f1be672214e6be3eba4b9034c9b4229a2"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/NVIDIA/nccl-tests",
+      "commit": "afd59abab774a6a4b492eb344bd0c845a0b7bb4d",
+      "files": [
+        {
+          "path": "Makefile",
+          "sha256": "997739282c6f5bc81ca9dfcad7771c52f201955ed0c7272586b6af27b16b4a82"
+        },
+        {
+          "path": "README.md",
+          "sha256": "7e1aef831b6bcd0befec250e82333d58dd71078730bafda03c7a99532f452895"
+        },
+        {
+          "path": "src/all_reduce.cu",
+          "sha256": "c98bb6d5bc6c54ebfedd9eef36976d45063c8a18ba6ed2877ef3b770092fffde"
+        },
+        {
+          "path": "src/common.cu",
+          "sha256": "74cecb9591aeeadbabef6967af2ccb1ec4507f163cc7119c5e9299c470232626"
+        },
+        {
+          "path": "src/common.h",
+          "sha256": "c8a507a858058bbf6b512138c6ae51bd7cead229618b6fdeb23e07d54ed83439"
+        },
+        {
+          "path": "src/common.mk",
+          "sha256": "d64ff96bc31397f627b924020780a98e36539377d8f16aabbf8707d47e5f36b3"
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "kernel_ids": 18,
+    "wrappers": 92,
+    "allreduce_sum": 25,
+    "allreduce_avg": 0,
+    "reduce_scatter_sum_avg": 60,
+    "allgather": 7,
+    "notes": "Confirmed AllReduce avg mismatch between peripheral acceptance and generated index; not CUDA-run validated."
+  },
+  "symbols": {
+    "support": {
+      "repo": "nccl",
+      "path": "src/init.cc",
+      "line": 1674,
+      "symbol": "symmetricSupport 初始化",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/init.cc#L1674"
+    },
+    "api": {
+      "repo": "nccl",
+      "path": "src/collectives.cc",
+      "line": 168,
+      "symbol": "ncclAllReduce",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/collectives.cc#L168"
+    },
+    "enqueue": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 3124,
+      "symbol": "ncclEnqueueCheck",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L3124"
+    },
+    "prep": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 363,
+      "symbol": "ncclPrepareTasks",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L363"
+    },
+    "task": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 3014,
+      "symbol": "taskAppend",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L3014"
+    },
+    "colltask": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 2690,
+      "symbol": "collTaskAppend",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L2690"
+    },
+    "plan": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 1568,
+      "symbol": "ncclLaunchPrepare",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1568"
+    },
+    "upload": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 1248,
+      "symbol": "uploadWork",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1248"
+    },
+    "launch": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 1753,
+      "symbol": "ncclLaunchKernel",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1753"
+    },
+    "reclaim": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 1462,
+      "symbol": "reclaimPlan",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1462"
+    },
+    "finish": {
+      "repo": "nccl",
+      "path": "src/enqueue.cc",
+      "line": 1876,
+      "symbol": "ncclLaunchFinish",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/enqueue.cc#L1876"
+    },
+    "group": {
+      "repo": "nccl",
+      "path": "src/group.cc",
+      "line": 598,
+      "symbol": "groupLaunch",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/group.cc#L598"
+    },
+    "groupreg": {
+      "repo": "nccl",
+      "path": "src/group.cc",
+      "line": 255,
+      "symbol": "ncclCommGroupRegisterSymmetric",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/group.cc#L255"
+    },
+    "reg": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 1333,
+      "symbol": "ncclCommWindowRegister",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L1333"
+    },
+    "regin": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 846,
+      "symbol": "ncclDevrWindowRegisterInGroup",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L846"
+    },
+    "win": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 712,
+      "symbol": "symWindowCreate",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L712"
+    },
+    "find": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 1401,
+      "symbol": "ncclDevrFindWindow",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L1401"
+    },
+    "devr": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 112,
+      "symbol": "ncclDevrInitOnce",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L112"
+    },
+    "dereg": {
+      "repo": "nccl",
+      "path": "src/dev_runtime.cc",
+      "line": 1376,
+      "symbol": "ncclCommWindowDeregister",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/dev_runtime.cc#L1376"
+    },
+    "list": {
+      "repo": "nccl",
+      "path": "src/scheduler/symmetric_sched.cc",
+      "line": 66,
+      "symbol": "ncclMakeSymmetricTaskList",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc#L66"
+    },
+    "sched": {
+      "repo": "nccl",
+      "path": "src/scheduler/symmetric_sched.cc",
+      "line": 227,
+      "symbol": "ncclSymmetricTaskScheduler",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc#L227"
+    },
+    "convert": {
+      "repo": "nccl",
+      "path": "src/scheduler/symmetric_sched.cc",
+      "line": 30,
+      "symbol": "convertCollTaskToSymmetricTask",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc#L30"
+    },
+    "init": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 434,
+      "symbol": "ncclSymkInitOnce",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L434"
+    },
+    "final": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 503,
+      "symbol": "ncclSymkFinalize",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L503"
+    },
+    "implemented": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 511,
+      "symbol": "ncclSymkImplemented",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L511"
+    },
+    "mask": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 540,
+      "symbol": "ncclSymkMask",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L540"
+    },
+    "available": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 591,
+      "symbol": "ncclSymkAvailable",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L591"
+    },
+    "pick": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 599,
+      "symbol": "ncclSymkPickKernel",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L599"
+    },
+    "model": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 338,
+      "symbol": "queryModel_lsa",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L338"
+    },
+    "make": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 660,
+      "symbol": "ncclSymkMakeDevWork",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L660"
+    },
+    "regtype": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 675,
+      "symbol": "ncclGetSymRegType",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L675"
+    },
+    "user": {
+      "repo": "nccl",
+      "path": "src/sym_kernels.cc",
+      "line": 106,
+      "symbol": "kernelMask_user",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc#L106"
+    },
+    "header": {
+      "repo": "nccl",
+      "path": "src/include/sym_kernels.h",
+      "line": 33,
+      "symbol": "内核枚举与参数结构",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/sym_kernels.h#L33"
+    },
+    "handler": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/primitives.cuh",
+      "line": 103,
+      "symbol": "ncclSymkArgsHandler",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/primitives.cuh#L103"
+    },
+    "gen": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/generate.py",
+      "line": 99,
+      "symbol": "enumerate_kernels / 生成分派表",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/generate.py#L99"
+    },
+    "ll": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "line": 507,
+      "symbol": "AGxLL_R / AGxLLMC_R",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh#L507"
+    },
+    "ld": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "line": 394,
+      "symbol": "RSxLD_AGxST / TMA",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh#L394"
+    },
+    "deep": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "line": 15,
+      "symbol": "allreduceDeep",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh#L15"
+    },
+    "ends": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "line": 265,
+      "symbol": "allreduceEnds",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh#L265"
+    },
+    "mc": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_reduce.cuh",
+      "line": 481,
+      "symbol": "RSxLDMC_AGxSTMC",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh#L481"
+    },
+    "ag": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_gather.cuh",
+      "line": 252,
+      "symbol": "AllGather ST/TMA/MC/LL",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_gather.cuh#L252"
+    },
+    "rs": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/reduce_scatter.cuh",
+      "line": 360,
+      "symbol": "ReduceScatter LD/TMA/MC/LL",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/reduce_scatter.cuh#L360"
+    },
+    "ginag": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/all_gather_gin.cuh",
+      "line": 13,
+      "symbol": "AllGather RailRing",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_gather_gin.cuh#L13"
+    },
+    "ginrs": {
+      "repo": "nccl",
+      "path": "src/device/symmetric/reduce_scatter_gin.cuh",
+      "line": 7,
+      "symbol": "ReduceScatter RailA2A",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/reduce_scatter_gin.cuh#L7"
+    },
+    "ptr": {
+      "repo": "nccl",
+      "path": "src/include/nccl_device/impl/core__funcs.h",
+      "line": 114,
+      "symbol": "ncclGetLsaPointer",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/core__funcs.h#L114"
+    },
+    "lla": {
+      "repo": "nccl",
+      "path": "src/include/nccl_device/impl/ll_a2a__funcs.h",
+      "line": 68,
+      "symbol": "LL bcast / recvUnrolled / endEpoch",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h#L68"
+    },
+    "epoch": {
+      "repo": "nccl",
+      "path": "src/include/nccl_device/impl/ll_a2a__funcs.h",
+      "line": 254,
+      "symbol": "endEpoch",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h#L254"
+    },
+    "bar": {
+      "repo": "nccl",
+      "path": "src/include/nccl_device/impl/lsa_barrier__funcs.h",
+      "line": 55,
+      "symbol": "LSA barrier arrive / wait / sync",
+      "url": "https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/lsa_barrier__funcs.h#L55"
+    },
+    "opts": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 1336,
+      "symbol": "-R / -D 参数解析",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L1336"
+    },
+    "alloc": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 1134,
+      "symbol": "AllocateBuffs",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L1134"
+    },
+    "threadinit": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 1003,
+      "symbol": "threadInit / 并行初始化",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L1003"
+    },
+    "testsreg": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 1704,
+      "symbol": "默认初始化与窗口注册",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L1704"
+    },
+    "thread": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 979,
+      "symbol": "threadRunTests",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L979"
+    },
+    "start": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 554,
+      "symbol": "startColl",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L554"
+    },
+    "complete": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 655,
+      "symbol": "completeColl",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L655"
+    },
+    "bench": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 720,
+      "symbol": "BenchTime",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L720"
+    },
+    "time": {
+      "repo": "nccl-tests",
+      "path": "src/common.cu",
+      "line": 942,
+      "symbol": "TimeTest",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu#L942"
+    },
+    "run": {
+      "repo": "nccl-tests",
+      "path": "src/all_reduce.cu",
+      "line": 500,
+      "symbol": "AllReduceRunColl",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu#L500"
+    },
+    "testrun": {
+      "repo": "nccl-tests",
+      "path": "src/all_reduce.cu",
+      "line": 545,
+      "symbol": "AllReduceRunTest",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu#L545"
+    },
+    "testdev": {
+      "repo": "nccl-tests",
+      "path": "src/common.h",
+      "line": 332,
+      "symbol": "testLaunchDeviceKernel",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.h#L332"
+    },
+    "devreq": {
+      "repo": "nccl-tests",
+      "path": "src/all_reduce.cu",
+      "line": 69,
+      "symbol": "AllReduceGetDevCommRequirements",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu#L69"
+    },
+    "testbw": {
+      "repo": "nccl-tests",
+      "path": "src/all_reduce.cu",
+      "line": 59,
+      "symbol": "AllReduceGetBw",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu#L59"
+    },
+    "testll": {
+      "repo": "nccl-tests",
+      "path": "src/all_reduce.cu",
+      "line": 146,
+      "symbol": "D1 LSA kernel",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu#L146"
+    },
+    "readme": {
+      "repo": "nccl-tests",
+      "path": "README.md",
+      "line": 97,
+      "symbol": "nccl-tests 参数说明",
+      "url": "https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/README.md#L97"
+    }
+  },
+  "validation": {
+    "cpu_abstraction": "NCCL-Symmetric-v2.30.7-D0R2-examples-check.py",
+    "reached_states_2_3_4_ranks_5_epochs": [
+      39,
+      119,
+      351
+    ],
+    "limitations": "Atomic broadcast/receive phase abstraction; not PTX memory model, wraparound, per-thread, abort, multistream or GPU verification."
+  }
+}

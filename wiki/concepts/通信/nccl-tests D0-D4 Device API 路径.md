@@ -1,10 +1,17 @@
 ---
 title: nccl-tests D0-D4 Device API 路径
+doc_type: concept
+directions: [CUDA算子开发]
+human_reviewed_at: null
+mastery: unassessed
+last_verified: 2026-11-09
 tags: [AI-Infra, 通信, NCCL, benchmark]
 aliases: [D0-D4, all_reduce_perf Device API]
 status: active
 last_reviewed: 2026-09-03
 sources:
+  - https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/common.cu
+  - https://github.com/NVIDIA/nccl-tests/blob/afd59abab774a6a4b492eb344bd0c845a0b7bb4d/src/all_reduce.cu
   - raw/clippings/本机 Codex 工作内容摘录-2026-08-21.md
   - raw/clippings/CUDA Stream 与 NCCL 每 GPU Rank 映射.md
   - raw/clippings/nccl-tests AllReduce 端到端测试流程.md
@@ -40,3 +47,11 @@ sources:
 ## 待深挖(知识缺口)
 
 - 恢复前重新确认已暂停的 D1-D4 per-rank trace 方案和当前源码 diff。
+
+## D0/R2的固定版本核验
+
+[[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]] 固定nccl-tests 2.21.1/afd59aba与NCCL2.30.7-1/73cf1122，2026-11-09静态核对，无GPU执行。R2在默认run或并行threadInit中为send/recv注册collective-symmetric Window；D0的startColl仍传raw pointers，经AllReduceRunColl case0调用公开ncclAllReduce。NCCL内部再按指针区间查window，并筛选/调度Symk。R2不保证Symk，success/null也是可能的注册结果。
+
+D>0由tests另行创建显式devComm，并通过testLaunchDeviceKernel直接发射示例kernel；D0下内部Symk的devComm来自NCCL资源初始化，两者不要混淆。`-V`控制tests的Device API kernel，D0内部Symk看`NCCL_SYM_CTAS`和scheduler分片；`-m>1`还可能因nWorks>1排除LL。
+
+例子：同一R2分配区内迭代shift改变指针，D0仍通过FindWindow识别window+offset；改成D1时则由tests显式传window+offset进入其kernel。`#wrong`、实际kernel trace和TUNING日志分别证明正确性、设备执行和Host选择，不能互相替代。自检：仅凭D0/R2和较低延迟能否确认运行Symk？不能。待实跑范围由 [[任务管理]] K09-2维护，D1-D4暂停实验不变。

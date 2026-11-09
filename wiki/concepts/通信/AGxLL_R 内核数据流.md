@@ -1,10 +1,17 @@
 ---
 title: AGxLL_R 内核数据流
+doc_type: concept
+directions: [CUDA算子开发]
+human_reviewed_at: null
+mastery: unassessed
+last_verified: 2026-11-09
 tags: [AI-Infra, 通信, NCCL, CUDA, 源码]
 aliases: [AllReduce_AGxLL_R, LL 协议, LL slot buffer]
 status: active
 last_reviewed: 2026-08-24
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/device/symmetric/all_reduce.cuh
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h
   - Codex 对话：2026-08-23 AGxLL_R 内核逐步拆解
   - Codex 对话：2026-08-24 L2/GMEM、bcast 完成与 polling 计数确认
   - 本机 NCCL 2.30.7-1 源码（~/Code/nccl）
@@ -65,3 +72,9 @@ lla2a.endEpoch(cta);                                 // ⑤ 翻 epoch
 - 多 CTA 时 block 间 L2 竞争对轮询命中率与各阶段分布的影响
 - LL 协议在非对称进度(如某 rank 被抢占)下的实际行为边界
 - AGxLLMC_R(多播)在 H20 上的实测带宽与 L2 占用
+
+## 官方固定版本的上游调用与同步边界
+
+[[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]] 将本卡上接窗口注册、nccl-tests D0/R2、picker与专用scheduler。2026-11-09核对范围为上述官方v2.30.7-1源码的slot/epoch与入口，未重新运行历史插桩。
+
+“无跨rank barrier”限定AGxLL_R没有显式跨rank入口/出口barrier；endEpoch与session析构仍有CTA同步，跨rank进展依赖tag匹配。每slot字段为data0/epoch/data1/epoch，两标签同时匹配才接收；双半区复用依赖现有bcast→recvReduce→endEpoch顺序。该协议不能外推为任意多stream重入安全。完整手算与资源生命周期见新报告11节、13节，运行核验见 [[任务管理]] K09-2。

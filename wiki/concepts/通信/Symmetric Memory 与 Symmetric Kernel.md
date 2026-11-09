@@ -1,10 +1,18 @@
 ---
 title: Symmetric Memory 与 Symmetric Kernel
+doc_type: concept
+directions: [CUDA算子开发]
+human_reviewed_at: null
+mastery: unassessed
+last_verified: 2026-11-09
 tags: [AI-Infra, 通信, NCCL]
 aliases: [Symmetric Memory, Symmetric Kernel, NCCL symmetric LL, NCCL symmetric one-shot, NCCL symmetric two-shot]
 status: active
 last_reviewed: 2026-09-17
 sources:
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/sym_kernels.cc
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/scheduler/symmetric_sched.cc
+  - https://github.com/NVIDIA/nccl/blob/73cf112295c33aee2b895f329f592f2a9b4b0f97/src/include/nccl_device/impl/ll_a2a__funcs.h
   - raw/clippings/NCCL Symmetric Kernel 拆解：9 倍延迟，收益到底来自哪里.md
   - raw/clippings/第91篇 - NCCL Symmetric Kernel （对称内核）深度分析文档.md
   - Codex 对话：2026-08-23 AGxLL_R 内核数据流
@@ -12,22 +20,22 @@ sources:
 
 # Symmetric Memory 与 Symmetric Kernel
 
-一句话定义:NCCL 2.27 引入的对称内存寻址体系与低延迟内核家族,把 AllReduce 延迟最多降低约 9 倍(小消息)。
+一句话定义：NCCL 内部基于 Device API 的集合通信内核家族，通过窗口寻址、候选选择、专用参数与设备同步协议，实现LL、直接load/store、Multimem、TMA等路径；具体支持范围取决于源码版本与平台。
 
 ## 核心要点
 
-- **Symmetric Memory**:每卡预留内存集体注册为统一虚拟地址窗口,同 buffer 各 rank 偏移一致 → 免去逐 buffer 的 IPC 注册与句柄交换,跨卡访问只差一个偏移
+- **Symmetric Memory**：集体注册物理分配并建立可按window+offset访问的peer映射；不要求用户原始指针在各进程数值相等。注册仍有handle交换/映射等初始化成本，长期复用可摊薄成本。
 - **内核命名词根**:AG/RS(算法阶段)、LD/ST(读远端/写远端)、LL(Low Latency 协议)、MC(Multicast/NVLS)、TMA(异步搬数)、_R(收尾本地 Reduce)
 - **两副骨架**:1-Stage(小消息,一步到位)与 2-Stage(大消息,先分片归约再收集);其余是 LL/TMA/MC 的排列组合
-- **one-shot / two-shot 术语**:即 1-Stage / 2-Stage——one-shot 一步全交换(通信量 (N-1)P,延迟 1 步),two-shot 先 RS 再 AG(通信量 2(N-1)P/N,延迟 2 步);two-shot 的通信量与 Ring AllReduce 相同,赢在固定 2 步
-- **LL 协议**:8B 数据 + 8B epoch 打包 16B,数据即同步、全程无 barrier;代价是带宽减半,小消息稳赚
+- **one-shot / two-shot 术语**：分别描述输入广播后本地归约、owner分片归约后分发的算法骨架。设N为rank数、P为每rank完整输入字节，理想远端payload分别为(N-1)P与2(N-1)P/N（不计LL标签/控制）；阶段数不等于固定网络轮数或实际延迟，RS/AG可按tile融合。
+- **LL 协议**：8B数据与两个32bit epoch标签组成16B slot。AGxLL_R无显式跨rank入口/出口barrier，仍有CTA合作同步、epoch轮询、半区复用与回绕处理；不保证所有小消息更快。
 - **收益分账**(回答"9 倍从哪来"):
   1. 拓扑与算法:步数从 2(N-1) 降到 1~2 步(最大头)
-  2. LL 协议:免 barrier
+  2. LL 协议:免显式跨rank阶段barrier
   3. NVLS/MC:大消息省流量 + 聚合带宽更高 + 大幅省 SM
   4. Symmetric Memory:是地基,本身不是直接提速项
-- **代价模型**:`time = baseLat + softplus(busBytes/bw - 1)`;`bw = softmin(nSM×smBw×busMultiplier, peakBw)`;选 kernel 时对每个 SM 施加 2.5% 隐性惩罚(把 SM 留给计算)
-- PCIe 场景:非 MC kernel 可强开(绕过 `isAllDirectNvlink` 检查),功能正常、相对排序合理,但模型绝对值失真(按 NVLink 标定)
+- **代价模型**：`time = baseLat + softplus(busBytes/bw - 1)`；`bw = softmin(B×smBw×busMultiplier, peakBw)`；B为模型CTA数，候选间评分为`T×(1+0.025B)`，不直接等于实测占用SM数。
+- PCIe边界：官方本版本availability要求`isAllDirectNvlink`。旧材料的绕过检查结果属于修改源码/特定环境，不能当作本轮纯净上游的可运行性或性能证据。
 
 ## 图示
 
@@ -83,15 +91,15 @@ NCCL 自 2.27 起引入 Symmetric Memory / Symmetric Kernel,专为对称内存�
 - **协议层**:LL(Low-Latency)、LD(Low-latency Direct)、ST(Simple Transfer),后缀 `MC` 表示 Multicast(NVLS)——正好对应早期剪藏里的"内核命名词根"表
 - **调度器三段**:对称任务识别 → 内核选择策略 → 工作分配算法
 - **性能模型常量**(`sym_kernels.cc`,便于与实测对照)
-  - `baseLat`:Ampere/Ada(SM 80–89)LL 4.5 µs、非 LL 7.8 µs;Hopper+(SM 90+)LL 8.5(AG)/11(AR)、非 LL 13.0(AG)/19.5(AR)
-  - `smBw`:SM 80–89 下 AR 65 GB/s、其余 44 GB/s;SM 90+ 统一 55 GB/s
-  - `peakBw`:SM 80–89 下 `RSxLDMC_AGxSTMC` 480 GB/s、其余 320 GB/s;SM 90+ 为 1000 / 600 GB/s
+  - `baseLat`:本次官方2.30.7分支为cudaArch<1000（含SM90）时LL 4.5 µs、非LL 7.8 µs；>=1000时LL 8.5(AG)/11(其他)、非LL 13.0(非AR)/19.5(AR)
+  - `smBw`:cudaArch<1000下AR 65、其余44；>=1000统一55，源码乘GiB/s到B/µs换算量，非硬件峰值实测
+  - `peakBw`:cudaArch<1000下 `RSxLDMC_AGxSTMC` 480、其余320；>=1000为1000/600，同样为模型常量
   - `busBytes` 按内核分别推导(AllReduce / AllGather / ReduceScatter 三套公式)
-  - **LL Factor = 9 的来源**(`LL_BusFactor = 9`,注释为"2× bytes, plus some processing, plus no unrolling"):flag 字段 ~2×、缓冲区↔用户缓冲区数据复制 ~2×、前后缀非对齐 ~1.5×、flag 原子读写 ~1.5×、循环未展开 ~2×,相乘 ≈ 9×
+  - **LL Factor=9**：源码的经验惩罚，注释只概括标签、处理及未展开成本；不能用未经核对的若干倍率相乘作为推导，旧的2×2×1.5×1.5×2算术上等于18。
 - **CTA 数量优化**(`queryModel`):默认 `ncclSymkMaxBlocks=64`;NVLS 内核受 `nMaxBlocksNvls = divUp(cudaArch<1000 ? 16 : 32, nRanks)` 限制;用户可用 `NCCL_SYM_CTAS` 强制指定
 - **环境变量**:`NCCL_SYM_KERNEL`(限制/强制内核族,默认启用全部)、`NCCL_SYM_CTAS`(强制 CTA 数,默认自动),以及 NVLS 相关开关
 
-> 证据边界:上述常量来自文章引用的 `sym_kernels.cc` 片段,可作为模型标定的对照,但**不等同于**本机 checkout 或 H20 的实测值。
+> 证据边界：本节保留文章脉络，架构阈值和LL因子说明按2026-11-09官方v2.30.7-1源码核对更新；其余历史来源与图片不代表已重新验收，更不等于本次GPU实测。
 
 ## 待深挖(知识缺口)
 
@@ -99,3 +107,13 @@ NCCL 自 2.27 起引入 Symmetric Memory / Symmetric Kernel,专为对称内存�
 - Device API / Copy Engine(2.28)与通信计算融合
 - 第91篇的调度器三段(对称任务识别 / 内核选择 / 工作分配)与本地 `~/Code/nccl` checkout 的行号级核对
 - `NCCL_SYM_KERNEL` / `NCCL_SYM_CTAS` 在 H20 8-rank 上的取值扫描
+
+## 固定版本的全链路与D0/R2入口
+
+完整说明见 [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]]。2026-11-09的核验范围为官方v2.30.7-1/73cf1122的窗口、mask/模型/回退、专用参数与LL/直接/MC/TMA/GIN设备入口；未执行GPU。
+
+`nccl-tests -D 0 -R 2`仍从公开`ncclAllReduce`进入；R2提前注册带`NCCL_WIN_COLL_SYMMETRIC`的send/recv窗口，prepare阶段才通过FindWindow/RegType识别。选中后进入`ncclSymmetricTaskScheduler → ncclSymkDevWorkArgs → generated kernel → ncclSymkRun_*`，不走普通device WorkBatch解释器。平台不支持时注册可success/null，参数本身不证明选中。
+
+本版有18个算法ID，实际执行生成器得到92个wrapper/索引项；运行支持还需看编译条件与硬件。外围AllReduce avg接纳与生成索引存在静态不一致，未运行验证，详见报告6.1。四rank、64B/rank的LL构造例子中，每包8B、K=8，sender r写slot `8r+t`，接收thread t读取`t,8+t,16+t,24+t`归约；这不是实测。
+
+自检：为什么LL可以使用内部scratch支持某些普通缓冲，而直接AllReduce要求两端对称注册？为什么`NCCL_SYM_CTAS`的模型CTA与实际grid可能不同？待运行证据见 [[任务管理]] K09-2。

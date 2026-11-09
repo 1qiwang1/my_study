@@ -40,7 +40,7 @@
 | [[output/教程指南/推理的核心数据结构入门-KVCache]] | 推理，主线；课程复刻加注 | KV来源、容量和生命周期 |
 | [[output/教程指南/LLM推理Benchmark实战指南]] | 推理，主线；课程复刻 | 指标与负载设计；方法已有不等于实验已做 |
 
-## 技术报告（11篇）
+## 技术报告（12篇）
 
 | 入口 | 方向/用途 | 阅读目标 |
 | --- | --- | --- |
@@ -48,6 +48,7 @@
 | [[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]] | 算子，主线基础 | 作用域、发布/回收两条链、warp/block正反例与epoch；含有限模型，不含GPU实测 |
 | [[output/技术报告/CUDA-RDC与Unity编译流程说明]] | 算子，工程参考 | 编译单元、device link和构建排障 |
 | [[output/技术报告/H100与B200单机8卡互联拓扑对比]] | 算子，主线 | 配合两份交互图理解链路与带宽口径 |
+| [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]] | 算子，主线；源码分析 | 窗口→候选/回退→模型/分片→18算法设备入口；详解nccl-tests D0/R2切入与待执行命令 |
 | [[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]] | 算子，主线；源码分析 | Host/Device 分层、普通 AllReduce 与 P2P 双链、完成边界；配套离线 HTML |
 | [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]] | 算子，主线；源码分析 | 固定 2.30.7 基线，追踪 Task/Work/Channel/Batch/Plan、参数与完成边界 |
 | [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]] | 算子/训练，主线进阶 | nccl-tests→Host规划→Device搬运与完成语义；保留源码版本边界 |

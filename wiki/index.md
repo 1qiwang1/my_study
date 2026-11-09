@@ -22,6 +22,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-11-09：生成 [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]]；固定NCCL73cf1122与tests afd59aba，窗口注册/Host选择/设备18算法全链及D0/R2切入；执行源码生成器，未跑GPU，运行核验见任务入口。
+
 - 2026-11-04：生成 [[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]]，固定 NCCL v2.30.7-1/73cf1122，补齐 Host/Device 分层、P2P 与 collective 对照、离线交互回顾；静态源码核对与构造追踪，无 GPU 实测。
 
 - 2026-10-19：输出 [[output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划]]，固定官方 v2.30.7-1/73cf1122，源码比对与 A/B/C 静态追踪；回补 Group Planner 主卡，未运行 GPU。

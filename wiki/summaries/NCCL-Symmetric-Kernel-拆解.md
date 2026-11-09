@@ -11,14 +11,14 @@ ingested: 2026-08-21
 
 ## 一句话总结
 
-把 NCCL 2.27 小消息延迟降 9 倍这件事拆账:收益主要来自**拓扑与算法(步数)+ LL 协议(免 barrier)**,NVLS 在大消息端发力,Symmetric Memory 是地基而非直接提速项。
+把 NCCL 2.27 小消息延迟降 9 倍这件事拆账:收益主要来自**拓扑与算法(步数)+ LL 协议(免显式跨rank阶段barrier)**,NVLS 在大消息端发力,Symmetric Memory 是地基而非直接提速项。
 
 ## 核心要点
 
-- Symmetric Memory:统一编址、偏移一致,免 IPC 注册开销
+- Symmetric Memory:window/offset统一寻址；注册仍需物理句柄与映射等初始化，复用可摊薄成本
 - Kernel 命名:AG/RS、LD/ST、LL、MC、TMA、_R 词根可见名知义
 - 四种玩法:AGxLL_R(小消息,数据即同步)、AGxLLMC_R(+NVSwitch 群发)、RSxLD_AGxST(大消息 2-Stage)、RSxLDMC_AGxSTMC(在网归约)
-- LL 协议:8B 数据+8B epoch,无 barrier,带宽减半换延迟
+- LL 协议:8B数据+8B epoch，无显式跨rank入口/出口barrier，仍有CTA同步与epoch协议；效果依消息和平台
 - 代价模型:softmin/softplus 平滑曲线 + 每 SM 2.5% 惩罚,确保"通信少占 SM,留给计算"
 - 实测分账:vLLM(同拓扑、无 LL/NVLS)小消息仍快 NCCL 默认 2~3 倍 → 拓扑贡献大头;大消息 NVLS 反超
 - PCIe 4090:可强开非 MC kernel,模型绝对值失真但排序合理
@@ -35,3 +35,7 @@ ingested: 2026-08-21
 
 - 多机 GIN 路径
 - NCCL 2.28 Device API / Copy Engine
+
+## 版本与解释边界（2026-11-09）
+
+原文收益归因与历史数字保留来源身份；本次只按官方2.30.7-1/73cf1122收紧“免IPC/无barrier”的表述，详细窗口与同步链见 [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]]。不是本轮新增实测或对原文所有性能断言的重新验收。
