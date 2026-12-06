@@ -1038,5 +1038,28 @@
     "summary": "wiki/summaries/摘要-NVIDIA-NCCL技术博客索引-40篇.md",
     "concepts": [],
     "note": "NVIDIA 技术博客 NCCL 标签归档页，ajax 分批加载（16/16/8），去重后 40 篇（2016-04-07→2026-11-06）；WP 标签计数自报 20 篇与页面枚举冲突，以页面为准。深度=索引+每篇官方 AI 摘要段与二级标题的一句话概要，未通读正文、未存原图、无 GPU 实测；未新建或回补概念卡，概念卡回补留给后续精读"
+  },
+  "raw/笔记同步助手/2026-10-20/AI Infra之GPU篇（5）｜性能分析方法介绍.md": {
+    "last_ingested": "2026-12-06",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline.md",
+    "concepts": [
+      "wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界.md",
+      "wiki/concepts/算子/Roofline 模型.md"
+    ],
+    "depth": "摘要 + 算例复核；未建 Occupancy/Stall 新卡",
+    "scope": "正文§二–§十三与文末导语；跳过评论区与页脚；14 张平台转存图未逐张核验",
+    "note": "小红书 Zack.《AI Infra之GPU篇（5）》：CUDA Event 计时→NSYS 四段时间线→NCU 单 kernel→Roofline 与字节层级→Occupancy/Active-Eligible-Issued/Stall→峰值口径→可复现对照。12 个算例（100 TFLOP/s、2 TB/s、40 GFLOPs/4 GB 等）为教学构造，非实测；科普转述 NVIDIA 文档，本机未跑 nsys/ncu"
+  },
+  "raw/笔记同步助手/2026-10-20/四个大模型推理框架对比，到底差在哪？.md": {
+    "last_ingested": "2026-12-06",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-推理框架对比-vLLM-SGLang-TensorFold-Strata.md",
+    "concepts": [
+      "wiki/concepts/推理/SGLang 推理框架.md"
+    ],
+    "depth": "摘要 + 结构核对；未建框架主卡",
+    "scope": "全文（速览表、四方案小节、对比表、结论）；9 张平台转存图未逐张核验",
+    "note": "vLLM(PagedAttention/连续批处理) vs SGLang(RadixAttention 前缀复用) vs TensorFold(原生路径+投机解码) vs Strata(VRAM/RAM/SSD 分层+MoE)；按容量/延迟/吞吐三诉求归类。无版本、无基准、无引用；TensorFold 874 tokens/s 为作者标注不可横比；tensorfold.dev 与 github.com/ro99/strata 未访问核验；不足以构成 I09 验收"
   }
 }

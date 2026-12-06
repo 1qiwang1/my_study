@@ -22,6 +22,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-12-06：登记 `raw/笔记同步助手/2026-10-20/` 两篇（小红书笔记存档，此前未入台账）：① [[wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline]]（计时→Nsight Systems/Compute→Roofline→Occupancy/Active-Eligible-Issued→Stall→峰值口径→对照实验；9 组可复算算例，全部标为构造示例）；② [[wiki/summaries/摘要-推理框架对比-vLLM-SGLang-TensorFold-Strata]]（按容量/延迟/吞吐三诉求的选型导览，无版本与实测，不足以构成 I09 验收）。回补 [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]（NSYS/NCU 分工、`--launch-skip` 语义、回基线复测）与 [[wiki/concepts/算子/Roofline 模型]]（字节层级对齐、流量减半≠加速），并更新 [[wiki/MOCs/CUDA算子开发]]、[[wiki/MOCs/CUDA与GPU]]、[[wiki/MOCs/推理]] 与 [[wiki/concepts/推理/SGLang 推理框架]] 入口；未建 Occupancy/Stall 新卡、未跑 nsys/ncu、未核验 TensorFold/Strata 项目。
+
 - 2026-12-06：登记外部索引 [NVIDIA 技术博客 · NCCL 标签页](https://developer.nvidia.com/blog/tag/nccl/)，新增 [[wiki/summaries/摘要-NVIDIA-NCCL技术博客索引-40篇]]（页面 ajax 分批加载，实为 40 篇而非 WP 标签计数 20 篇；覆盖 2016→2026，附五条问题式阅读线与只读五篇路线）。处理深度仅索引 + 每篇官方摘要段与章节标题的一句话概要，未通读正文、未回补概念卡；关联 [[wiki/MOCs/通信#原始资料]]。
 
 - 2026-11-09：生成 [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]]；固定NCCL73cf1122与tests afd59aba，窗口注册/Host选择/设备18算法全链及D0/R2切入；执行源码生成器，未跑GPU，运行核验见任务入口。

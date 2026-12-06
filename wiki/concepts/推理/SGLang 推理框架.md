@@ -26,6 +26,7 @@ sources:
 - 上游:[[wiki/concepts/推理/KV Cache]]、[[wiki/concepts/推理/Prefill 与 Decode]]
 - 相关:[[wiki/concepts/推理/MoE 通信]]、[[wiki/concepts/论文/Mooncake 解耦推理架构]]
 - 对比:[[wiki/concepts/通信/Custom AllReduce (vLLM)]]（vLLM 生态）
+- 选型导览:[[wiki/summaries/摘要-推理框架对比-vLLM-SGLang-TensorFold-Strata]]（vLLM/SGLang/TensorFold/Strata 的定位差异；二手科普、无版本与实测）
 
 ## 待深挖(知识缺口)
 

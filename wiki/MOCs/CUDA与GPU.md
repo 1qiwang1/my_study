@@ -40,6 +40,7 @@
 - [[raw/clippings/GPU 算子优化之 Bank Conflict详解]]、[[raw/clippings/【CUDA编程概念】一、什么是bank conflict？]]、[[raw/clippings/大模型面试题87：CUDA出现bank conflict，应该怎么解决？_如何解决bank conflict-CSDN博]](bank conflict 三篇,注意 CSDN 篇有错误)
 - [[raw/笔记同步助手/2026-09-07/写在理解 Mooncake 拓扑感知路由之前：彻底理解 NUMA 和 NUMA 亲和性（每一名AI Infra都应该了解的底层原理）]]
 - [[raw/笔记同步助手/2026-09-28/CUDA Stream 和 Event：怎样组织异步计算、数据传输与计时]]（[[wiki/summaries/摘要-2026-10-09-CUDA-Stream与Event异步组织]]）
+- [[raw/笔记同步助手/2026-10-20/AI Infra之GPU篇（5）｜性能分析方法介绍]]（[[wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline]]；计时→NSYS/NCU→Roofline→Occupancy/Stall 的排查链，科普转述、含构造算例，无实测）
 
 ## 待深挖
 

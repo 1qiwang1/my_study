@@ -18,7 +18,7 @@ updated: 2026-10-18
 | 2. 内存与正确性 | 如何合并访存、同步生产者与消费者，并安全复用？ | [[wiki/concepts/CUDA与GPU/合并访存 Coalescing]]、[[wiki/concepts/CUDA与GPU/共享内存与 Bank 冲突]]；同步按 [[wiki/concepts/CUDA与GPU/CUDA 同步参与者与原子作用域]] → [[wiki/concepts/CUDA与GPU/Release-Acquire 发布与消费]] → [[wiki/concepts/CUDA与GPU/Epoch 与缓冲区安全复用]] | [[output/技术报告/合并访存与Bank冲突-技术文章]]、[[output/技术报告/CUDA内存序与缓冲复用-从发布消费到Epoch]] |
 | 3. 计算算子 | Reduce、Transpose、GEMM的布局和通信量如何推导？ | [[wiki/MOCs/算子]]、[[wiki/concepts/CUDA与GPU/共享内存分块 Tiling 优化]] | [[wiki/concepts/算子/规约 Reduce 算子]]、[[wiki/concepts/算子/Grouped GEMM]] |
 | 4. 单机通信算子 | collective语义如何落到NVLink/NVSwitch与kernel？ | [[wiki/MOCs/通信]]、[[wiki/concepts/通信/集合通信原语]]、[[wiki/concepts/通信/NCCL AllReduce 源码执行链]] | [[output/技术报告/单机8卡-AllReduce-从Host到Device完整流程]]、[[output/技术报告/H100与B200单机8卡互联拓扑对比]] |
-| 5. 性能归因 | 时间量到哪里？瓶颈在带宽、计算、同步还是启动？ | [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/算子/Roofline 模型]] | [[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] |
+| 5. 性能归因 | 时间量到哪里？瓶颈在带宽、计算、同步还是启动？ | [[wiki/concepts/CUDA与GPU/GPU 性能计时与证据边界]]、[[wiki/concepts/算子/Roofline 模型]] | [[wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline]]、[[wiki/concepts/通信/NCCL Symmetric Kernel Cost Model 校准与部署]] |
 | 6. 融合与选型 | 更快的通信是否会争用SM、损害端到端性能？ | [[wiki/concepts/通信/NCCL Device API]]、[[wiki/concepts/通信/GPU DMA 引擎与 Copy Engine Collectives]] | [[output/技术报告/Device-API-LSA与Symmetric-AllReduce-报告]] |
 
 ## 按问题查找

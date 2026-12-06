@@ -11,6 +11,7 @@ sources:
   - raw/笔记同步助手/2026-09-02/Roofline：一张图看懂算力与带宽瓶颈.md
   - raw/笔记同步助手/2026-09-06/为什么Prefill吃算力，Decode吃带宽？.md
   - raw/clippings/Roofline 性能分析模型：完整介绍与使用指南-CSDN博客.md
+  - raw/笔记同步助手/2026-10-20/AI Infra之GPU篇（5）｜性能分析方法介绍.md
   - "Datawhale zero-to-sglang 第2章 推理入门 — https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md （原剪藏文件已丢失）"
 ---
 
@@ -36,6 +37,8 @@ sources:
 - **点在屋顶之下**:实际点低于 roof = 未达上限,存在第三类瓶颈(调度、访存模式、分支、同步、pipeline stall);memory-bound 区先优化访存模式"推到斜线上"再减浪费,compute-bound 区靠循环展开/向量化/编译器优化级"垂直抬升"填满计算单元
 - **点的移动方向**:垂直优化=不改算法榨算力(向量化、多线程、提频);水平优化=提高 OI(loop tiling、数据复用、减少冗余访存);目标都是向右上移动
 - **多层 Roofline**:真实硬件 L1/L2/L3/DRAM 各有一条带宽斜线,形成多级天花板,点可能卡在中间某级(此即为"缓存层级"假设的细化)
+- **字节口径必须与带宽层级对齐**:同一 kernel 在 Global 请求、L2、DRAM 三层看到的字节数不同,分成算法必要字节、线程请求字节、L2/DRAM 实际流量三种口径;用 DRAM 字节算的强度只能配 DRAM 带宽,用 L2 字节算的要配 L2 上界,混用会得到"漂亮但没有意义"的效率
+- **流量减半不等于加速**:教学算例 40 GFLOPs、4 GB/4 ms → I=10、带宽上界 20 TFLOP/s、实测 10 TFLOP/s;若流量降到 2 GB,I 升到 20、上界升到 40,但改变的只是上界——若同时增加寄存器/同步/索引开销,实际可能更慢。上界同样不解释线程不足、长依赖链、启动与同步开销导致的低性能;见 [[wiki/summaries/摘要-GPU性能分析方法-从计时到Roofline]]（构造算例,非实测）
 - **工具链**:ERT(Empirical Roofline Tool,微基准实测真实天花板)、LIKWID(硬件采样、低开销)、Intel SDE(二进制插桩、精确但慢)、Intel Advisor(自动多层 roofline + loop 级优化建议)
 
 ## 与其他概念的关系
