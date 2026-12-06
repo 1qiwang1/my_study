@@ -1031,5 +1031,12 @@
     "note": "首次摄入时未核对源码commit；版本表CAAP2_0.1.0与目录CAAP2_0.2.0不一致；raw保持不变，未执行目标Runtime适配或实验",
     "followup_outputs": ["output/技术报告/NCCL-Group-Planner源码分析-从API到Kernel执行计划.md"],
     "followup_verification": "2026-10-19：独立核对官方v2.30.7-1/73cf1122的8个核心文件，补充普通Group/Planner静态追踪；不确认原设计采用同一commit，不增加摄入次数"
+  },
+  "external/nvidia-blog/tag-nccl": {
+    "last_ingested": "2026-12-06",
+    "times_ingested": 1,
+    "summary": "wiki/summaries/摘要-NVIDIA-NCCL技术博客索引-40篇.md",
+    "concepts": [],
+    "note": "NVIDIA 技术博客 NCCL 标签归档页，ajax 分批加载（16/16/8），去重后 40 篇（2016-04-07→2026-11-06）；WP 标签计数自报 20 篇与页面枚举冲突，以页面为准。深度=索引+每篇官方 AI 摘要段与二级标题的一句话概要，未通读正文、未存原图、无 GPU 实测；未新建或回补概念卡，概念卡回补留给后续精读"
   }
 }

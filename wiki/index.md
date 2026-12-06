@@ -22,6 +22,8 @@ tags: [AI-Infra, 索引]
 
 ## 最新摄入
 
+- 2026-12-06：登记外部索引 [NVIDIA 技术博客 · NCCL 标签页](https://developer.nvidia.com/blog/tag/nccl/)，新增 [[wiki/summaries/摘要-NVIDIA-NCCL技术博客索引-40篇]]（页面 ajax 分批加载，实为 40 篇而非 WP 标签计数 20 篇；覆盖 2016→2026，附五条问题式阅读线与只读五篇路线）。处理深度仅索引 + 每篇官方摘要段与章节标题的一句话概要，未通读正文、未回补概念卡；关联 [[wiki/MOCs/通信#原始资料]]。
+
 - 2026-11-09：生成 [[output/技术报告/NCCL-Symmetric-Kernel全链路源码分析与nccl-tests-D0-R2]]；固定NCCL73cf1122与tests afd59aba，窗口注册/Host选择/设备18算法全链及D0/R2切入；执行源码生成器，未跑GPU，运行核验见任务入口。
 
 - 2026-11-04：生成 [[output/技术报告/NCCL-Host与Device调用链-分层与P2P集合通信]]，固定 NCCL v2.30.7-1/73cf1122，补齐 Host/Device 分层、P2P 与 collective 对照、离线交互回顾；静态源码核对与构造追踪，无 GPU 实测。
